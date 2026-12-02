@@ -60,7 +60,7 @@ anychart.core.arcDiagram.elements.Link.prototype.hovered;
  *   <li><b>Keys:</b> fill, stroke, hatchFill, labels and thickness.</li>
  *   <li><b>hatchFill:</b> not set by default; a value set here is read back, but links draw no hatch pattern.</li>
  *   <li><b>labels:</b> enabled by default, so the value of a link is shown next to its arc while the link is hovered; labels({enabled: false}) hides it.</li>
- *   <li><b>Label settings:</b> labels() settings set here, position() included, apply to the label of the hovered link; settings not set here come from the normal state.</li>
+ *   <li><b>Label settings:</b> labels() settings set here, position() included, apply to the label of the hovered link; settings not set here are taken from the normal state.</li>
  * </ul>
  * @example anychart.core.arcDiagram.elements.Link.hovered_set
  * @param {!Object=} opt_settings State settings to set.
@@ -190,9 +190,9 @@ anychart.core.arcDiagram.elements.Link.prototype.stroke;
  *   <li><b>Default:</b> 'none', so a link has no outline.</li>
  *   <li><b>Accepted values:</b> the same values {@link anychart.graphics.vector.Stroke} accepts (a color string, an object of stroke settings), or a function returning a stroke.</li>
  *   <li><b>Shortcut:</b> sets the stroke of the normal state only; equivalent to {@link anychart.core.arcDiagram.elements.Link#normal}().stroke(value).</li>
- *   <li><b>Not drawn:</b> the stroke value changes nothing in the drawn chart; a link's color comes from fill() and its width from thickness().</li>
- *   <li><b>Read back:</b> the getter returns the stored stroke; a shorthand string such as '2 blue' is read back as an object of stroke settings.</li>
- *   <li><b>Invalid:</b> a number or a boolean is read back as 'none'.</li>
+ *   <li><b>Not drawn:</b> the stroke value changes nothing in the drawn chart; a link's color is set by fill() and its width by thickness().</li>
+ *   <li><b>Getter:</b> the getter returns the stored stroke; a shorthand string such as '2 blue' is returned by the getter as an object of stroke settings.</li>
+ *   <li><b>Invalid:</b> a number or a boolean is returned by the getter as 'none'.</li>
  *   <li><b>Null:</b> null restores 'none'.</li>
  * </ul>
  * See {@link anychart.core.arcDiagram.elements.Link#fill} for the color of the links.
@@ -262,13 +262,13 @@ anychart.core.arcDiagram.elements.Link.prototype.labels;
  *   <li><b>Default:</b> disabled in the normal state (hovering a link enables its labels by default); formatted as {%value}.</li>
  *   <li><b>null/boolean</b> - disable or enable the labels.</li>
  *   <li><b>object</b> - sets labels settings; an object with no <b>enabled</b> key is treated as enabled.</li>
- *   <li><b>Position:</b> where along its link the label sits: 'start' (by the source node), 'middle' (the apex of the arc, default) or 'end' (by the target node).</li>
+ *   <li><b>Position:</b> the place of the label along its link: 'start' (by the source node), 'middle' (the apex of the arc, default) or 'end' (by the target node).</li>
  *   <li><b>Case:</b> position values are case-insensitive.</li>
  *   <li><b>Unknown position:</b> any other value is ignored, and the label keeps the position it has without that setting.</li>
  *   <li><b>Position per state:</b> hovered() and selected() labels can set their own position for a link in that state.</li>
- *   <li><b>Data field:</b> a labelPosition of 'start', 'middle' or 'end' in a data row outranks the position set in labels(), hovered().labels() and selected().labels() for its link.</li>
- *   <li><b>Pointer:</b> the label text acts as its link: hovering it applies the hovered state of the link.</li>
- *   <li><b>Pointer off:</b> labels().disablePointerEvents(true) makes the label text ignore the pointer.</li>
+ *   <li><b>Data field:</b> a labelPosition of 'start', 'middle' or 'end' in a data row overrides the position set in labels(), hovered().labels() and selected().labels() for its link.</li>
+ *   <li><b>Pointer:</b> hovering the label text applies the hovered state of its link.</li>
+ *   <li><b>Pointer events:</b> labels().disablePointerEvents(true) makes the label text ignore the pointer.</li>
  *   <li><b>Shortcut:</b> sets the labels of the normal state only; equivalent to {@link anychart.core.arcDiagram.elements.Link#normal}().labels(value).</li>
  *   <li><b>Redraw:</b> takes effect on a chart that is already drawn.</li>
  * </ul>

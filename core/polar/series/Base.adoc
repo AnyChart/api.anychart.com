@@ -676,7 +676,7 @@ anychart.core.polar.series.Base.prototype.maxLabels;
 anychart.core.polar.series.Base.prototype.boostEnabled;
 
 /**
- * Setter for the boost rendering state.<br/><b>undefined</b> (default) and <b>null</b> turn boost on automatically, but only when the series has more points than {@link anychart.core.polar.series.Base#boostThreshold} <b>and</b> it is the only enabled series on the plot; only a line, polyline or marker series is taken in this mode; area, column, polygon and range column series need <b>true</b>. <b>true</b> bypasses both of those checks, except for the series noted below. <b>false</b> never boosts.<br/>Line, polyline, marker, area, column, polygon and range column series are drawn on the boost layer when this is <b>true</b>, a stacked column included. A polygon series of a chart with an inner radius is the exception: it is drawn through SVG, and <b>true</b> on it only prints a console warning naming the series type.<br/>A value of another type is converted to a boolean. <b>null</b> clears the value, so the getter returns <b>undefined</b>. A call on a drawn chart takes effect at once. Boost draws on a Canvas layer; the WebGL renderer is an optional module loaded with anychart.loadModule('boost-webgl') and falls back to Canvas when it is not present.
+ * Setter for the boost rendering state.<br/><b>undefined</b> (default) and <b>null</b> enable boost automatically, but only when the series has more points than {@link anychart.core.polar.series.Base#boostThreshold} <b>and</b> it is the only enabled series on the plot; only a line, polyline or marker series is boosted in this mode; area, column, polygon and range column series need <b>true</b>. <b>true</b> bypasses both of those checks, except for the series noted below. <b>false</b> never boosts.<br/>Line, polyline, marker, area, column, polygon and range column series are drawn on the boost layer when this is <b>true</b>, a stacked column included. A polygon series of a chart with an inner radius is the exception: it is drawn in SVG, and <b>true</b> on it only prints a console warning naming the series type.<br/>A value of another type is converted to a boolean. <b>null</b> clears the value, so the getter returns <b>undefined</b>. A call on a drawn chart takes effect immediately. Boost draws on a Canvas layer; the WebGL renderer is an optional module loaded with anychart.loadModule('boost-webgl') and falls back to Canvas when it is not present.
  * {docs:Common_Settings/Performance_Boost}Learn more about boost and decimation.{docs}
  * @example anychart.core.polar.series.Base.boostEnabled_set
  * @param {(boolean|null)=} opt_value [undefined] Value to set.
@@ -794,15 +794,15 @@ anychart.core.polar.series.Base.prototype.dateTimeGrouping;
  * Setter for the time grouping of the series: points of a series on a date-time x scale are merged into groups.
  * @detailed Sets how the points of the series are merged by time:
  * <ul>
- *   <li><b>Default:</b> the getter returns undefined, and the series follows dateTimeGrouping() of the chart, which is off unless set.</li>
+ *   <li><b>Default:</b> the getter returns undefined, and the series uses dateTimeGrouping() of the chart, which is disabled unless set.</li>
  *   <li><b>Chart:</b> a value set on the series overrides the value of the chart.</li>
- *   <li><b>true:</b> turns grouping on, every value of a group is averaged.</li>
- *   <li><b>String:</b> turns grouping on with that aggregation, one of 'average', 'sum', 'first', 'last', 'min', 'max' or 'auto'; case is ignored.</li>
- *   <li><b>Function:</b> function(rows, context) turns grouping on and returns the row {data, meta} of one group; rows are the rows of the group.</li>
+ *   <li><b>true:</b> enables grouping, every value of a group is averaged.</li>
+ *   <li><b>String:</b> enables grouping with that aggregation, one of 'average', 'sum', 'first', 'last', 'min', 'max' or 'auto'; case is ignored.</li>
+ *   <li><b>Function:</b> function(rows, context) enables grouping and returns the row {data, meta} of one group; rows are the rows of the group.</li>
  *   <li><b>Context:</b> the context object of the function has xField, yNames, series, start, end and interval; start, end and interval are in milliseconds.</li>
- *   <li><b>false/null:</b> turns grouping off.</li>
- *   <li><b>Other values:</b> a string that is not a name of an aggregation and a number turn grouping on, as true does.</li>
- *   <li><b>Interval:</b> the length of a group follows the width of the plot and the visible range of the scale.</li>
+ *   <li><b>false/null:</b> disables grouping.</li>
+ *   <li><b>Other values:</b> a string that is not a name of an aggregation and a number enable grouping, as true does.</li>
+ *   <li><b>Interval:</b> the length of a group depends on the width of the plot and the visible range of the scale.</li>
  *   <li><b>X scale:</b> only a series on a date-time x scale is grouped; on any other scale the option is stored and ignored.</li>
  *   <li><b>Redraw:</b> a call on a drawn chart changes the drawing.</li>
  * </ul>

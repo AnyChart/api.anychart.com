@@ -115,7 +115,7 @@ anychart.core.dependencyWheel.elements.Link.prototype.negative;
  *   <li><b>Unused settings:</b> fill and stroke have no effect in hatch mode, and hatchFill has no effect in fill mode.</li>
  *   <li><b>Functions:</b> fill and stroke accept a function whose context has the fields <b>from</b>, <b>to</b> and <b>value</b> of the data row.</li>
  *   <li><b>Invalid values:</b> a value that is not an object, such as a string or a number, is ignored without an error.</li>
- *   <li><b>null:</b> is ignored without an error, and the settings stay as they are.</li>
+ *   <li><b>null:</b> is ignored without an error, and the settings are not changed.</li>
  *   <li><b>Redraw:</b> takes effect on a chart that is already drawn.</li>
  * </ul>
  * See {@link anychart.charts.DependencyWheel#negativeMode} for the way the links with a negative weight are drawn.
@@ -178,7 +178,7 @@ anychart.core.dependencyWheel.elements.Link.prototype.fill;
  * @detailed
  * <ul>
  *   <li><b>Default:</b> a function that returns the link's source node color at 65% opacity.</li>
- *   <li><b>Source node color:</b> the fill the source node is painted with, so node().fill() is followed.</li>
+ *   <li><b>Source node color:</b> the fill the source node is painted with, so node().fill() is applied.</li>
  *   <li><b>Accepted values:</b> the same values {@link anychart.graphics.vector.Fill} accepts (a color string, an array or object of gradient/pattern settings), or a function returning a fill.</li>
  *   <li><b>Color mode:</b> which node the source color is taken from, and whether it blends into the target node's color, is controlled by {@link anychart.charts.DependencyWheel#colorMode}; a custom fill function overrides that resolution entirely.</li>
  *   <li><b>Fill function:</b> this.sourceColor in the function is that same source node color, with no opacity applied.</li>
@@ -252,7 +252,7 @@ anychart.core.dependencyWheel.elements.Link.prototype.labels;
  *   <li><b>object</b> - sets labels settings; an object with no <b>enabled</b> key is treated as enabled.</li>
  *   <li><b>Position:</b> the <b>position</b> setting of the labels takes 'start', 'middle' or 'end' and places the label near the source node, in the middle of the ribbon or near the target node.</li>
  *   <li><b>Position default:</b> 'start'.</li>
- *   <li><b>Row field:</b> the <b>labelPosition</b> field of a data row outranks the <b>position</b> setting for the label of that link.</li>
+ *   <li><b>Row field:</b> the <b>labelPosition</b> field of a data row overrides the <b>position</b> setting for the label of that link.</li>
  *   <li><b>Shortcut:</b> sets the labels of the normal state only; equivalent to {@link anychart.core.dependencyWheel.elements.Link#normal}().labels(value).</li>
  *   <li><b>Redraw:</b> takes effect on a chart that is already drawn.</li>
  * </ul>
@@ -327,11 +327,11 @@ anychart.core.dependencyWheel.elements.Link.prototype.arrow;
  *   <li><b>Purpose:</b> ends each ribbon at its target node with an arrowhead.</li>
  *   <li><b>Default:</b> the getter returns <code>{enabled: false}</code> and the ribbons have no arrowhead.</li>
  *   <li><b>Accepted values:</b> a boolean, or an object with <code>enabled</code> and <code>size</code>.</li>
- *   <li><b>Object without enabled:</b> an object that has no <code>enabled</code> field turns the arrowhead on.</li>
+ *   <li><b>Object without enabled:</b> an object that has no <code>enabled</code> field enables the arrowhead.</li>
  *   <li><b>Size:</b> the height of the arrowhead in pixels.</li>
  *   <li><b>Invalid size:</b> a size that is not a positive number is dropped and the height is calculated from the ribbon.</li>
- *   <li><b>Other values:</b> a truthy value such as a string turns the arrowhead on, and a falsy value such as 0 turns it off.</li>
- *   <li><b>null:</b> turns the arrowhead off.</li>
+ *   <li><b>Other values:</b> a truthy value such as a string enables the arrowhead, and a falsy value such as 0 disables it.</li>
+ *   <li><b>null:</b> disables the arrowhead.</li>
  *   <li><b>Shortcut:</b> sets the arrowhead of the normal state only; equivalent to normal().arrow(value).</li>
  *   <li><b>States:</b> hovered().arrow() and selected().arrow() accept the same values.</li>
  *   <li><b>Redraw:</b> takes effect on a chart that is already drawn.</li>

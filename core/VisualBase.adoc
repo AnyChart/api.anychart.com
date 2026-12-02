@@ -119,10 +119,10 @@ anychart.core.VisualBase.prototype.print;
  * @category Interactivity
  * @detailed
  * <ul>
- *   <li><b>Element:</b> for a title or a legend the method returns the root SVG group (g) that holds the drawn element.</li>
+ *   <li><b>Element:</b> for a title or a legend the method returns the root SVG group (g) that contains the drawn element.</li>
  *   <li><b>Before draw:</b> the method returns null until the element is rendered on the page.</li>
- *   <li><b>Nothing drawn:</b> an element that draws nothing, for example a disabled title or a legend that is off by default, returns null.</li>
- *   <li><b>Redraw:</b> the method returns the same element after the chart is redrawn, so attributes and styles set on it stay.</li>
+ *   <li><b>Nothing drawn:</b> an element that draws nothing, for example a disabled title or a legend that is disabled by default, returns null.</li>
+ *   <li><b>Redraw:</b> the method returns the same element after the chart is redrawn, so attributes and styles set on it remain.</li>
  *   <li><b>Disabled:</b> after enabled(false) on a drawn element the method returns the same element, which is no longer in the page.</li>
  *   <li><b>Disposed:</b> after the chart is disposed the method returns null.</li>
  *   <li><b>Not every element:</b> some elements, for example an axis, return null even when drawn.</li>
@@ -149,9 +149,9 @@ anychart.core.VisualBase.prototype.getDomElement;
  * <ul>
  *   <li><b>Several classes:</b> names separated by spaces are removed in one call.</li>
  *   <li><b>Before the first draw:</b> a class added and then removed before draw() is not on the element when it is rendered.</li>
- *   <li><b>Drawn chart:</b> the class leaves the element at once, without another call of draw().</li>
- *   <li><b>Any class:</b> the method also removes a class that other code put on the element directly, not through addClass().</li>
- *   <li><b>Lasting:</b> a removed class that other code puts back is removed again the next time the element redraws, until addClass() adds it.</li>
+ *   <li><b>Drawn chart:</b> the class is removed from the element immediately, without another call of draw().</li>
+ *   <li><b>Any class:</b> the method also removes a class that other code added to the element directly, not through addClass().</li>
+ *   <li><b>Persistence:</b> a removed class that other code adds back is removed again the next time the element redraws, until addClass() adds it.</li>
  *   <li><b>No effect:</b> a name that is not on the element, an empty string, null or a value that is not a string changes nothing.</li>
  *   <li><b>No DOM element:</b> an element for which getDomElement() returns null, such as a disabled title or an axis, has no class to remove.</li>
  * </ul>
@@ -233,15 +233,15 @@ anychart.core.VisualBase.prototype.parentBounds;
  *   <li><b>Several classes:</b> a string with names separated by spaces adds each name.</li>
  *   <li><b>Duplicates:</b> a name that is already on the element is not added twice.</li>
  *   <li><b>Before draw:</b> classes added before the chart is drawn are written to the element when it is drawn.</li>
- *   <li><b>Drawn chart:</b> a call on an element that is already drawn writes the classes at once, with no redraw.</li>
- *   <li><b>Redraw:</b> the classes stay on the element when the chart is redrawn and when it is moved to another container.</li>
+ *   <li><b>Drawn chart:</b> a call on an element that is already drawn writes the classes immediately, with no redraw.</li>
+ *   <li><b>Redraw:</b> the classes remain on the element when the chart is redrawn and when it is moved to another container.</li>
  *   <li><b>Disabled element:</b> classes added to a disabled element are written when it is enabled and drawn.</li>
  *   <li><b>Invalid input:</b> an empty string, null, a number, an array or an object is ignored and the element is returned unchanged.</li>
  *   <li><b>Styles:</b> the element takes the CSS rules the page defines for the class, for example opacity or filter.</li>
  *   <li><b>No element:</b> an element that has no DOM element of its own, such as an axis, keeps no class.</li>
  * </ul>
  * See {@link anychart.core.VisualBase#removeClass} for removing a class.
- * See {@link anychart.core.VisualBase#getDomElement} for the element that carries the classes.
+ * See {@link anychart.core.VisualBase#getDomElement} for the element that has the classes.
  * @example anychart.core.VisualBase.addClass
  * @param {string} className Class name, or several names separated by spaces.
  * @return {anychart.core.VisualBase} Self instance for method chaining.

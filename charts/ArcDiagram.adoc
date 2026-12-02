@@ -31,7 +31,7 @@ anychart.charts.ArcDiagram.prototype.data;
  * and the optional <b>group</b> field is used by the 'group' sort order.<br/>
  * The optional <b>labelPosition</b> field places the label of the row's link: 'start' by the source node,
  * 'middle' at the apex of the arc, 'end' by the target node (case-insensitive; any other value is ignored).
- * It outranks the position set in the link labels settings.<br/>
+ * It overrides the position set in the link labels settings.<br/>
  * Setting other data clears the selection.
  * @example anychart.charts.ArcDiagram.data_set_asArray
  * @example anychart.charts.ArcDiagram.data_set_labelPosition
@@ -207,13 +207,13 @@ anychart.charts.ArcDiagram.prototype.unselect;
  * @detailed
  * <ul>
  *   <li><b>Links:</b> every link that is selected itself or joins a selected node is one point in the array.</li>
- *   <li><b>Nodes:</b> a node is not a point; a selected node shows up in the array through the links that join it.</li>
+ *   <li><b>Nodes:</b> a node is not a point; a selected node appears in the array through the links that join it.</li>
  *   <li><b>Index:</b> getIndex() of a point returns the index of the link's row in the data.</li>
  *   <li><b>Row fields:</b> get('from'), get('to') and get('weight') of a point return the fields of the link's row.</li>
  *   <li><b>Empty:</b> with nothing selected the method returns an empty array.</li>
  *   <li><b>Before draw:</b> the method returns an empty array.</li>
- *   <li><b>Selection before draw:</b> a selection made before draw() shows up in the array after the chart is drawn.</li>
- *   <li><b>Node-lit links:</b> a link selected through a selected node stays selected until the node is unselected.</li>
+ *   <li><b>Selection before draw:</b> a selection made before draw() appears in the array after the chart is drawn.</li>
+ *   <li><b>Links of a selected node:</b> a link selected through a selected node remains selected until the node is unselected.</li>
  *   <li><b>Other data:</b> passing a different data object to data() clears the selection.</li>
  *   <li><b>Boost:</b> the method returns the same points when the links are drawn on a canvas with boostEnabled(true).</li>
  * </ul>
@@ -288,12 +288,12 @@ anychart.charts.ArcDiagram.prototype.nodeSpacing;
  *   <li><b>Percent:</b> a percent string such as '11%' is a share of the node line, and the getter returns it as that string.</li>
  *   <li><b>Row fits:</b> when the nodes and the gaps fit into the nodes span, the space left over widens every gap beyond the node spacing.</li>
  *   <li><b>Row does not fit:</b> when the nodes and the gaps do not fit into the nodes span, every gap is exactly the node spacing.</li>
- *   <li><b>Shrinking nodes:</b> in such a row, the nodes sized automatically get smaller.</li>
+ *   <li><b>Shrinking nodes:</b> in such a row, the nodes sized automatically become smaller.</li>
  *   <li><b>Wide rows:</b> nodes with their own width can make the row extend beyond the edges of the chart.</li>
- *   <li><b>Dense rows:</b> when nodes sized automatically do not fit into the chart even at their smallest size, the gaps get narrower than the node spacing and the row stays inside the chart.</li>
+ *   <li><b>Dense rows:</b> when nodes sized automatically do not fit into the chart even at their smallest size, the gaps become narrower than the node spacing and the row remains inside the chart.</li>
  *   <li><b>Shrinking gaps:</b> keepNodeSpacing(false) makes the gaps shrink together with the nodes when the row does not fit.</li>
  *   <li><b>Invalid values:</b> a string that does not start with a number, a boolean and a plain object are replaced by the default 30.</li>
- *   <li><b>Numeric strings:</b> a string that starts with a number, such as '40' or '40abc', is read as that number.</li>
+ *   <li><b>Numeric strings:</b> a string that starts with a number, such as '40' or '40abc', is converted to that number.</li>
  *   <li><b>Negative values:</b> a negative number is stored as given, and the chart is drawn with no smallest gap, as with 0.</li>
  *   <li><b>Null:</b> null is stored as given, and the chart is drawn with the default spacing.</li>
  *   <li><b>Redraw:</b> takes effect on a chart that is already drawn.</li>
@@ -326,17 +326,17 @@ anychart.charts.ArcDiagram.prototype.keepNodeSpacing;
 
 /**
  * Setter for the keep node spacing flag.<br/>
- * Controls whether the gaps between nodes stay at nodeSpacing() when the nodes and the gaps do not fit into nodesSpan(), or shrink together with the nodes.
+ * Controls whether the gaps between nodes remain at nodeSpacing() when the nodes and the gaps do not fit into nodesSpan(), or shrink together with the nodes.
  * @detailed
  * <ul>
  *   <li><b>Default:</b> true, so the gaps between nodes take priority over the size of the nodes.</li>
- *   <li><b>true:</b> when the row does not fit nodesSpan(), the gaps stay at nodeSpacing() and the automatically sized nodes are drawn smaller, down to 2 pixels.</li>
+ *   <li><b>true:</b> when the row does not fit nodesSpan(), the gaps remain at nodeSpacing() and the automatically sized nodes are drawn smaller, down to 2 pixels.</li>
  *   <li><b>false:</b> the nodes and the gaps shrink together, so the gaps are narrower than nodeSpacing().</li>
  *   <li><b>Row that fits:</b> when the nodes and the gaps fit into nodesSpan(), the flag has no effect.</li>
- *   <li><b>Per-node width:</b> with true, a node whose width is set through node().width() or node(name).width() keeps that width, and the row may be longer than nodesSpan() and run past the edges of the chart.</li>
+ *   <li><b>Per-node width:</b> with true, a node whose width is set through node().width() or node(name).width() keeps that width, and the row may be longer than nodesSpan() and extend beyond the edges of the chart.</li>
  *   <li><b>Dense row:</b> on a row too dense to keep the gaps at nodeSpacing() with 2-pixel nodes, the gaps are narrower than nodeSpacing() with either value.</li>
  *   <li><b>Zero spacing:</b> with nodeSpacing(0) the flag has no effect.</li>
- *   <li><b>Value types:</b> a value other than undefined is read as a boolean: 0, NaN, an empty string and null become false, any other value becomes true; undefined leaves the flag as it is.</li>
+ *   <li><b>Value types:</b> a value other than undefined is converted to a boolean: 0, NaN, an empty string and null become false, any other value becomes true; undefined does not change the flag.</li>
  *   <li><b>Redraw:</b> takes effect on a chart that is already drawn.</li>
  * </ul>
  * See {@link anychart.charts.ArcDiagram#nodeSpacing} for the gap between neighboring nodes.
@@ -465,7 +465,7 @@ anychart.charts.ArcDiagram.prototype.colorMode;
  * </ul>
  * Each mode takes the color the node is painted with, including a color set with node().fill().
  * In 'gradient' mode, nodes with the default fill are painted with a gradient from their palette color to a darker shade.
- * Any other value, null included, is read back as a string and draws the links as in 'source' mode.
+ * Any other value, null included, is returned by the getter as a string and draws the links as in 'source' mode.
  * A call after draw() recolors the drawn chart.
  * See {@link anychart.charts.ArcDiagram#linkColorFromNode} for links colored by the palette color of the node instead of its painted fill.
  * @example anychart.charts.ArcDiagram.colorMode_set
@@ -555,13 +555,13 @@ anychart.charts.ArcDiagram.prototype.linkColorFromNode;
  * @detailed
  * <ul>
  *   <li><b>Default:</b> true, so a link takes the fill its node is painted with through node().fill() or node(name).fill().</li>
- *   <li><b>Which node:</b> the link takes the fill of its source node, of its target node with colorMode('target'), and of both nodes as the two ends of the gradient with colorMode('gradient').</li>
- *   <li><b>false:</b> a link takes the palette color of its node, whatever fill the node is painted with.</li>
+ *   <li><b>Source of the fill:</b> the link takes the fill of its source node, of its target node with colorMode('target'), and of both nodes as the two ends of the gradient with colorMode('gradient').</li>
+ *   <li><b>false:</b> a link takes the palette color of its node, regardless of the fill the node is painted with.</li>
  *   <li><b>Unpainted nodes:</b> when the nodes keep their palette colors, both values draw the same links.</li>
  *   <li><b>Node states:</b> with true, the links of a hovered or selected node are based on the hovered or selected fill of that node.</li>
  *   <li><b>Source color:</b> this.sourceColor in a function passed to link().fill() is the color this flag chooses.</li>
  *   <li><b>Fixed link fill:</b> a link fill set to a color through link().fill() is not affected by this flag.</li>
- *   <li><b>Value types:</b> a value other than undefined is read as a boolean: 0, NaN, an empty string and null become false, any other value becomes true; undefined leaves the flag as it is.</li>
+ *   <li><b>Value types:</b> a value other than undefined is converted to a boolean: 0, NaN, an empty string and null become false, any other value becomes true; undefined does not change the flag.</li>
  *   <li><b>Redraw:</b> takes effect on a chart that is already drawn.</li>
  * </ul>
  * See {@link anychart.charts.ArcDiagram#colorMode} for the node a link takes its color from.
@@ -686,13 +686,13 @@ anychart.charts.ArcDiagram.prototype.boostEnabled;
  * @detailed
  * <ul>
  *   <li><b>Default:</b> false, so every link is an SVG path.</li>
- *   <li><b>true:</b> the links are drawn on a canvas layer, whatever the number of links; the nodes and the node labels stay SVG.</li>
- *   <li><b>WebGL:</b> when the boost-webgl module is on the page and the browser gives a WebGL context, the links are drawn by WebGL; otherwise they are drawn on a 2D canvas.</li>
- *   <li><b>First frame:</b> when the boost-canvas module is not on the page, the chart loads it once, the first draw shows the links as SVG, and the chart redraws them on the canvas when the module arrives.</li>
- *   <li><b>Interactivity:</b> hovering and clicking a link on the canvas raises pointMouseOver and pointClick for that link and selects it, and getSelectedPoints() returns it.</li>
+ *   <li><b>true:</b> the links are drawn on a canvas layer, regardless of the number of links; the nodes and the node labels remain SVG.</li>
+ *   <li><b>WebGL:</b> when the boost-webgl module is on the page and the browser provides a WebGL context, the links are drawn by WebGL; otherwise they are drawn on a 2D canvas.</li>
+ *   <li><b>First frame:</b> when the boost-canvas module is not on the page, the chart loads it once, the first draw shows the links as SVG, and the chart redraws them on the canvas when the module is loaded.</li>
+ *   <li><b>Interactivity:</b> hovering and clicking a link on the canvas dispatches pointMouseOver and pointClick for that link and selects it, and getSelectedPoints() returns it.</li>
  *   <li><b>Link limit:</b> maxLinksRendered() applies in the same way, and getRenderedLinksCount() returns the same number in both modes.</li>
  *   <li><b>Export:</b> toSvg() and the SVG export contain every drawn link as a vector path.</li>
- *   <li><b>Value types:</b> a value other than undefined is read as a boolean: 0, NaN, an empty string and null become false, any other value becomes true; undefined leaves the state as it is.</li>
+ *   <li><b>Value types:</b> a value other than undefined is converted to a boolean: 0, NaN, an empty string and null become false, any other value becomes true; undefined does not change the state.</li>
  *   <li><b>Redraw:</b> takes effect on a chart that is already drawn; false removes the canvas and draws the links as SVG paths again.</li>
  * </ul>
  * See {@link anychart.charts.ArcDiagram#maxLinksRendered} for the number of links drawn.
@@ -883,8 +883,8 @@ anychart.charts.ArcDiagram.prototype.scaleNodeSizes;
  *   <li><b>Only while weighted:</b> has no effect when weightedNodes() is false.</li>
  *   <li><b>Per-node width:</b> a node whose width is set through node().width() or node(name).width() is drawn at that width instead.</li>
  *   <li><b>Dense row:</b> on a row too dense for the mapped sizes, the nodes are scaled down and can be drawn smaller than minNodeSize().</li>
- *   <li><b>Other values:</b> any other value except undefined is read as a boolean, so 0 and an empty string turn the mapping off, and a non-empty string turns it on.</li>
- *   <li><b>Null:</b> null turns the mapping off, as false does.</li>
+ *   <li><b>Other values:</b> any other value except undefined is converted to a boolean, so 0 and an empty string disable the mapping, and a non-empty string enables it.</li>
+ *   <li><b>Null:</b> null disables the mapping, as false does.</li>
  *   <li><b>Redraw:</b> takes effect on a chart that is already drawn.</li>
  * </ul>
  * See {@link anychart.charts.ArcDiagram#minNodeSize} and {@link anychart.charts.ArcDiagram#maxNodeSize} for the two bounds.
@@ -980,13 +980,13 @@ anychart.charts.ArcDiagram.prototype.a11y;
  *   <li><b>Several classes:</b> a string with names separated by spaces adds each name.</li>
  *   <li><b>Duplicates:</b> a name that is already on the element is not added twice.</li>
  *   <li><b>Before draw:</b> classes added before the first draw() are written to the element when the chart is drawn.</li>
- *   <li><b>Drawn chart:</b> a call on a chart that is already drawn writes the classes to the element at once, with no redraw.</li>
- *   <li><b>Redraw:</b> the classes stay on the element when the chart is redrawn and when it is moved to another container.</li>
+ *   <li><b>Drawn chart:</b> a call on a chart that is already drawn writes the classes to the element immediately, with no redraw.</li>
+ *   <li><b>Redraw:</b> the classes remain on the element when the chart is redrawn and when it is moved to another container.</li>
  *   <li><b>Invalid input:</b> an empty string, null, a number, an array or an object is ignored and the chart is returned unchanged.</li>
  *   <li><b>Styles:</b> the chart takes the CSS rules the page defines for the class, for example opacity or filter.</li>
  * </ul>
  * See {@link anychart.charts.ArcDiagram#removeClass} for removing a class.
- * See {@link anychart.charts.ArcDiagram#getDomElement} for the element that carries the classes.
+ * See {@link anychart.charts.ArcDiagram#getDomElement} for the element that has the classes.
  * @example anychart.charts.ArcDiagram.addClass
  * @param {string} className One CSS class name, or several names separated by spaces.
  * @return {anychart.charts.ArcDiagram} Self instance for method chaining.
@@ -1040,18 +1040,18 @@ anychart.charts.ArcDiagram.prototype.coalesceRedraw;
  * Controls whether the changes made to a drawn chart in one synchronous block of code redraw it once, at the end of the block, instead of once per change.
  * @detailed
  * <ul>
- *   <li><b>Default:</b> false, so every change to a drawn chart redraws it at once and the chart markup is up to date right after each setter returns.</li>
- *   <li><b>true:</b> the first change to a drawn chart schedules one redraw for the end of the current synchronous block, as a microtask, and the next changes of the block add nothing to it.</li>
+ *   <li><b>Default:</b> false, so every change to a drawn chart redraws it immediately and the chart markup is up to date after each setter returns.</li>
+ *   <li><b>true:</b> the first change to a drawn chart schedules one redraw for the end of the current synchronous block, as a microtask, and later changes in the block do not schedule another redraw.</li>
  *   <li><b>Example:</b> five title() calls in a row redraw the chart once and dispatch one chartdraw event.</li>
- *   <li><b>Markup:</b> while the redraw is pending, the chart markup in the page still shows the state before the block; it is up to date after the block, and flushRedraw() brings it up to date at once.</li>
+ *   <li><b>Markup:</b> while the redraw is pending, the chart markup in the page still shows the state before the block; it is up to date after the block, and flushRedraw() updates it immediately.</li>
  *   <li><b>Reads:</b> the methods that read the drawn chart, such as toSvg(), saveAsPng(), print(), toCsv(), getStat(), getPixelBounds() and localToGlobal(), run the pending redraw first.</li>
- *   <li><b>At once:</b> draw(), flushRedraw(), container() and coalesceRedraw(false) run the pending redraw at once.</li>
+ *   <li><b>Immediate redraw:</b> draw(), flushRedraw(), container() and coalesceRedraw(false) run the pending redraw immediately.</li>
  *   <li><b>autoRedraw:</b> has an effect only while autoRedraw() is true; with autoRedraw(false) changes do not redraw the chart at all.</li>
- *   <li><b>Value types:</b> any value is read as a boolean: a truthy value turns merging on, a falsy value turns it off.</li>
- *   <li><b>Null:</b> null turns merging off.</li>
- *   <li><b>JSON:</b> toJson() writes coalesceRedraw: true only when merging is on, and fromJson() restores it.</li>
+ *   <li><b>Value types:</b> any value is converted to a boolean: a truthy value enables merging, a falsy value disables it.</li>
+ *   <li><b>Null:</b> null disables merging.</li>
+ *   <li><b>JSON:</b> toJson() writes coalesceRedraw: true only when merging is enabled, and fromJson() restores it.</li>
  * </ul>
- * See {@link anychart.charts.ArcDiagram#autoRedraw} for the flag that turns automatic redraws on.
+ * See {@link anychart.charts.ArcDiagram#autoRedraw} for the flag that enables automatic redraws.
  * @example anychart.charts.ArcDiagram.coalesceRedraw_set
  * @param {boolean=} opt_value [false] Whether to merge the redraws of one synchronous block into one.
  * @return {anychart.charts.ArcDiagram} Self instance for method chaining.
@@ -1066,12 +1066,12 @@ anychart.charts.ArcDiagram.prototype.coalesceRedraw;
 //----------------------------------------------------------------------------------------------------------------------
 
 /**
- * Runs the pending merged redraw of the chart at once.<br/>
- * With coalesceRedraw(true), the changes made to a drawn chart redraw it at the end of the current synchronous block; flushRedraw() draws them right away, so the chart markup in the page is up to date when the call returns.
+ * Runs the pending merged redraw of the chart immediately.<br/>
+ * With coalesceRedraw(true), the changes made to a drawn chart redraw it at the end of the current synchronous block; flushRedraw() draws them immediately, so the chart markup in the page is up to date when the call returns.
  * @detailed
  * <ul>
- *   <li><b>Pending redraw:</b> the chart is redrawn once, at once, and the redraw scheduled for the end of the block does not run again.</li>
- *   <li><b>Nothing pending:</b> the call does nothing, so it is safe to call at any time, also with coalesceRedraw(false).</li>
+ *   <li><b>Pending redraw:</b> the chart is redrawn once, immediately, and the redraw scheduled for the end of the block does not run again.</li>
+ *   <li><b>Nothing pending:</b> the call has no effect, so it can be called at any time, also with coalesceRedraw(false).</li>
  *   <li><b>autoRedraw:</b> with autoRedraw(false) the call draws nothing.</li>
  *   <li><b>Not drawn:</b> the call does not draw a chart that draw() has not drawn yet.</li>
  *   <li><b>Disposed:</b> on a disposed chart the call draws nothing and throws no error.</li>
@@ -1309,9 +1309,9 @@ anychart.charts.ArcDiagram.prototype.exports;
  * @category Specific settings
  * @detailed
  * <ul>
- *   <li><b>Element:</b> the root SVG group (g) of the chart, which holds the title, nodes, arcs and labels.</li>
+ *   <li><b>Element:</b> the root SVG group (g) of the chart, which contains the title, nodes, arcs and labels.</li>
  *   <li><b>Before draw:</b> the method returns null until the chart is rendered on the page.</li>
- *   <li><b>Redraw:</b> the method returns the same element after the chart is redrawn, so styles set on it stay.</li>
+ *   <li><b>Redraw:</b> the method returns the same element after the chart is redrawn, so styles set on it remain.</li>
  *   <li><b>Disabled:</b> after enabled(false) the method returns the same element, which is no longer in the page.</li>
  *   <li><b>Disposed:</b> after dispose() the method returns null.</li>
  *   <li><b>Read-only:</b> an argument passed to this method is ignored.</li>
@@ -1920,9 +1920,9 @@ anychart.charts.ArcDiagram.prototype.removeAllListeners;
  * <ul>
  *   <li><b>Several classes:</b> names separated by spaces are removed in one call.</li>
  *   <li><b>Before the first draw:</b> a class added and then removed before draw() is not on the element when the chart is rendered.</li>
- *   <li><b>Drawn chart:</b> the class leaves the element at once, without another call of draw().</li>
- *   <li><b>Any class:</b> the method also removes a class that other code put on the element directly, not through addClass().</li>
- *   <li><b>Lasting:</b> a removed class that other code puts back is removed again the next time the chart redraws, until addClass() adds it.</li>
+ *   <li><b>Drawn chart:</b> the class is removed from the element immediately, without another call of draw().</li>
+ *   <li><b>Any class:</b> the method also removes a class that other code added to the element directly, not through addClass().</li>
+ *   <li><b>Persistence:</b> a removed class that other code adds back is removed again the next time the chart redraws, until addClass() adds it.</li>
  *   <li><b>No effect:</b> a name that is not on the element, an empty string, null or a value that is not a string changes nothing.</li>
  * </ul>
  * See {@link anychart.charts.ArcDiagram#addClass} for adding classes.

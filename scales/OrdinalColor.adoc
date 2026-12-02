@@ -132,15 +132,15 @@ anychart.scales.OrdinalColor.prototype.autoRangesRounding;
  * <li><b>Purpose:</b> sets whether the limits of the ranges that the scale calculates from the data, when no ranges are set, are whole numbers.</li>
  * <li><b>Default:</b> <b>true</b>.</li>
  * <li><b>true:</b> the first limit is rounded down and every other limit is rounded up to a whole number.</li>
- * <li><b>false:</b> the limits stay fractional, the first limit is the minimum of the data and the last limit is the maximum.</li>
- * <li><b>Small spans:</b> with <b>true</b>, data that span less than 1 can fall into one range and get one color; with <b>false</b>, they are split into several ranges.</li>
- * <li><b>Invalid input:</b> a value of another type than boolean is converted to boolean, so 0 and an empty string give <b>false</b> and a non-empty string gives <b>true</b>.</li>
- * <li><b>null:</b> works as <b>false</b>.</li>
+ * <li><b>false:</b> the limits remain fractional, the first limit is the minimum of the data and the last limit is the maximum.</li>
+ * <li><b>Small spans:</b> with <b>true</b>, data that span less than 1 can fall into one range and take one color; with <b>false</b>, they are split into several ranges.</li>
+ * <li><b>Invalid input:</b> a value of another type than boolean is converted to boolean, so 0 and an empty string are converted to <b>false</b> and a non-empty string is converted to <b>true</b>.</li>
+ * <li><b>null:</b> is treated as <b>false</b>.</li>
  * <li><b>Redraw:</b> a call on a drawn chart takes effect, and the cells are repainted with the recalculated ranges.</li>
  * <li><b>Set ranges:</b> the setting does not change ranges set with ranges().</li>
  * <li><b>JSON:</b> toJson() contains the setting only when it is <b>false</b>.</li>
  * </ul>
- * See {@link anychart.scales.OrdinalColor#ranges} for setting the ranges by hand.
+ * See {@link anychart.scales.OrdinalColor#ranges} for setting the ranges manually.
  * See {@link anychart.scales.OrdinalColor#autoRangesMode} for the mode of the auto ranges.
  * @example anychart.scales.OrdinalColor.autoRangesRounding_set
  * @param {boolean=} opt_value [true] Whether the limits of the auto ranges are whole numbers.
@@ -172,12 +172,12 @@ anychart.scales.OrdinalColor.prototype.autoRangesMode;
  *   <li><b>Default:</b> 'equal', the groups are intervals of equal width that start at the minimum of the data.</li>
  *   <li><b>'quantile':</b> the limits of the groups are placed by the rank of the distinct data values, not at equal widths.</li>
  *   <li><b>Case:</b> the value is case-insensitive.</li>
- *   <li><b>Other values:</b> a value that does not read as 'equal' or 'quantile', including <b>null</b>, is ignored and the mode stays as it was.</li>
+ *   <li><b>Other values:</b> a value other than 'equal' or 'quantile', including <b>null</b>, is ignored and the mode is not changed.</li>
  *   <li><b>Ranges:</b> when ranges() are set, the mode has no effect.</li>
  *   <li><b>Limits:</b> autoRangesRounding() sets whether the limits of the groups are rounded.</li>
  *   <li><b>Drawn chart:</b> a call after draw() takes effect and the groups are calculated again.</li>
  * </ul>
- * See {@link anychart.scales.OrdinalColor#ranges} for setting the ranges by hand.
+ * See {@link anychart.scales.OrdinalColor#ranges} for setting the ranges manually.
  * @example anychart.scales.OrdinalColor.autoRangesMode_set
  * @param {string=} opt_value ['equal'] The mode of automatic ranges.
  * @return {anychart.scales.OrdinalColor} Self instance for method chaining.

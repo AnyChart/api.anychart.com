@@ -70,10 +70,10 @@ anychart.core.arcDiagram.elements.NodeLabelsFactory.prototype.overflow;
  * <ul>
  *   <li><b>Default:</b> 'hide'.</li>
  *   <li><b>'hide':</b> a label that does not fit its own side of the node line, or whose connector line would exceed connectorMaxLength(), is dropped instead of drawn; its text is then reported by {@link anychart.charts.ArcDiagram#getUnplacedNodeLabels}.</li>
- *   <li><b>'stack':</b> the labels are stacked in lanes, growing the label band at the arcs' expense; connectorMaxLength() is not consulted in this mode.</li>
- *   <li><b>No room in 'stack':</b> a label that finds no lane in the grown band is dropped and reported by getUnplacedNodeLabels().</li>
- *   <li><b>Links:</b> while any label is dropped for lack of room in 'stack', the chart draws no links.</li>
- *   <li><b>Invalid values:</b> an unrecognised value, null included, falls back to 'hide', even if a different mode was set before.</li>
+ *   <li><b>'stack':</b> the labels are stacked in lanes, which enlarges the label band and reduces the space for the arcs; connectorMaxLength() is not used in this mode.</li>
+ *   <li><b>No room in 'stack':</b> a label that cannot be placed in a lane of the grown band is dropped and reported by getUnplacedNodeLabels().</li>
+ *   <li><b>Links:</b> while any label is dropped because of insufficient space in 'stack', the chart draws no links.</li>
+ *   <li><b>Invalid values:</b> an unrecognized value, null included, falls back to 'hide', even if a different mode was set before.</li>
  *   <li><b>Read only off normal():</b> only the normal state's factory is consulted; setting it on the hovered or selected labels factory has no effect on layout.</li>
  *   <li><b>maxCount():</b> the labels kept by maxCount() are selected before either mode lays them out, so a label cut by maxCount() never reaches this overflow handling.</li>
  *   <li><b>Redraw:</b> takes effect on a chart that is already drawn.</li>

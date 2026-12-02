@@ -1718,17 +1718,17 @@ anychart.core.stock.Plot.prototype.boostThreshold;
 
 /**
  * Setter for the point count above which boost auto-enables for the series of the plot.<br/>
- * Only applies while boostEnabled() of the series, the plot and the chart is left unset.
+ * Only applies while boostEnabled() of the series, the plot and the chart is not set.
  * @detailed
  * <ul>
  *   <li><b>Default:</b> undefined; while it is not set, boostThreshold() of the chart applies to the plot.</li>
- *   <li><b>Priority:</b> a value of the plot wins over the chart value, and boostThreshold() of a series wins over the plot value.</li>
+ *   <li><b>Priority:</b> a value of the plot overrides the chart value, and boostThreshold() of a series overrides the plot value.</li>
  *   <li><b>Comparison:</b> a series is boosted when the number of its points in the current selection is greater than the threshold.</li>
  *   <li><b>Several series:</b> the threshold boosts a series only when it is the only enabled series of the plot.</li>
  *   <li><b>Grouping:</b> with grouping on, the grouped points are counted.</li>
  *   <li><b>Zero:</b> 0 never auto-enables boost by point count.</li>
  *   <li><b>Value type:</b> rounds to the nearest whole number; a numeric string is converted.</li>
- *   <li><b>Invalid values:</b> a non-numeric or negative value, including null, is read back as NaN, and the plot then follows boostThreshold() of the chart as when it is unset.</li>
+ *   <li><b>Invalid values:</b> a non-numeric or negative value, including null, is returned by the getter as NaN, and the plot then uses boostThreshold() of the chart as when it is unset.</li>
  *   <li><b>Redraw:</b> takes effect on a chart that is already drawn.</li>
  * </ul>
  * See {@link anychart.charts.Stock#boostThreshold} for the chart-level setting.
@@ -1759,18 +1759,18 @@ anychart.core.stock.Plot.prototype.boostSeriesThreshold;
  * Setter for the number of series from which the plot draws all of them on the boost layer.
  * @detailed
  * <ul>
- *   <li><b>Default:</b> undefined on a plot, which leaves the rule to the chart; the chart default is 0, which switches the rule off.</li>
- *   <li><b>Rule:</b> when the number of series of the plot that can be boosted reaches the value, every one of them is drawn on the boost layer, however few points it has.</li>
- *   <li><b>Priority:</b> a value set on the plot wins over the chart value, and 0 on the plot switches the rule off for this plot.</li>
- *   <li><b>Other options:</b> boostThreshold(0) or boostEnabled(false) on the plot switch the rule off for it.</li>
+ *   <li><b>Default:</b> undefined on a plot, so the chart value is used; the chart default is 0, which disables the rule.</li>
+ *   <li><b>Rule:</b> when the number of series of the plot that can be boosted reaches the value, every one of them is drawn on the boost layer, regardless of its point count.</li>
+ *   <li><b>Priority:</b> a value set on the plot overrides the chart value, and 0 on the plot disables the rule for this plot.</li>
+ *   <li><b>Other options:</b> boostThreshold(0) or boostEnabled(false) on the plot disables the rule for that plot.</li>
  *   <li><b>Fractions:</b> a fractional value is rounded to a whole number.</li>
- *   <li><b>Strings:</b> a numeric string such as "3" is read as the number.</li>
- *   <li><b>Invalid values:</b> a negative number, a boolean or a string that is not a number make the getter return NaN, and the plot then follows the chart value.</li>
- *   <li><b>null:</b> the getter returns NaN, and the plot follows the chart value.</li>
- *   <li><b>Drawn chart:</b> a call on a drawn chart redraws it, and the series are drawn as the new value says.</li>
+ *   <li><b>Strings:</b> a numeric string such as "3" is converted to the number.</li>
+ *   <li><b>Invalid values:</b> a negative number, a boolean or a string that is not a number make the getter return NaN, and the plot then uses the chart value.</li>
+ *   <li><b>null:</b> the getter returns NaN, and the plot uses the chart value.</li>
+ *   <li><b>Drawn chart:</b> a call on a drawn chart redraws it according to the new value.</li>
  *   <li><b>JSON:</b> the value is saved by toJson() when it is set on the plot.</li>
  * </ul>
- * See {@link anychart.core.stock.Plot#boostEnabled} for switching boost on or off.
+ * See {@link anychart.core.stock.Plot#boostEnabled} for enabling or disabling boost.
  * See {@link anychart.core.stock.Plot#boostThreshold} for the point count threshold.
  * @example anychart.core.stock.Plot.boostSeriesThreshold_set
  * @param {number=} opt_value [undefined] Value to set.
@@ -1797,14 +1797,14 @@ anychart.core.stock.Plot.prototype.boostEnabled;
 
 /**
  * Setter for the boost mode of the plot series.
- * @detailed Turns the drawing of the plot series on the boost layer (canvas, or WebGL when it is loaded) on or off.
+ * @detailed Enables or disables the drawing of the plot series on the boost layer (canvas, or WebGL when it is loaded).
  * <ul>
  *   <li><b>Default:</b> the getter returns <b>undefined</b> on a plot with no value set.</li>
- *   <li><b>true:</b> the series of the plot are drawn on the boost layer, whatever their point count.</li>
+ *   <li><b>true:</b> the series of the plot are drawn on the boost layer, regardless of their point count.</li>
  *   <li><b>false:</b> the series of the plot are drawn as SVG, even when the chart boostEnabled() is true.</li>
- *   <li><b>null:</b> the plot has no value of its own and the chart boostEnabled() decides.</li>
- *   <li><b>Invalid input:</b> a value of another type is read as a boolean, so 1 gives true and 0 gives false.</li>
- *   <li><b>Priority:</b> boostEnabled() of a series wins over the plot, and the plot wins over the chart.</li>
+ *   <li><b>null:</b> the plot has no value of its own and the chart boostEnabled() value is used.</li>
+ *   <li><b>Invalid input:</b> a value of another type is converted to a boolean, so 1 is converted to true and 0 is converted to false.</li>
+ *   <li><b>Priority:</b> boostEnabled() of a series overrides the plot, and the plot overrides the chart.</li>
  *   <li><b>Redraw:</b> a call on a drawn chart takes effect, and the chart redraws itself.</li>
  * </ul>
  * See {@link anychart.core.stock.Plot#boostEnabled} for the getter.
@@ -2463,7 +2463,7 @@ anychart.core.stock.Plot.prototype.baseline;
  * <ul>
  * <li><b>Default:</b> 0, the getter returns 0 on a plot that was not set.</li>
  * <li><b>Side of a point:</b> a column above the baseline is drawn up from it, a column below it is drawn down from it, and a column equal to it has no length.</li>
- * <li><b>Number as a string:</b> a string with a number, such as '3', is read as that number.</li>
+ * <li><b>Number as a string:</b> a string with a number, such as '3', is converted to that number.</li>
  * <li><b>Other types:</b> a value that is not a number, such as 'abc', makes the getter return NaN, and the series are drawn against 0.</li>
  * <li><b>null:</b> null restores the default 0.</li>
  * <li><b>Drawn chart:</b> a call after draw() redraws the series of the plot against the new baseline.</li>

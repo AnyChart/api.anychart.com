@@ -821,7 +821,7 @@ anychart.core.cartesian.series.Base.prototype.xMode;
 anychart.core.cartesian.series.Base.prototype.boostEnabled;
 
 /**
- * Setter for the boost rendering state.<br/><b>null</b> (default) turns boost on automatically, but only when the series has more points than {@link anychart.core.cartesian.series.Base#boostThreshold} <b>and</b> it is the only enabled series on the plot. <b>true</b> bypasses both of those checks, but not the exclusions in the note below. <b>false</b> never boosts.<br/><b>Note</b>: Boost is refused to some stacked series, for example stacked 3D, stick and lollipop series, whatever this option is set to. Such a series never gets a boost canvas and draws through SVG; setting this to <b>true</b> on one of them only prints a console warning naming the series type. Many series types, among them area, range, OHLC, box, stick, jump line, lollipop and 3D series, are never boosted automatically; they boost only when this is set to <b>true</b>. Boost draws on a Canvas layer; the WebGL renderer is an optional module loaded with anychart.loadModule('boost-webgl') and falls back to Canvas when it is not present.
+ * Setter for the boost rendering state.<br/><b>null</b> (default) enables boost automatically, but only when the series has more points than {@link anychart.core.cartesian.series.Base#boostThreshold} <b>and</b> it is the only enabled series on the plot. <b>true</b> bypasses both of those checks, but not the exclusions in the note below. <b>false</b> never boosts.<br/><b>Note</b>: Boost is not applied to some stacked series, for example stacked 3D, stick and lollipop series, regardless of this option. Such a series is never drawn on a boost canvas and is drawn in SVG; setting this to <b>true</b> on one of them only prints a console warning naming the series type. Many series types, among them area, range, OHLC, box, stick, jump line, lollipop and 3D series, are never boosted automatically; they boost only when this is set to <b>true</b>. Boost draws on a Canvas layer; the WebGL renderer is an optional module loaded with anychart.loadModule('boost-webgl') and falls back to Canvas when it is not present.
  * {docs:Common_Settings/Performance_Boost}Learn more about boost and decimation.{docs}
  * @example anychart.core.cartesian.series.Base.boostEnabled_set
  * @param {(boolean|null)=} opt_value [null] Value to set.
@@ -847,7 +847,7 @@ anychart.core.cartesian.series.Base.prototype.boostEnabled;
 anychart.core.cartesian.series.Base.prototype.boostThreshold;
 
 /**
- * Setter for the number of points above which boost switches on automatically.
+ * Setter for the number of points above which boost is enabled automatically.
  * @detailed
  * <ul>
  * <li><b>Default:</b> the getter returns undefined until a value is set, and the chart's boostThreshold() (5000 by default) applies.</li>
@@ -856,9 +856,9 @@ anychart.core.cartesian.series.Base.prototype.boostThreshold;
  * <li><b>Invalid value and null:</b> null, a non-numeric string and a negative number leave the getter returning null.</li>
  * <li><b>Redraw:</b> a call on a drawn chart takes effect.</li>
  * <li><b>Boost flag:</b> the threshold applies only while boostEnabled() is null.</li>
- * <li><b>Other series:</b> the automatic switch works only when the series is the only enabled series of its plot.</li>
- * <li><b>Series types:</b> line-type, column-type and marker-type series switch on automatically; area, range, box, OHLC and hybrid series need boostEnabled(true).</li>
- * <li><b>Zero and priority:</b> the value 0 turns the automatic switch off, and a value set on the series wins over the one set on the chart.</li>
+ * <li><b>Other series:</b> automatic boost works only when the series is the only enabled series of its plot.</li>
+ * <li><b>Series types:</b> line-type, column-type and marker-type series are boosted automatically; area, range, box, OHLC and hybrid series need boostEnabled(true).</li>
+ * <li><b>Zero and priority:</b> the value 0 disables automatic boost, and a value set on the series overrides the one set on the chart.</li>
  * </ul>
  * See {@link anychart.core.cartesian.series.Base#boostEnabled} for forcing boost on or off.
  * @example anychart.core.cartesian.series.Base.boostThreshold_set
@@ -917,13 +917,13 @@ anychart.core.cartesian.series.Base.prototype.decimationAlgorithm;
  *   <li><b>'min-max'</b> - keeps the extremes of every bucket, so peaks and troughs survive.</li>
  *   <li><b>'m4'</b> - keeps the first, the last, the lowest and the highest point of every bucket.</li>
  *   <li><b>'minmax-lttb'</b> - selects the extremes of finer buckets first, then thins them with <b>'lttb'</b>.</li>
- *   <li><b>function(rows, maxPoints, context)</b> - your own thinning; it returns the rows to draw and is called only when the series has more rows than maxPointsRendered().</li>
+ *   <li><b>function(rows, maxPoints, context)</b> - custom thinning; it returns the rows to draw and is called only when the series has more rows than maxPointsRendered().</li>
  * </ul>
  * <ul>
  *   <li><b>Default:</b> the getter returns undefined on a series that was not set, and the series is thinned as with 'auto'.</li>
  *   <li><b>Names:</b> a name is accepted in any letter case and the getter returns it in lower case.</li>
- *   <li><b>Function:</b> rows are objects with data and meta fields in drawing order, and context holds xField, yField, yNames and series.</li>
- *   <li><b>Series with high and low:</b> ohlc, candlestick, hilo and range series keep the highest high and the lowest low of every bucket whatever value is set.</li>
+ *   <li><b>Function:</b> rows are objects with data and meta fields in drawing order, and context contains xField, yField, yNames and series.</li>
+ *   <li><b>Series with high and low:</b> ohlc, candlestick, hilo and range series keep the highest high and the lowest low of every bucket regardless of the value set.</li>
  *   <li><b>Invalid value:</b> a value of another type, a name that is not listed and null set 'auto' and log a warning.</li>
  *   <li><b>Drawn chart:</b> a call after draw() takes effect and the chart is redrawn.</li>
  * </ul>
@@ -956,21 +956,21 @@ anychart.core.cartesian.series.Base.prototype.dateTimeGrouping;
  * Setter for the date-time grouping of the series, which merges the points of a series on a date-time x scale into one point per time interval.
  * @detailed
  * <ul>
- *   <li><b>Default:</b> not set (the getter returns undefined), which is the same as off.</li>
+ *   <li><b>Default:</b> not set (the getter returns undefined), which is the same as disabled.</li>
  *   <li><b>Chart value:</b> a value set on the chart is used when the series has none.</li>
- *   <li><b>true:</b> grouping is on with the 'auto' aggregation.</li>
- *   <li><b>String:</b> <b>'average'</b>, <b>'sum'</b>, <b>'first'</b>, <b>'last'</b>, <b>'min'</b>, <b>'max'</b> or <b>'auto'</b> picks the aggregation, case-insensitive.</li>
+ *   <li><b>true:</b> grouping is enabled with the 'auto' aggregation.</li>
+ *   <li><b>String:</b> <b>'average'</b>, <b>'sum'</b>, <b>'first'</b>, <b>'last'</b>, <b>'min'</b>, <b>'max'</b> or <b>'auto'</b> sets the aggregation, case-insensitive.</li>
  *   <li><b>'auto':</b> a value field is averaged; open takes the first value of a group, high the highest, low the lowest, close the last.</li>
- *   <li><b>Function:</b> function(rows, context) returns the row {data, meta} of one group; the row is what gets drawn.</li>
- *   <li><b>false or null:</b> grouping is off.</li>
- *   <li><b>Series over chart:</b> false on the series wins over a value set on the chart.</li>
- *   <li><b>Other values:</b> a string that is not an aggregation name, a number and an object all switch grouping on and are read back as true.</li>
- *   <li><b>Interval:</b> the interval is chosen from the plot width and the visible range, so it follows zoom.</li>
+ *   <li><b>Function:</b> function(rows, context) returns the row {data, meta} of one group; this row is drawn.</li>
+ *   <li><b>false or null:</b> grouping is disabled.</li>
+ *   <li><b>Series value:</b> false on the series overrides a value set on the chart.</li>
+ *   <li><b>Other values:</b> a string that is not an aggregation name, a number and an object all enable grouping and are returned by the getter as true.</li>
+ *   <li><b>Interval:</b> the interval is chosen from the plot width and the visible range, so it changes with the zoom.</li>
  *   <li><b>Scope:</b> only a series on a date-time x scale is grouped.</li>
  *   <li><b>Few points:</b> with fewer points than the plot can show, nothing is merged.</li>
  *   <li><b>Boost:</b> a series drawn with boost is not grouped.</li>
  *   <li><b>Sum:</b> the y scale is calculated from the source points, so sums above its range are drawn outside the plot.</li>
- *   <li><b>Redraw:</b> a call on a drawn chart takes effect at once.</li>
+ *   <li><b>Redraw:</b> a call on a drawn chart takes effect immediately.</li>
  *   <li><b>Serialization:</b> toJson() writes a name or true and skips a function with a warning.</li>
  * </ul>
  * See {@link anychart.core.cartesian.series.Base#maxPointsRendered} for the limit of points drawn per series.

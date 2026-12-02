@@ -1075,11 +1075,11 @@ anychart.core.gantt.TimeLineHeader.LevelWrapper.prototype.labelOverflow;
  * Setter for the label overflow mode of the level.
  * @detailed Sets what the level does with a label that does not fit its cell.
  *  <ul>
- *    <li><b>Default:</b> 'clip', the label is drawn as it is and cut by the cell.</li>
+ *    <li><b>Default:</b> 'clip', the label is drawn unchanged and clipped by the cell.</li>
  *    <li><b>'resolve':</b> with explicit formats(), the font of the shortest format is reduced to fit the cell, and the labels of the level are not drawn when it still does not fit.</li>
  *    <li><b>Accepted values:</b> 'clip' and 'resolve', case-insensitive.</li>
- *    <li><b>Invalid value:</b> any other value gives 'clip'.</li>
- *    <li><b>null:</b> gives 'clip'.</li>
+ *    <li><b>Invalid value:</b> any other value sets 'clip'.</li>
+ *    <li><b>null:</b> sets 'clip'.</li>
  *    <li><b>Drawn chart:</b> a call after draw() takes effect.</li>
  *  </ul>
  * @example anychart.core.gantt.TimeLineHeader.LevelWrapper.labelOverflow_set
@@ -2158,10 +2158,10 @@ anychart.core.gantt.TimeLineHeader.Level.prototype.formats;
  *   <li><b>Default:</b> null, the level uses the formats of its time unit.</li>
  *   <li><b>Values:</b> a date-time pattern string, a function, or an array of them.</li>
  *   <li><b>Order:</b> list the formats in order of preference; the first format of the list is used when it fits the cell.</li>
- *   <li><b>Function:</b> it is called with an object holding tickValue, end and scale, plus unit and count for a cell label, as its argument and as this.</li>
- *   <li><b>Function result:</b> the returned value is drawn as the label; a function that returns nothing gives an empty label.</li>
+ *   <li><b>Function:</b> it is called with an object containing tickValue, end and scale, plus unit and count for a cell label, as its argument and as this.</li>
+ *   <li><b>Function result:</b> the returned value is drawn as the label; a function that returns nothing results in an empty label.</li>
  *   <li><b>Other types:</b> a value that is not a string, a function or an array of them is not supported and the call can throw an error.</li>
- *   <li><b>null:</b> removes the formats set, the level goes back to the formats of its time unit.</li>
+ *   <li><b>null:</b> removes the formats set, the level reverts to the formats of its time unit.</li>
  *   <li><b>Drawn chart:</b> a call after draw() redraws the labels of the level.</li>
  * </ul>
  * @example anychart.core.gantt.TimeLineHeader.Level.formats_set

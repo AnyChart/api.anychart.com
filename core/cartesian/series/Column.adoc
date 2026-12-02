@@ -637,7 +637,7 @@ anychart.core.cartesian.series.Column.prototype.minPointLength;
  *   <li><b>Value equal to the baseline:</b> the column is drawn with the minimum length on the side of greater values.</li>
  *   <li><b>Minimum length 0:</b> a value equal to the baseline has no length.</li>
  *   <li><b>Percent stack:</b> the setting has no effect when the y scale stacks in percent mode.</li>
- *   <li><b>Negative number:</b> it works as its absolute value.</li>
+ *   <li><b>Negative number:</b> it is treated as its absolute value.</li>
  *   <li><b>Invalid value:</b> a value that is not a number or a percent string, such as 'abc' or true, removes the value of the series; the getter returns 0 and the series uses the chart's minPointLength().</li>
  *   <li><b>null:</b> removes the value of the series; the getter returns 0 and the series uses the chart's minPointLength().</li>
  *   <li><b>Redraw:</b> a call on a drawn chart redraws the series with the new length.</li>
@@ -664,14 +664,14 @@ anychart.core.cartesian.series.Column.prototype.zeroPointsVisible;
  * Setter for the zero points visibility setting.
  * @detailed
  * <ul>
- * <li><b>Purpose:</b> with <code>false</code> the points whose value is 0 are left out of the series: no column and no label.</li>
+ * <li><b>Purpose:</b> with <code>false</code> the points whose value is 0 are omitted from the series: no column and no label.</li>
  * <li><b>Default:</b> the getter returns <code>undefined</code> on a series where the setting was never called, and zero points are drawn.</li>
  * <li><b>Values:</b> <code>true</code> draws zero points, <code>false</code> hides them.</li>
- * <li><b>Other types:</b> a value of another type is converted to boolean, so <code>'abc'</code> acts as <code>true</code> and <code>0</code> as <code>false</code>.</li>
+ * <li><b>Other types:</b> a value of another type is converted to boolean, so <code>'abc'</code> is treated as <code>true</code> and <code>0</code> as <code>false</code>.</li>
  * <li><b>null:</b> <code>null</code> is converted to <code>false</code> and hides zero points.</li>
- * <li><b>Redraw:</b> a call on a drawn chart takes effect at once.</li>
- * <li><b>Neighbours:</b> the other columns keep their places; a point with no value (<code>null</code>) is not a zero point.</li>
- * <li><b>Stacked columns:</b> a hidden zero point takes no room in the stack.</li>
+ * <li><b>Redraw:</b> a call on a drawn chart takes effect immediately.</li>
+ * <li><b>Neighbors:</b> the other columns keep their places; a point with no value (<code>null</code>) is not a zero point.</li>
+ * <li><b>Stacked columns:</b> a hidden zero point takes no space in the stack.</li>
  * </ul>
  * See {@link anychart.core.cartesian.series.Column#minPointLength} for the minimum length of a column.
  * @example anychart.core.cartesian.series.Column.zeroPointsVisible_set

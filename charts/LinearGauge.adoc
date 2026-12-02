@@ -1501,9 +1501,9 @@ anychart.charts.LinearGauge.prototype.removeAllListeners;
  * <ul>
  *   <li><b>Several classes:</b> names separated by spaces are removed in one call.</li>
  *   <li><b>Before the first draw:</b> a class added and then removed before draw() is not on the element when the chart is rendered.</li>
- *   <li><b>Drawn chart:</b> the class leaves the element at once, without another call of draw().</li>
- *   <li><b>Any class:</b> the method also removes a class that other code put on the element directly, not through addClass().</li>
- *   <li><b>Lasting:</b> a removed class that other code puts back is removed again the next time the chart redraws, until addClass() adds it.</li>
+ *   <li><b>Drawn chart:</b> the class is removed from the element immediately, without another call of draw().</li>
+ *   <li><b>Any class:</b> the method also removes a class that other code added to the element directly, not through addClass().</li>
+ *   <li><b>Persistence:</b> a removed class that other code adds back is removed again the next time the chart redraws, until addClass() adds it.</li>
  *   <li><b>No effect:</b> a name that is not on the element, an empty string, null or a value that is not a string changes nothing.</li>
  * </ul>
  * See {@link anychart.charts.LinearGauge#addClass} for adding classes.
@@ -1906,7 +1906,7 @@ anychart.charts.LinearGauge.prototype.exports;
  * <ul>
  *   <li><b>Element:</b> the root SVG group (g) of the chart.</li>
  *   <li><b>Before draw:</b> the method returns null until the chart is rendered on the page.</li>
- *   <li><b>Redraw:</b> the method returns the same element after the chart is redrawn, so styles set on it stay.</li>
+ *   <li><b>Redraw:</b> the method returns the same element after the chart is redrawn, so styles set on it remain.</li>
  *   <li><b>Disabled:</b> after enabled(false) the method returns the same element, which is no longer in the page.</li>
  *   <li><b>Disposed:</b> after dispose() the method returns null.</li>
  *   <li><b>Read-only:</b> an argument passed to this method is ignored.</li>
@@ -1965,18 +1965,18 @@ anychart.charts.LinearGauge.prototype.coalesceRedraw;
  * Controls whether the changes made to a drawn chart in one synchronous block of code redraw it once, at the end of the block, instead of once per change.
  * @detailed
  * <ul>
- *   <li><b>Default:</b> false, so every change to a drawn chart redraws it at once and the chart markup is up to date right after each setter returns.</li>
- *   <li><b>true:</b> the first change to a drawn chart schedules one redraw for the end of the current synchronous block, as a microtask, and the next changes of the block add nothing to it.</li>
+ *   <li><b>Default:</b> false, so every change to a drawn chart redraws it immediately and the chart markup is up to date after each setter returns.</li>
+ *   <li><b>true:</b> the first change to a drawn chart schedules one redraw for the end of the current synchronous block, as a microtask, and later changes in the block do not schedule another redraw.</li>
  *   <li><b>Example:</b> five title() calls in a row redraw the chart once and dispatch one chartdraw event.</li>
- *   <li><b>Markup:</b> while the redraw is pending, the chart markup in the page still shows the state before the block; it is up to date after the block, and flushRedraw() brings it up to date at once.</li>
+ *   <li><b>Markup:</b> while the redraw is pending, the chart markup in the page still shows the state before the block; it is up to date after the block, and flushRedraw() updates it immediately.</li>
  *   <li><b>Reads:</b> the methods that read the drawn chart, such as toSvg(), saveAsPng(), print(), toCsv(), getStat(), getPixelBounds() and localToGlobal(), run the pending redraw first.</li>
- *   <li><b>At once:</b> draw(), flushRedraw(), container() and coalesceRedraw(false) run the pending redraw at once.</li>
+ *   <li><b>Immediate redraw:</b> draw(), flushRedraw(), container() and coalesceRedraw(false) run the pending redraw immediately.</li>
  *   <li><b>autoRedraw:</b> has an effect only while autoRedraw() is true; with autoRedraw(false) changes do not redraw the chart at all.</li>
- *   <li><b>Value types:</b> any value is read as a boolean: a truthy value turns merging on, a falsy value turns it off.</li>
- *   <li><b>Null:</b> null turns merging off.</li>
- *   <li><b>JSON:</b> toJson() writes coalesceRedraw: true only when merging is on, and fromJson() restores it.</li>
+ *   <li><b>Value types:</b> any value is converted to a boolean: a truthy value enables merging, a falsy value disables it.</li>
+ *   <li><b>Null:</b> null disables merging.</li>
+ *   <li><b>JSON:</b> toJson() writes coalesceRedraw: true only when merging is enabled, and fromJson() restores it.</li>
  * </ul>
- * See {@link anychart.charts.LinearGauge#autoRedraw} for the flag that turns automatic redraws on.
+ * See {@link anychart.charts.LinearGauge#autoRedraw} for the flag that enables automatic redraws.
  * @example anychart.charts.LinearGauge.coalesceRedraw_set
  * @param {boolean=} opt_value [false] Whether to merge the redraws of one synchronous block into one.
  * @return {anychart.charts.LinearGauge} Self instance for method chaining.
@@ -1991,12 +1991,12 @@ anychart.charts.LinearGauge.prototype.coalesceRedraw;
 //----------------------------------------------------------------------------------------------------------------------
 
 /**
- * Runs the pending merged redraw of the chart at once.<br/>
- * With coalesceRedraw(true), the changes made to a drawn chart redraw it at the end of the current synchronous block; flushRedraw() draws them right away, so the chart markup in the page is up to date when the call returns.
+ * Runs the pending merged redraw of the chart immediately.<br/>
+ * With coalesceRedraw(true), the changes made to a drawn chart redraw it at the end of the current synchronous block; flushRedraw() draws them immediately, so the chart markup in the page is up to date when the call returns.
  * @detailed
  * <ul>
- *   <li><b>Pending redraw:</b> the chart is redrawn once, at once, and the redraw scheduled for the end of the block does not run again.</li>
- *   <li><b>Nothing pending:</b> the call does nothing, so it is safe to call at any time, also with coalesceRedraw(false).</li>
+ *   <li><b>Pending redraw:</b> the chart is redrawn once, immediately, and the redraw scheduled for the end of the block does not run again.</li>
+ *   <li><b>Nothing pending:</b> the call has no effect, so it can be called at any time, also with coalesceRedraw(false).</li>
  *   <li><b>autoRedraw:</b> with autoRedraw(false) the call draws nothing.</li>
  *   <li><b>Not drawn:</b> the call does not draw a chart that draw() has not drawn yet.</li>
  *   <li><b>Disposed:</b> on a disposed chart the call draws nothing and throws no error.</li>
@@ -2115,13 +2115,13 @@ anychart.charts.LinearGauge.prototype.a11y;
  *   <li><b>Several classes:</b> a string with names separated by spaces adds each name.</li>
  *   <li><b>Duplicates:</b> a name that is already on the element is not added twice.</li>
  *   <li><b>Before draw:</b> classes added before the first draw() are written to the element when the chart is drawn.</li>
- *   <li><b>Drawn chart:</b> a call on a chart that is already drawn writes the classes to the element at once, with no redraw.</li>
- *   <li><b>Redraw:</b> the classes stay on the element when the chart is redrawn and when it is moved to another container.</li>
+ *   <li><b>Drawn chart:</b> a call on a chart that is already drawn writes the classes to the element immediately, with no redraw.</li>
+ *   <li><b>Redraw:</b> the classes remain on the element when the chart is redrawn and when it is moved to another container.</li>
  *   <li><b>Invalid input:</b> an empty string, null, a number, an array or an object is ignored and the chart is returned unchanged.</li>
  *   <li><b>Styles:</b> the chart takes the CSS rules the page defines for the class, for example opacity or filter.</li>
  * </ul>
  * See {@link anychart.charts.LinearGauge#removeClass} for removing a class.
- * See {@link anychart.charts.LinearGauge#getDomElement} for the element that carries the classes.
+ * See {@link anychart.charts.LinearGauge#getDomElement} for the element that has the classes.
  * @example anychart.charts.LinearGauge.addClass
  * @param {string} className One CSS class name, or several names separated by spaces.
  * @return {anychart.charts.LinearGauge} Self instance for method chaining.

@@ -167,8 +167,8 @@ anychart.core.annotations.Base.prototype.followChartOrientation;
  *   <li><b>Default:</b> true.</li>
  *   <li><b>true:</b> on a chart with isVertical() true (a bar chart, or any chart after isVertical(true)) the x anchors of a line, shape or marker annotation are laid out along the vertical axis and the value anchors along the horizontal one.</li>
  *   <li><b>false:</b> the x anchors are always laid out along the horizontal axis of the screen and the value anchors along the vertical one.</li>
- *   <li><b>Invalid value:</b> a value of another type is converted to boolean, so a non-empty string or an object gives true and 0 or an empty string gives false.</li>
- *   <li><b>null:</b> works as false.</li>
+ *   <li><b>Invalid value:</b> a value of another type is converted to boolean, so a non-empty string or an object is converted to true and 0 or an empty string is converted to false.</li>
+ *   <li><b>null:</b> is treated as false.</li>
  *   <li><b>Redraw:</b> a call on a drawn chart changes the layout of the annotation.</li>
  *   <li><b>Charts with isVertical() false, verticalRange() and horizontalRange():</b> the layout does not depend on the option.</li>
  * </ul>
@@ -278,12 +278,12 @@ anychart.core.annotations.Base.prototype.tooltip;
  *   <li><b>Default:</b> the tooltip is disabled, <code>tooltip().enabled()</code> returns <code>false</code>.</li>
  *   <li><b>Boolean:</b> <code>true</code> enables the tooltip and <code>false</code> disables it.</li>
  *   <li><b>Object:</b> sets the tooltip settings, such as <code>enabled</code>, <code>format</code> or <code>background</code>.</li>
- *   <li><b>Invalid input:</b> a string or a number leaves the tooltip as it was.</li>
+ *   <li><b>Invalid input:</b> a string or a number does not change the tooltip.</li>
  *   <li><b>null:</b> disables the tooltip.</li>
  *   <li><b>Text:</b> by default the tooltip shows the annotation type, then one line <code>name: value</code> for each anchor the annotation has.</li>
  *   <li><b>Format:</b> the <code>format</code> function reads <code>this.type</code>, the anchors such as <code>this.xAnchor</code> and <code>this.valueAnchor</code>, and <code>this.annotation</code>.</li>
  *   <li><b>Title and separator:</b> both are disabled by default.</li>
- *   <li><b>Hide:</b> the tooltip is hidden when the pointer leaves the annotation.</li>
+ *   <li><b>Hide:</b> the tooltip is hidden when the pointer moves off the annotation.</li>
  *   <li><b>Redraw:</b> a call on a drawn chart takes effect the next time the pointer enters the annotation.</li>
  * </ul>
  * See {@link anychart.core.ui.Tooltip} for the tooltip settings.

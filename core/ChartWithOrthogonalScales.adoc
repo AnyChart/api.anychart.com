@@ -70,11 +70,11 @@ anychart.core.ChartWithOrthogonalScales.prototype.decimationAlgorithm;
  *   <li><b>'m4':</b> keeps the first, last, lowest and highest point of every bucket.</li>
  *   <li><b>'minmax-lttb':</b> pre-selects the extremes of every bucket, then thins the result with 'lttb'.</li>
  *   <li><b>Function:</b> function(rows, maxPoints, context) returns the rows to draw; it receives the rows of the series, the limit and an object with xField, yField, yNames and series.</li>
- *   <li><b>Letter case:</b> names are accepted in any letter case and read back in lower case.</li>
+ *   <li><b>Letter case:</b> names are accepted in any letter case and returned by the getter in lower case.</li>
  *   <li><b>Invalid values:</b> a string that is none of the names, and a value of another type, set 'auto' and log a warning.</li>
  *   <li><b>null:</b> sets 'auto' and logs a warning.</li>
- *   <li><b>Redraw:</b> the new value is read back at once, and the drawn points follow it after the next change that redraws the chart.</li>
- *   <li><b>JSON:</b> toJson() writes a name and leaves out a function with a warning.</li>
+ *   <li><b>Redraw:</b> the getter returns the new value immediately, and the drawn points are updated after the next change that redraws the chart.</li>
+ *   <li><b>JSON:</b> toJson() writes a name and skips a function with a warning.</li>
  * </ul>
  * See {@link anychart.charts.Cartesian#decimationAlgorithm} for the chart-level setting.
  * @example anychart.core.ChartWithOrthogonalScales.decimationAlgorithm_set

@@ -673,13 +673,13 @@ anychart.core.scatter.series.Base.prototype.decimationAlgorithm;
  *   <li><b>'min-max'</b> - keeps the extremes of every bucket, so peaks and troughs survive.</li>
  *   <li><b>'m4'</b> - keeps the first, last, lowest and highest point of every bucket.</li>
  *   <li><b>'minmax-lttb'</b> - pre-selects the extremes of every bucket, then thins the result with <b>'lttb'</b>.</li>
- *   <li><b>function(rows, maxPoints, context)</b> - your own thinning; it returns the rows to draw.</li>
+ *   <li><b>function(rows, maxPoints, context)</b> - custom thinning; it returns the rows to draw.</li>
  * </ul>
  * The thinning applies only when the series has more points than maxPointsRendered().<br/>
  * A function is called once per draw with the rows of the series ({data, meta}) in drawing order, the limit, and a context
  * object with xField, yField, yNames and series. If it returns something other than an array, all rows are drawn.<br/>
- * Names are case-insensitive. Default is undefined, which works as 'auto'. An unknown name, a value of another type and null
- * give 'auto' and a warning. A call on a drawn chart redraws it. A function is skipped by toJson() with a warning.<br/>
+ * Names are case-insensitive. Default is undefined, which is treated as 'auto'. An unknown name, a value of another type and null
+ * set 'auto' and log a warning. A call on a drawn chart redraws it. A function is skipped by toJson() with a warning.<br/>
  * Learn more about permitted values at {@link anychart.enums.DecimationAlgorithm}
  * @example anychart.core.scatter.series.Base.decimationAlgorithm_set
  * @example anychart.core.scatter.series.Base.decimationAlgorithm_set_function
@@ -704,14 +704,14 @@ anychart.core.scatter.series.Base.prototype.dateTimeGrouping;
  * @detailed Merges the points of a series on a date-time x scale that fall into the same time interval into one point.
  * <ul>
  *   <li><b>Default:</b> not set, which draws the series without grouping.</li>
- *   <li><b>Interval:</b> the interval is chosen from the plot width and the visible range of the x scale, so it follows the zoom.</li>
+ *   <li><b>Interval:</b> the interval is chosen from the plot width and the visible range of the x scale, so it changes with the zoom.</li>
  *   <li><b>true:</b> groups the points and draws the average of every y value of a group.</li>
- *   <li><b>string:</b> 'average', 'sum', 'first', 'last', 'min', 'max' or 'auto' groups the points with that aggregation; the name is read back in lower case.</li>
+ *   <li><b>string:</b> 'average', 'sum', 'first', 'last', 'min', 'max' or 'auto' groups the points with that aggregation; the name is returned by the getter in lower case.</li>
  *   <li><b>Y scale:</b> the y scale is calculated from the points before grouping, so a 'sum' larger than the scale is drawn outside the plot.</li>
  *   <li><b>function:</b> a function(rows, context) groups the points and returns the row of one group, a row of <b>rows</b> or a row built with the same fields.</li>
  *   <li><b>context:</b> an object with the xField, yNames, series, start, end and interval of the group, the times in milliseconds.</li>
- *   <li><b>Invalid input:</b> a value of another type, such as a number or an object, or a string that is not one of the names is taken as <b>true</b>.</li>
- *   <li><b>false and null:</b> turn the grouping off.</li>
+ *   <li><b>Invalid input:</b> a value of another type, such as a number or an object, or a string that is not one of the names is treated as <b>true</b>.</li>
+ *   <li><b>false and null:</b> disable grouping.</li>
  *   <li><b>X scale:</b> a series on a scale that is not a date-time scale is drawn without grouping.</li>
  *   <li><b>Boost:</b> boostEnabled(true) draws every point of the series without grouping.</li>
  *   <li><b>Chart:</b> the value set on the series overrides the dateTimeGrouping() of the chart.</li>

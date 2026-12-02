@@ -2224,9 +2224,9 @@ anychart.charts.Scatter.prototype.removeAllListeners;
  * <ul>
  *   <li><b>Several classes:</b> names separated by spaces are removed in one call.</li>
  *   <li><b>Before the first draw:</b> a class added and then removed before draw() is not on the element when the chart is rendered.</li>
- *   <li><b>Drawn chart:</b> the class leaves the element at once, without another call of draw().</li>
- *   <li><b>Any class:</b> the method also removes a class that other code put on the element directly, not through addClass().</li>
- *   <li><b>Lasting:</b> a removed class that other code puts back is removed again the next time the chart redraws, until addClass() adds it.</li>
+ *   <li><b>Drawn chart:</b> the class is removed from the element immediately, without another call of draw().</li>
+ *   <li><b>Any class:</b> the method also removes a class that other code added to the element directly, not through addClass().</li>
+ *   <li><b>Persistence:</b> a removed class that other code adds back is removed again the next time the chart redraws, until addClass() adds it.</li>
  *   <li><b>No effect:</b> a name that is not on the element, an empty string, null or a value that is not a string changes nothing.</li>
  * </ul>
  * See {@link anychart.charts.Scatter#addClass} for adding classes.
@@ -2634,7 +2634,7 @@ anychart.charts.Scatter.prototype.exports;
  * <ul>
  *   <li><b>Element:</b> the root SVG group (g) of the chart.</li>
  *   <li><b>Before draw:</b> the method returns null until the chart is rendered on the page.</li>
- *   <li><b>Redraw:</b> the method returns the same element after the chart is redrawn, so styles set on it stay.</li>
+ *   <li><b>Redraw:</b> the method returns the same element after the chart is redrawn, so styles set on it remain.</li>
  *   <li><b>Disabled:</b> after enabled(false) the method returns the same element, which is no longer in the page.</li>
  *   <li><b>Disposed:</b> after dispose() the method returns null.</li>
  *   <li><b>Read-only:</b> an argument passed to this method is ignored.</li>
@@ -2717,18 +2717,18 @@ anychart.charts.Scatter.prototype.coalesceRedraw;
  * Controls whether the changes made to a drawn chart in one synchronous block of code redraw it once, at the end of the block, instead of once per change.
  * @detailed
  * <ul>
- *   <li><b>Default:</b> false, so every change to a drawn chart redraws it at once and the chart markup is up to date right after each setter returns.</li>
- *   <li><b>true:</b> the first change to a drawn chart schedules one redraw for the end of the current synchronous block, as a microtask, and the next changes of the block add nothing to it.</li>
+ *   <li><b>Default:</b> false, so every change to a drawn chart redraws it immediately and the chart markup is up to date after each setter returns.</li>
+ *   <li><b>true:</b> the first change to a drawn chart schedules one redraw for the end of the current synchronous block, as a microtask, and later changes in the block do not schedule another redraw.</li>
  *   <li><b>Example:</b> five title() calls in a row redraw the chart once and dispatch one chartdraw event.</li>
- *   <li><b>Markup:</b> while the redraw is pending, the chart markup in the page still shows the state before the block; it is up to date after the block, and flushRedraw() brings it up to date at once.</li>
+ *   <li><b>Markup:</b> while the redraw is pending, the chart markup in the page still shows the state before the block; it is up to date after the block, and flushRedraw() updates it immediately.</li>
  *   <li><b>Reads:</b> the methods that read the drawn chart, such as toSvg(), saveAsPng(), print(), toCsv(), getStat(), getPixelBounds() and localToGlobal(), run the pending redraw first.</li>
- *   <li><b>At once:</b> draw(), flushRedraw(), container() and coalesceRedraw(false) run the pending redraw at once.</li>
+ *   <li><b>Immediate redraw:</b> draw(), flushRedraw(), container() and coalesceRedraw(false) run the pending redraw immediately.</li>
  *   <li><b>autoRedraw:</b> has an effect only while autoRedraw() is true; with autoRedraw(false) changes do not redraw the chart at all.</li>
- *   <li><b>Value types:</b> any value is read as a boolean: a truthy value turns merging on, a falsy value turns it off.</li>
- *   <li><b>Null:</b> null turns merging off.</li>
- *   <li><b>JSON:</b> toJson() writes coalesceRedraw: true only when merging is on, and fromJson() restores it.</li>
+ *   <li><b>Value types:</b> any value is converted to a boolean: a truthy value enables merging, a falsy value disables it.</li>
+ *   <li><b>Null:</b> null disables merging.</li>
+ *   <li><b>JSON:</b> toJson() writes coalesceRedraw: true only when merging is enabled, and fromJson() restores it.</li>
  * </ul>
- * See {@link anychart.charts.Scatter#autoRedraw} for the flag that turns automatic redraws on.
+ * See {@link anychart.charts.Scatter#autoRedraw} for the flag that enables automatic redraws.
  * @example anychart.charts.Scatter.coalesceRedraw_set
  * @param {boolean=} opt_value [false] Whether to merge the redraws of one synchronous block into one.
  * @return {anychart.charts.Scatter} Self instance for method chaining.
@@ -2743,12 +2743,12 @@ anychart.charts.Scatter.prototype.coalesceRedraw;
 //----------------------------------------------------------------------------------------------------------------------
 
 /**
- * Runs the pending merged redraw of the chart at once.<br/>
- * With coalesceRedraw(true), the changes made to a drawn chart redraw it at the end of the current synchronous block; flushRedraw() draws them right away, so the chart markup in the page is up to date when the call returns.
+ * Runs the pending merged redraw of the chart immediately.<br/>
+ * With coalesceRedraw(true), the changes made to a drawn chart redraw it at the end of the current synchronous block; flushRedraw() draws them immediately, so the chart markup in the page is up to date when the call returns.
  * @detailed
  * <ul>
- *   <li><b>Pending redraw:</b> the chart is redrawn once, at once, and the redraw scheduled for the end of the block does not run again.</li>
- *   <li><b>Nothing pending:</b> the call does nothing, so it is safe to call at any time, also with coalesceRedraw(false).</li>
+ *   <li><b>Pending redraw:</b> the chart is redrawn once, immediately, and the redraw scheduled for the end of the block does not run again.</li>
+ *   <li><b>Nothing pending:</b> the call has no effect, so it can be called at any time, also with coalesceRedraw(false).</li>
  *   <li><b>autoRedraw:</b> with autoRedraw(false) the call draws nothing.</li>
  *   <li><b>Not drawn:</b> the call does not draw a chart that draw() has not drawn yet.</li>
  *   <li><b>Disposed:</b> on a disposed chart the call draws nothing and throws no error.</li>
@@ -2867,13 +2867,13 @@ anychart.charts.Scatter.prototype.a11y;
  *   <li><b>Several classes:</b> a string with names separated by spaces adds each name.</li>
  *   <li><b>Duplicates:</b> a name that is already on the element is not added twice.</li>
  *   <li><b>Before draw:</b> classes added before the first draw() are written to the element when the chart is drawn.</li>
- *   <li><b>Drawn chart:</b> a call on a chart that is already drawn writes the classes to the element at once, with no redraw.</li>
- *   <li><b>Redraw:</b> the classes stay on the element when the chart is redrawn and when it is moved to another container.</li>
+ *   <li><b>Drawn chart:</b> a call on a chart that is already drawn writes the classes to the element immediately, with no redraw.</li>
+ *   <li><b>Redraw:</b> the classes remain on the element when the chart is redrawn and when it is moved to another container.</li>
  *   <li><b>Invalid input:</b> an empty string, null, a number, an array or an object is ignored and the chart is returned unchanged.</li>
  *   <li><b>Styles:</b> the chart takes the CSS rules the page defines for the class, for example opacity or filter.</li>
  * </ul>
  * See {@link anychart.charts.Scatter#removeClass} for removing a class.
- * See {@link anychart.charts.Scatter#getDomElement} for the element that carries the classes.
+ * See {@link anychart.charts.Scatter#getDomElement} for the element that has the classes.
  * @example anychart.charts.Scatter.addClass
  * @param {string} className One CSS class name, or several names separated by spaces.
  * @return {anychart.charts.Scatter} Self instance for method chaining.
@@ -3201,23 +3201,23 @@ anychart.charts.Scatter.prototype.boostSeriesThreshold;
  * Setter for the number of series from which the chart draws all of them on the boost layer.
  * @detailed
  * <ul>
- *   <li><b>Default:</b> 0, which switches the rule off.</li>
- *   <li><b>Rule:</b> when the number of series that can be boosted reaches the value, the counted series are drawn on the boost layer, however few points they have.</li>
- *   <li><b>Series options:</b> boostEnabled() and boostThreshold() set on a series win over the rule for that series.</li>
+ *   <li><b>Default:</b> 0, which disables the rule.</li>
+ *   <li><b>Rule:</b> when the number of series that can be boosted reaches the value, the counted series are drawn on the boost layer, regardless of their point count.</li>
+ *   <li><b>Series options:</b> boostEnabled() and boostThreshold() set on a series override the rule for that series.</li>
  *   <li><b>Counted series:</b> enabled series that can be boosted are counted.</li>
- *   <li><b>Series boostEnabled(false):</b> such a series is counted and stays SVG.</li>
+ *   <li><b>Series boostEnabled(false):</b> such a series is counted and remains SVG.</li>
  *   <li><b>Disabled series:</b> a disabled series is not counted.</li>
- *   <li><b>Rule off:</b> boostThreshold(0) or boostEnabled(false) on the chart switch the rule off.</li>
- *   <li><b>Series boostEnabled(true):</b> a series with boostEnabled(true) is boosted whatever the count.</li>
+ *   <li><b>Disabling the rule:</b> boostThreshold(0) or boostEnabled(false) on the chart disables the rule.</li>
+ *   <li><b>Series boostEnabled(true):</b> a series with boostEnabled(true) is boosted regardless of the count.</li>
  *   <li><b>Rounding:</b> a fractional value is rounded to a whole number.</li>
- *   <li><b>Numeric string:</b> a string that starts with a number, such as "3" or "2px", is read as that number.</li>
- *   <li><b>Invalid values:</b> a number that rounds below zero, a boolean, an object that is not an array or a string that does not start with a number make the getter return NaN and switch the rule off.</li>
- *   <li><b>null:</b> the getter returns NaN and the rule is off.</li>
- *   <li><b>Drawn chart:</b> a call on a drawn chart redraws the chart, and it is drawn as the new value says.</li>
+ *   <li><b>Numeric string:</b> a string that starts with a number, such as "3" or "2px", is converted to that number.</li>
+ *   <li><b>Invalid values:</b> a number that rounds below zero, a boolean, an object that is not an array or a string that does not start with a number make the getter return NaN and disable the rule.</li>
+ *   <li><b>null:</b> the getter returns NaN and the rule is disabled.</li>
+ *   <li><b>Drawn chart:</b> a call on a drawn chart redraws the chart according to the new value.</li>
  *   <li><b>Series types:</b> marker, line and bubble series are boosted by the rule.</li>
  *   <li><b>JSON:</b> the value is written by toJson().</li>
  * </ul>
- * See {@link anychart.charts.Scatter#boostEnabled} for switching boost on or off.
+ * See {@link anychart.charts.Scatter#boostEnabled} for enabling or disabling boost.
  * See {@link anychart.charts.Scatter#boostThreshold} for the point count threshold.
  * @example anychart.charts.Scatter.boostSeriesThreshold_set
  * @param {(number|string)=} opt_value [0] Value to set.
@@ -3258,7 +3258,7 @@ anychart.charts.Scatter.prototype.maxPointsRendered;
 //----------------------------------------------------------------------------------------------------------------------
 
 /**
- * Getter for the point count above which a series is drawn in portions.
+ * Getter for the point count above which a series is drawn in batches.
  * @shortDescription Point count for progressive drawing.
  * @category Specific settings
  * @example anychart.charts.Scatter.progressiveThreshold_get
@@ -3268,28 +3268,28 @@ anychart.charts.Scatter.prototype.maxPointsRendered;
 anychart.charts.Scatter.prototype.progressiveThreshold;
 
 /**
- * Setter for the point count above which a series is drawn in portions, one animation frame after another, instead of in one long task.
+ * Setter for the point count above which a series is drawn in batches, over several animation frames instead of in one long task.
  * @detailed
  * <ul>
- *   <li><b>Default:</b> undefined, progressive drawing is off and draw() draws every series before it returns.</li>
- *   <li><b>Number:</b> a series with more points than the value, drawn without thinning or boost, is drawn in portions; a series with that many points or fewer is drawn at once.</li>
+ *   <li><b>Default:</b> undefined, progressive drawing is disabled and draw() draws every series before it returns.</li>
+ *   <li><b>Number:</b> a series with more points than the value, drawn without thinning or boost, is drawn in batches; a series with that many points or fewer is drawn in a single pass.</li>
  *   <li><b>Series types:</b> marker, line and bubble series with more points than the value are all drawn after draw() returns.</li>
- *   <li><b>Thinning:</b> a series thinned by maxPointsRendered(), as a large series is by default, is drawn at once; maxPointsRendered(0) turns thinning off.</li>
- *   <li><b>Boost:</b> a series drawn on a canvas by boostEnabled() is drawn in one piece, not in portions.</li>
- *   <li><b>Zero:</b> every series is drawn in portions, whatever its size.</li>
+ *   <li><b>Thinning:</b> a series thinned by maxPointsRendered(), as a large series is by default, is drawn in a single pass; maxPointsRendered(0) disables thinning.</li>
+ *   <li><b>Boost:</b> a series drawn on a canvas by boostEnabled() is drawn in a single pass, not in batches.</li>
+ *   <li><b>Zero:</b> every series is drawn in batches, regardless of its size.</li>
  *   <li><b>Fraction:</b> a fraction is rounded to a whole number.</li>
- *   <li><b>Numeric string:</b> a string that starts with a number, such as '300' or '300px', is read as that number.</li>
- *   <li><b>Invalid value:</b> a number that rounds below zero, NaN, a boolean, an object that is not an array, or a string that does not start with a number turns the option off, and the getter returns NaN.</li>
- *   <li><b>Null:</b> turns the option off, and the getter returns NaN.</li>
+ *   <li><b>Numeric string:</b> a string that starts with a number, such as '300' or '300px', is converted to that number.</li>
+ *   <li><b>Invalid value:</b> a number that rounds below zero, NaN, a boolean, an object that is not an array, or a string that does not start with a number disables the option, and the getter returns NaN.</li>
+ *   <li><b>Null:</b> disables the option, and the getter returns NaN.</li>
  *   <li><b>Undefined:</b> undefined passed to the setter changes nothing.</li>
- *   <li><b>Event:</b> the chartDraw event is dispatched once, after the last portion of all series.</li>
- *   <li><b>Export:</b> toSvg() draws the remaining portions inside the call, so the result holds every point.</li>
- *   <li><b>Drawn chart:</b> a value set after draw() is stored and the points already drawn stay as they are.</li>
+ *   <li><b>Event:</b> the chartDraw event is dispatched once, after the last batch of all series.</li>
+ *   <li><b>Export:</b> toSvg() draws the remaining batches inside the call, so the result contains every point.</li>
+ *   <li><b>Drawn chart:</b> a value set after draw() is stored and the points already drawn are not changed.</li>
  * </ul>
  * See {@link anychart.charts.Scatter#boostEnabled} for drawing a series on a canvas.
  * See {@link anychart.charts.Scatter#maxPointsRendered} for thinning out the points of a series.
  * @example anychart.charts.Scatter.progressiveThreshold_set
- * @param {number=} opt_value [undefined] Point count above which a series is drawn in portions.
+ * @param {number=} opt_value [undefined] Point count above which a series is drawn in batches.
  * @return {anychart.charts.Scatter} Self instance for method chaining.
  * @since 9.1.0
  */
@@ -3315,18 +3315,18 @@ anychart.charts.Scatter.prototype.dateTimeGrouping;
  * Setter for the time grouping of the chart series: a line or marker series on a date-time x scale is drawn with one point per time interval instead of its rows.
  * @detailed
  * <ul>
- *   <li><b>Default:</b> undefined, the grouping is off; the getter returns undefined until a value is set.</li>
+ *   <li><b>Default:</b> undefined, the grouping is disabled; the getter returns undefined until a value is set.</li>
  *   <li><b>true or 'auto':</b> the points of an interval are replaced by one point whose value is the average of theirs.</li>
- *   <li><b>Names:</b> 'average', 'sum', 'first', 'last', 'min' and 'max' pick how the values of an interval are combined; names are not case sensitive.</li>
- *   <li><b>Function:</b> function(rows, context) is called once for every interval and returns the row that replaces its points; context holds xField, yNames, series, start, end and interval.</li>
- *   <li><b>false:</b> the grouping is off and the series is drawn as it is without the setting.</li>
+ *   <li><b>Names:</b> 'average', 'sum', 'first', 'last', 'min' and 'max' set how the values of an interval are combined; names are not case-sensitive.</li>
+ *   <li><b>Function:</b> function(rows, context) is called once for every interval and returns the row that replaces its points; context contains xField, yNames, series, start, end and interval.</li>
+ *   <li><b>false:</b> the grouping is disabled and the series is drawn the same as without the setting.</li>
  *   <li><b>null:</b> the same as false.</li>
- *   <li><b>Invalid values:</b> a string that is not a name, an empty string, a number or an object are taken as true.</li>
- *   <li><b>Interval:</b> the length of the interval follows the plot width and the visible range of the x scale.</li>
+ *   <li><b>Invalid values:</b> a string that is not a name, an empty string, a number or an object are treated as true.</li>
+ *   <li><b>Interval:</b> the length of the interval depends on the plot width and the visible range of the x scale.</li>
  *   <li><b>Few points:</b> a series with no more points than the plot can show is drawn unchanged.</li>
  *   <li><b>Scale:</b> a series on a linear x scale, which is the default of this chart, is drawn unchanged; set xScale('date-time') to group.</li>
  *   <li><b>Series:</b> line and marker series are grouped; bubble series are drawn unchanged.</li>
- *   <li><b>Series value:</b> a value set on a series wins over the value of the chart; a series that has no value of its own returns undefined.</li>
+ *   <li><b>Series value:</b> a value set on a series overrides the value of the chart; a series that has no value of its own returns undefined.</li>
  *   <li><b>Drawn chart:</b> a value set after draw() is applied at the next redraw that recalculates the series (new data, a scale or size change); draw() alone does not apply it.</li>
  *   <li><b>JSON:</b> toJson() saves a boolean and a name.</li>
  * </ul>
@@ -3363,12 +3363,12 @@ anychart.charts.Scatter.prototype.decimationAlgorithm;
  *   <li><b>'min-max'</b> - keeps the extremes of every bucket, so peaks and troughs survive.</li>
  *   <li><b>'m4'</b> - keeps the first, the last, the lowest and the highest point of every bucket.</li>
  *   <li><b>'minmax-lttb'</b> - selects the extremes of finer buckets first, then thins them with <b>'lttb'</b>.</li>
- *   <li><b>function(rows, maxPoints, context)</b> - your own thinning; it returns the rows to draw.</li>
+ *   <li><b>function(rows, maxPoints, context)</b> - custom thinning; it returns the rows to draw.</li>
  * </ul>
  * @detailed
  * <ul>
- *   <li><b>Default:</b> the getter returns undefined on a fresh chart, and the series are thinned as with 'auto'.</li>
- *   <li><b>Names:</b> a name is accepted in any letter case and is read back in lower case.</li>
+ *   <li><b>Default:</b> the getter returns undefined on a new chart, and the series are thinned as with 'auto'.</li>
+ *   <li><b>Names:</b> a name is accepted in any letter case and is returned by the getter in lower case.</li>
  *   <li><b>Function:</b> it is called once per series that has more rows than maxPointsRendered().</li>
  *   <li><b>Getter:</b> returns the same function that was set.</li>
  *   <li><b>Function arguments:</b> rows are objects with data and meta in drawing order.</li>

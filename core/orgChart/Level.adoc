@@ -139,8 +139,8 @@ anychart.core.orgChart.Level.prototype.hovered;
  *   <li><b>Marker fields:</b> a marker field set here overrides the same field of the normal-state marker; fields not set here keep their normal-state values.</li>
  *   <li><b>Marker replacing:</b> a new marker object replaces the previous one as a whole, so earlier fields are dropped.</li>
  *   <li><b>No theme default:</b> every option here reads back as undefined until it is set.</li>
- *   <li><b>Invalid input:</b> a marker value that is neither an object nor a function reads back as null.</li>
- *   <li><b>Null:</b> null as a marker value reads back as null and removes the hovered-state marker, so the normal-state marker shows on hover.</li>
+ *   <li><b>Invalid input:</b> a marker value that is neither an object nor a function is returned by the getter as null.</li>
+ *   <li><b>Null:</b> null as a marker value is returned by the getter as null and removes the hovered-state marker, so the normal-state marker shows on hover.</li>
  *   <li><b>Drawn chart:</b> a call after draw() takes effect on the next hover.</li>
  * </ul>
  * @example anychart.core.orgChart.Level.hovered_set
@@ -236,10 +236,10 @@ anychart.core.orgChart.Level.prototype.selected;
  * @detailed <ul>
  *   <li><b>Settings:</b> fill, stroke, corner radius and labels of the level's own nodes in the selected state, overriding the same settings of the chart-level {@link anychart.charts.OrgChart#selected}.</li>
  *   <li><b>Connector markers:</b> connectorStartMarker, connectorMiddleMarker and connectorEndMarker set the markers of the connector that leads to a selected node of this level.</li>
- *   <li><b>Marker fields:</b> a marker given here changes only the fields it sets, the other fields come from the markers of the chart's selected() and then from the level's and the chart's own marker settings.</li>
+ *   <li><b>Marker fields:</b> a marker given here changes only the fields it sets, the other fields are taken from the markers of the chart's selected() and then from the level's and the chart's own marker settings.</li>
  *   <li><b>Marker replacing:</b> a new marker object replaces the previous one as a whole, so the fields set before it are dropped.</li>
- *   <li><b>Function form:</b> a function is kept and read back as given.</li>
- *   <li><b>Invalid input:</b> a value that is neither an object nor a function clears the marker and reads back as null, the same as null.</li>
+ *   <li><b>Function form:</b> a function is kept and returned by the getter as given.</li>
+ *   <li><b>Invalid input:</b> a value that is neither an object nor a function clears the marker and is returned by the getter as null, the same as null.</li>
  *   <li><b>No theme default:</b> every option here reads back as undefined until it is set.</li>
  *   <li><b>Redraw:</b> a call on a drawn chart changes the selected nodes without calling draw() again.</li>
  * </ul>
@@ -499,9 +499,9 @@ anychart.core.orgChart.Level.prototype.shape;
  *   <li><b>States:</b> hovered and selected cards keep this shape unless hovered() or selected() sets a shape of its own.</li>
  *   <li><b>Priority:</b> a shape set here wins over the node type's and the chart's own {@link anychart.charts.OrgChart#shape}, and loses to a shape set directly on the data row.</li>
  *   <li><b>No theme default:</b> a freshly created level reads shape() back as undefined until it is set.</li>
- *   <li><b>Case:</b> names are matched without regard to case: 'ELLIPSE' draws an ellipse, and the getter reads back the value as it was passed.</li>
- *   <li><b>Invalid values:</b> any other value is stored as a string and read back as given ('bogus', '5'), and the card is drawn as 'rectangle' - it does not fall back to a lower tier's shape.</li>
- *   <li><b>null:</b> clears the value, the getter reads back null, and the chart's shape applies again.</li>
+ *   <li><b>Case:</b> names are matched without regard to case: 'ELLIPSE' draws an ellipse, and the getter returns the value as it was passed.</li>
+ *   <li><b>Invalid values:</b> any other value is stored as a string and returned by the getter as given ('bogus', '5'), and the card is drawn as 'rectangle' - it does not fall back to a lower tier's shape.</li>
+ *   <li><b>null:</b> clears the value, the getter returns null, and the chart's shape applies again.</li>
  *   <li><b>Redraw:</b> takes effect on a chart that is already drawn.</li>
  * </ul>
  * @example anychart.core.orgChart.Level.shape_set

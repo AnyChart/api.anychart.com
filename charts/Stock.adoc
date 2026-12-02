@@ -109,12 +109,12 @@ anychart.charts.Stock.prototype.boostThreshold;
  * <ul>
  *   <li><b>Default:</b> 5000.</li>
  *   <li><b>Count rule:</b> a series is boosted by point count only after a boost option is set by the user.</li>
- *   <li><b>Rule:</b> a series with more points shown in the selected range (grouped points when grouping is on) than the threshold is boosted; a series with exactly that many is not.</li>
+ *   <li><b>Rule:</b> a series with more points shown in the selected range (grouped points when grouping is enabled) than the threshold is boosted; a series with exactly that many is not.</li>
  *   <li><b>Zero:</b> 0 never boosts a series by point count.</li>
  *   <li><b>Fractions:</b> a fractional number is rounded to the nearest whole number.</li>
- *   <li><b>Strings:</b> a numeric string is read as a number.</li>
- *   <li><b>Invalid values:</b> a value of another type that is not a number, or a negative number, is read back as NaN and works as a threshold of 5000.</li>
- *   <li><b>Null:</b> null is read back as NaN and works as a threshold of 5000; unlike the unset default, it boosts by point count.</li>
+ *   <li><b>Strings:</b> a numeric string is converted to a number.</li>
+ *   <li><b>Invalid values:</b> a value of another type that is not a number, or a negative number, is returned by the getter as NaN and is treated as a threshold of 5000.</li>
+ *   <li><b>Null:</b> null is returned by the getter as NaN and is treated as a threshold of 5000; unlike the unset default, it boosts by point count.</li>
  *   <li><b>boostEnabled():</b> a value set with boostEnabled() overrides the threshold.</li>
  *   <li><b>Plot:</b> boostThreshold() of a plot overrides the value of the chart for the series of that plot.</li>
  *   <li><b>Series:</b> boostThreshold() of a series overrides the value of the chart and the plot.</li>
@@ -152,16 +152,16 @@ anychart.charts.Stock.prototype.boostEnabled;
  * @detailed
  * <ul>
  *   <li><b>Default:</b> null.</li>
- *   <li><b>true:</b> the series of the chart are drawn on a boost canvas layer instead of SVG, whatever the number of points, unless a plot or a series sets its own value.</li>
- *   <li><b>false:</b> the series of the chart are not drawn on the boost layer, whatever boostThreshold() is, unless a plot or a series sets its own value.</li>
- *   <li><b>null:</b> the chart forces nothing; a boostThreshold() or boostSeriesThreshold() set on the chart switches boost on when its condition is met.</li>
- *   <li><b>Other values:</b> a value of another type than boolean or null is read as a boolean: 0, NaN and an empty string give false, other values give true.</li>
+ *   <li><b>true:</b> the series of the chart are drawn on a boost canvas layer instead of SVG, regardless of the number of points, unless a plot or a series sets its own value.</li>
+ *   <li><b>false:</b> the series of the chart are not drawn on the boost layer, regardless of boostThreshold(), unless a plot or a series sets its own value.</li>
+ *   <li><b>null:</b> the chart does not force boost; a boostThreshold() or boostSeriesThreshold() set on the chart enables boost when its condition is met.</li>
+ *   <li><b>Other values:</b> a value of another type than boolean or null is converted to a boolean: 0, NaN and an empty string are converted to false, other values are converted to true.</li>
  *   <li><b>Series types:</b> every series type of a stock plot is drawn on the boost layer.</li>
- *   <li><b>Priority:</b> boostEnabled() of a series wins over the one of its plot, and that one wins over the one of the chart.</li>
- *   <li><b>Look:</b> the boosted series is the same picture as the SVG one, drawn on a canvas.</li>
+ *   <li><b>Priority:</b> boostEnabled() of a series overrides the one of its plot, and that one overrides the one of the chart.</li>
+ *   <li><b>Appearance:</b> the boosted series looks the same as in SVG.</li>
  *   <li><b>Drawn chart:</b> a call on a drawn chart changes how the series are drawn, with a redraw of the chart.</li>
  * </ul>
- * See {@link anychart.charts.Stock#boostThreshold} for the number of points that switches boost on.
+ * See {@link anychart.charts.Stock#boostThreshold} for the number of points that enables boost.
  * @example anychart.charts.Stock.boostEnabled_set
  * @param {(boolean|null)=} opt_value [null] Value to set.
  * @return {anychart.charts.Stock} Self instance for method chaining.
@@ -189,24 +189,24 @@ anychart.charts.Stock.prototype.boostSeriesThreshold;
  * Setter for the number of series of a plot from which the plot draws all of them on the boost layer.
  * @detailed
  * <ul>
- *   <li><b>Default:</b> 0, which switches the rule off.</li>
- *   <li><b>Rule:</b> when the number of series of a plot that can be boosted reaches the value, those series are drawn on the boost layer, however few points they have.</li>
+ *   <li><b>Default:</b> 0, which disables the rule.</li>
+ *   <li><b>Rule:</b> when the number of series of a plot that can be boosted reaches the value, those series are drawn on the boost layer, regardless of their point count.</li>
  *   <li><b>Per plot:</b> the series of each plot are counted separately, the series of other plots are not added.</li>
- *   <li><b>Plot value:</b> a value set on a plot with plot.boostSeriesThreshold() wins over the chart value for that plot, and 0 on the plot switches the rule off for it.</li>
- *   <li><b>Series options:</b> boostEnabled() set on a series wins over the rule for that series.</li>
- *   <li><b>Series boostEnabled(false):</b> such a series is counted and stays SVG.</li>
+ *   <li><b>Plot value:</b> a value set on a plot with plot.boostSeriesThreshold() overrides the chart value for that plot, and 0 on the plot disables the rule for it.</li>
+ *   <li><b>Series options:</b> boostEnabled() set on a series overrides the rule for that series.</li>
+ *   <li><b>Series boostEnabled(false):</b> such a series is counted and remains SVG.</li>
  *   <li><b>Counted series:</b> enabled line, spline, step line, column and marker series are counted; area, OHLC and candlestick series are not.</li>
  *   <li><b>Disabled series:</b> a disabled series is not counted.</li>
- *   <li><b>Scroller:</b> the series of the scroller are not counted and stay SVG.</li>
- *   <li><b>Rule off:</b> boostThreshold(0) or boostEnabled(false) on the chart, and boostThreshold(0) or boostEnabled(false) on a plot, switch the rule off for the chart or for that plot.</li>
+ *   <li><b>Scroller:</b> the series of the scroller are not counted and remain SVG.</li>
+ *   <li><b>Disabling the rule:</b> boostThreshold(0) or boostEnabled(false) on the chart, and boostThreshold(0) or boostEnabled(false) on a plot, disable the rule for the chart or for that plot.</li>
  *   <li><b>Rounding:</b> a fractional value is rounded to a whole number.</li>
- *   <li><b>Numeric string:</b> a string that starts with a number, such as "3" or "2px", is read as that number.</li>
- *   <li><b>Invalid values:</b> a number that rounds below zero, a boolean, an object that is not an array or a string that does not start with a number make the getter return NaN and switch the rule off.</li>
- *   <li><b>null:</b> the getter returns NaN and the rule is off.</li>
- *   <li><b>Drawn chart:</b> a call on a drawn chart redraws the chart, and it is drawn as the new value says.</li>
+ *   <li><b>Numeric string:</b> a string that starts with a number, such as "3" or "2px", is converted to that number.</li>
+ *   <li><b>Invalid values:</b> a number that rounds below zero, a boolean, an object that is not an array or a string that does not start with a number make the getter return NaN and disable the rule.</li>
+ *   <li><b>null:</b> the getter returns NaN and the rule is disabled.</li>
+ *   <li><b>Drawn chart:</b> a call on a drawn chart redraws the chart according to the new value.</li>
  *   <li><b>JSON:</b> the value is saved by toJson().</li>
  * </ul>
- * See {@link anychart.charts.Stock#boostEnabled} for switching boost on or off.
+ * See {@link anychart.charts.Stock#boostEnabled} for enabling or disabling boost.
  * See {@link anychart.charts.Stock#boostThreshold} for the point count threshold.
  * See {@link anychart.charts.Stock#plot} for the plots.
  * @example anychart.charts.Stock.boostSeriesThreshold_set
@@ -1653,9 +1653,9 @@ anychart.charts.Stock.prototype.removeAllListeners;
  * <ul>
  *   <li><b>Several classes:</b> names separated by spaces are removed in one call.</li>
  *   <li><b>Before the first draw:</b> a class added and then removed before draw() is not on the element when the chart is rendered.</li>
- *   <li><b>Drawn chart:</b> the class leaves the element at once, without another call of draw().</li>
- *   <li><b>Any class:</b> the method also removes a class that other code put on the element directly, not through addClass().</li>
- *   <li><b>Lasting:</b> a removed class that other code puts back is removed again the next time the chart redraws, until addClass() adds it.</li>
+ *   <li><b>Drawn chart:</b> the class is removed from the element immediately, without another call of draw().</li>
+ *   <li><b>Any class:</b> the method also removes a class that other code added to the element directly, not through addClass().</li>
+ *   <li><b>Persistence:</b> a removed class that other code adds back is removed again the next time the chart redraws, until addClass() adds it.</li>
  *   <li><b>No effect:</b> a name that is not on the element, an empty string, null or a value that is not a string changes nothing.</li>
  * </ul>
  * See {@link anychart.charts.Stock#addClass} for adding classes.
@@ -1882,7 +1882,7 @@ anychart.charts.Stock.prototype.exports;
  * <ul>
  *   <li><b>Element:</b> the root SVG group (g) of the chart.</li>
  *   <li><b>Before draw:</b> the method returns null until the chart is rendered on the page.</li>
- *   <li><b>Redraw:</b> the method returns the same element after the chart is redrawn, so styles set on it stay.</li>
+ *   <li><b>Redraw:</b> the method returns the same element after the chart is redrawn, so styles set on it remain.</li>
  *   <li><b>Disabled:</b> after enabled(false) the method returns the same element, which is no longer in the page.</li>
  *   <li><b>Disposed:</b> after dispose() the method returns null.</li>
  *   <li><b>Read-only:</b> an argument passed to this method is ignored.</li>
@@ -1941,18 +1941,18 @@ anychart.charts.Stock.prototype.coalesceRedraw;
  * Controls whether the changes made to a drawn chart in one synchronous block of code redraw it once, at the end of the block, instead of once per change.
  * @detailed
  * <ul>
- *   <li><b>Default:</b> false, so every change to a drawn chart redraws it at once and the chart markup is up to date right after each setter returns.</li>
- *   <li><b>true:</b> the first change to a drawn chart schedules one redraw for the end of the current synchronous block, as a microtask, and the next changes of the block add nothing to it.</li>
+ *   <li><b>Default:</b> false, so every change to a drawn chart redraws it immediately and the chart markup is up to date after each setter returns.</li>
+ *   <li><b>true:</b> the first change to a drawn chart schedules one redraw for the end of the current synchronous block, as a microtask, and later changes in the block do not schedule another redraw.</li>
  *   <li><b>Example:</b> five title() calls in a row redraw the chart once and dispatch one chartdraw event.</li>
- *   <li><b>Markup:</b> while the redraw is pending, the chart markup in the page still shows the state before the block; it is up to date after the block, and flushRedraw() brings it up to date at once.</li>
+ *   <li><b>Markup:</b> while the redraw is pending, the chart markup in the page still shows the state before the block; it is up to date after the block, and flushRedraw() updates it immediately.</li>
  *   <li><b>Reads:</b> the methods that read the drawn chart, such as toSvg(), saveAsPng(), print(), toCsv(), getStat(), getPixelBounds() and localToGlobal(), run the pending redraw first.</li>
- *   <li><b>At once:</b> draw(), flushRedraw(), container() and coalesceRedraw(false) run the pending redraw at once.</li>
+ *   <li><b>Immediate redraw:</b> draw(), flushRedraw(), container() and coalesceRedraw(false) run the pending redraw immediately.</li>
  *   <li><b>autoRedraw:</b> has an effect only while autoRedraw() is true; with autoRedraw(false) changes do not redraw the chart at all.</li>
- *   <li><b>Value types:</b> any value is read as a boolean: a truthy value turns merging on, a falsy value turns it off.</li>
- *   <li><b>Null:</b> null turns merging off.</li>
- *   <li><b>JSON:</b> toJson() writes coalesceRedraw: true only when merging is on.</li>
+ *   <li><b>Value types:</b> any value is converted to a boolean: a truthy value enables merging, a falsy value disables it.</li>
+ *   <li><b>Null:</b> null disables merging.</li>
+ *   <li><b>JSON:</b> toJson() writes coalesceRedraw: true only when merging is enabled.</li>
  * </ul>
- * See {@link anychart.charts.Stock#autoRedraw} for the flag that turns automatic redraws on.
+ * See {@link anychart.charts.Stock#autoRedraw} for the flag that enables automatic redraws.
  * @example anychart.charts.Stock.coalesceRedraw_set
  * @param {boolean=} opt_value [false] Whether to merge the redraws of one synchronous block into one.
  * @return {anychart.charts.Stock} Self instance for method chaining.
@@ -1967,12 +1967,12 @@ anychart.charts.Stock.prototype.coalesceRedraw;
 //----------------------------------------------------------------------------------------------------------------------
 
 /**
- * Runs the pending merged redraw of the chart at once.<br/>
- * With coalesceRedraw(true), the changes made to a drawn chart redraw it at the end of the current synchronous block; flushRedraw() draws them right away, so the chart markup in the page is up to date when the call returns.
+ * Runs the pending merged redraw of the chart immediately.<br/>
+ * With coalesceRedraw(true), the changes made to a drawn chart redraw it at the end of the current synchronous block; flushRedraw() draws them immediately, so the chart markup in the page is up to date when the call returns.
  * @detailed
  * <ul>
- *   <li><b>Pending redraw:</b> the chart is redrawn once, at once, and the redraw scheduled for the end of the block does not run again.</li>
- *   <li><b>Nothing pending:</b> the call does nothing, so it is safe to call at any time, also with coalesceRedraw(false).</li>
+ *   <li><b>Pending redraw:</b> the chart is redrawn once, immediately, and the redraw scheduled for the end of the block does not run again.</li>
+ *   <li><b>Nothing pending:</b> the call has no effect, so it can be called at any time, also with coalesceRedraw(false).</li>
  *   <li><b>autoRedraw:</b> with autoRedraw(false) the call draws nothing.</li>
  *   <li><b>Not drawn:</b> the call does not draw a chart that draw() has not drawn yet.</li>
  *   <li><b>Disposed:</b> on a disposed chart the call draws nothing and throws no error.</li>
@@ -2091,13 +2091,13 @@ anychart.charts.Stock.prototype.a11y;
  *   <li><b>Several classes:</b> a string with names separated by spaces adds each name.</li>
  *   <li><b>Duplicates:</b> a name that is already on the element is not added twice.</li>
  *   <li><b>Before draw:</b> classes added before the first draw() are written to the element when the chart is drawn.</li>
- *   <li><b>Drawn chart:</b> a call on a chart that is already drawn writes the classes to the element at once, with no redraw.</li>
- *   <li><b>Redraw:</b> the classes stay on the element when the chart is redrawn and when it is moved to another container.</li>
+ *   <li><b>Drawn chart:</b> a call on a chart that is already drawn writes the classes to the element immediately, with no redraw.</li>
+ *   <li><b>Redraw:</b> the classes remain on the element when the chart is redrawn and when it is moved to another container.</li>
  *   <li><b>Invalid input:</b> an empty string, null, a number, an array or an object is ignored and the chart is returned unchanged.</li>
  *   <li><b>Styles:</b> the chart takes the CSS rules the page defines for the class, for example opacity or filter.</li>
  * </ul>
  * See {@link anychart.charts.Stock#removeClass} for removing a class.
- * See {@link anychart.charts.Stock#getDomElement} for the element that carries the classes.
+ * See {@link anychart.charts.Stock#getDomElement} for the element that has the classes.
  * @example anychart.charts.Stock.addClass
  * @param {string} className One CSS class name, or several names separated by spaces.
  * @return {anychart.charts.Stock} Self instance for method chaining.
