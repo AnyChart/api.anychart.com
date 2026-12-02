@@ -2272,6 +2272,34 @@ anychart.charts.Map.prototype.removeAllListeners;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
+//  anychart.charts.Map.prototype.removeClass
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Removes CSS classes from the DOM element of the chart.
+ * @shortDescription Removes CSS classes from the chart element.
+ * @category Specific settings
+ * @detailed
+ * <ul>
+ *   <li><b>Several classes:</b> names separated by spaces are removed in one call.</li>
+ *   <li><b>Before the first draw:</b> a class added and then removed before draw() is not on the element when the chart is rendered.</li>
+ *   <li><b>Drawn chart:</b> the class leaves the element at once, without another call of draw().</li>
+ *   <li><b>Any class:</b> the method also removes a class that other code put on the element directly, not through addClass().</li>
+ *   <li><b>Lasting:</b> a removed class that other code puts back is removed again the next time the chart redraws, until addClass() adds it.</li>
+ *   <li><b>No effect:</b> a name that is not on the element, an empty string, null or a value that is not a string changes nothing.</li>
+ * </ul>
+ * See {@link anychart.charts.Map#addClass} for adding classes.
+ * See {@link anychart.charts.Map#getDomElement} for the element itself.
+ * @example anychart.charts.Map.removeClass
+ * @param {string} className Class name, or several names separated by spaces.
+ * @return {anychart.charts.Map} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.Map.prototype.removeClass;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
 //  anychart.charts.Map.prototype.contextMenu
 //
 //----------------------------------------------------------------------------------------------------------------------
@@ -2650,6 +2678,33 @@ anychart.charts.Map.prototype.exports;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
+//  anychart.charts.Map.prototype.getDomElement
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Returns the DOM element of the chart, so it can be styled or queried directly.
+ * @shortDescription DOM element of the chart.
+ * @category Specific settings
+ * @detailed
+ * <ul>
+ *   <li><b>Element:</b> the root SVG group (g) of the chart.</li>
+ *   <li><b>Before draw:</b> the method returns null until the chart is rendered on the page.</li>
+ *   <li><b>Redraw:</b> the method returns the same element after the chart is redrawn, so styles set on it stay.</li>
+ *   <li><b>Disabled:</b> after enabled(false) the method returns the same element, which is no longer in the page.</li>
+ *   <li><b>Disposed:</b> after dispose() the method returns null.</li>
+ *   <li><b>Read-only:</b> an argument passed to this method is ignored.</li>
+ * </ul>
+ * See {@link anychart.charts.Map#addClass} for adding a CSS class to this element.
+ * See {@link anychart.charts.Map#removeClass} for removing it.
+ * @example anychart.charts.Map.getDomElement
+ * @return {?Element} The DOM element of the chart, or null.
+ * @since 9.1.0
+ */
+anychart.charts.Map.prototype.getDomElement;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
 //  anychart.charts.Map.prototype.noData
 //
 //----------------------------------------------------------------------------------------------------------------------
@@ -2786,6 +2841,37 @@ anychart.charts.Map.prototype.a11y;
  * @return {anychart.charts.Map} Self instance for method chaining.
  */
 anychart.charts.Map.prototype.a11y;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.charts.Map.prototype.addClass
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Adds one or more CSS classes to the DOM element of the chart, so the chart can be styled from the page.
+ * @shortDescription Adds CSS classes to the chart element.
+ * @category Specific settings
+ * @detailed
+ * <ul>
+ *   <li><b>Element:</b> the classes go to the root SVG group of the chart, the element getDomElement() returns.</li>
+ *   <li><b>Default:</b> the chart element has no class attribute until this method is called.</li>
+ *   <li><b>Several classes:</b> a string with names separated by spaces adds each name.</li>
+ *   <li><b>Duplicates:</b> a name that is already on the element is not added twice.</li>
+ *   <li><b>Before draw:</b> classes added before the first draw() are written to the element when the chart is drawn.</li>
+ *   <li><b>Drawn chart:</b> a call on a chart that is already drawn writes the classes to the element at once, with no redraw.</li>
+ *   <li><b>Redraw:</b> the classes stay on the element when the chart is redrawn and when it is moved to another container.</li>
+ *   <li><b>Invalid input:</b> an empty string, null, a number, an array or an object is ignored and the chart is returned unchanged.</li>
+ *   <li><b>Styles:</b> the chart takes the CSS rules the page defines for the class, for example opacity or filter.</li>
+ * </ul>
+ * See {@link anychart.charts.Map#removeClass} for removing a class.
+ * See {@link anychart.charts.Map#getDomElement} for the element that carries the classes.
+ * @example anychart.charts.Map.addClass
+ * @param {string} className One CSS class name, or several names separated by spaces.
+ * @return {anychart.charts.Map} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.Map.prototype.addClass;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
