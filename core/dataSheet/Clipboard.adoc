@@ -67,6 +67,44 @@ anychart.core.dataSheet.Clipboard.prototype.includeHeaders;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
+//  anychart.core.dataSheet.Clipboard.prototype.sanitizePaste
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the paste sanitizing state.
+ * @shortDescription Paste sanitizing state.
+ * @category Specific settings
+ * @example anychart.core.dataSheet.Clipboard.sanitizePaste_get
+ * @return {boolean} Whether pasted text is sanitized.
+ * @since 9.1.0
+ */
+anychart.core.dataSheet.Clipboard.prototype.sanitizePaste;
+
+/**
+ * Setter for the paste sanitizing state.<br/>
+ * When enabled, pasted text that could be run as a formula by a spreadsheet application is stored with a single quote in front of it.
+ * @detailed
+ * <ul>
+ *   <li><b>Default:</b> false, pasted text is stored exactly as it is in the clipboard.</li>
+ *   <li><b>Affected values:</b> a pasted value that starts with =, +, - or @, also after leading spaces.</li>
+ *   <li><b>Numbers:</b> a pasted value that is wholly a finite number, such as -5 or 3.14, is stored unchanged.</li>
+ *   <li><b>Validator:</b> the column validator receives the pasted text before the quote is added.</li>
+ *   <li><b>Invalid value:</b> a value that is not a boolean is converted to one, so 'no' and 1 enable it, and 0 and an empty string disable it.</li>
+ *   <li><b>null:</b> disables sanitizing, as false does.</li>
+ *   <li><b>Redraw:</b> a call on a drawn data sheet applies to the next paste.</li>
+ *   <li><b>JSON:</b> true is written by toJson() and restored by anychart.fromJson(), false is not written.</li>
+ * </ul>
+ * See {@link anychart.core.dataSheet.Clipboard#paste} for pasting from the clipboard.
+ * @example anychart.core.dataSheet.Clipboard.sanitizePaste_set
+ * @param {boolean=} opt_value [false] Whether to sanitize pasted text.
+ * @return {anychart.core.dataSheet.Clipboard} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.core.dataSheet.Clipboard.prototype.sanitizePaste;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
 //  anychart.core.dataSheet.Clipboard.prototype.copy
 //
 //----------------------------------------------------------------------------------------------------------------------

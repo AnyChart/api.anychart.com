@@ -83,6 +83,45 @@ anychart.charts.StreamGraph.prototype.sortOrder;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
+//  anychart.charts.StreamGraph.prototype.dateTimeGrouping
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the time grouping of the chart series.
+ * @shortDescription Time grouping.
+ * @category Specific settings
+ * @example anychart.charts.StreamGraph.dateTimeGrouping_get
+ * @return {boolean|string|Function|undefined} The current value, undefined when it is not set.
+ * @since 9.1.0
+ */
+anychart.charts.StreamGraph.prototype.dateTimeGrouping;
+
+/**
+ * Setter for the time grouping of the chart series: a line series on a date-time x scale is drawn with one point per time interval instead of every point.
+ * @detailed
+ * <ul>
+ *   <li><b>Default:</b> undefined, the grouping is disabled; the getter returns undefined until a value is set.</li>
+ *   <li><b>Line series:</b> only line series are grouped; stacked area, splineArea and stepArea series are drawn with all their points.</li>
+ *   <li><b>true:</b> the points of an interval are replaced by one point with their average value.</li>
+ *   <li><b>Names:</b> 'average', 'sum', 'first', 'last', 'min' and 'max' set how the values of an interval are combined.</li>
+ *   <li><b>Function:</b> function(rows, context) is called once for every interval and returns the row that replaces its points.</li>
+ *   <li><b>false:</b> the grouping is disabled and every point is drawn.</li>
+ *   <li><b>null:</b> the same as false.</li>
+ *   <li><b>Invalid values:</b> a string that is not a name, a number or an object are treated as true.</li>
+ *   <li><b>Interval:</b> the length of the interval depends on the plot width and the visible range of the x scale, so zooming changes it.</li>
+ *   <li><b>Drawn chart:</b> the value set after draw() is applied at the next zoom; draw() alone does not apply it.</li>
+ * </ul>
+ * See {@link anychart.charts.StreamGraph#line} for the series that is grouped.
+ * @example anychart.charts.StreamGraph.dateTimeGrouping_set
+ * @param {(boolean|string|Function|null)=} opt_value [undefined] Value to set.
+ * @return {anychart.charts.StreamGraph} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.StreamGraph.prototype.dateTimeGrouping;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
 //  anychart.charts.StreamGraph.prototype.maxLabels
 //
 //----------------------------------------------------------------------------------------------------------------------
@@ -116,6 +155,87 @@ anychart.charts.StreamGraph.prototype.maxLabels;
  * @since 9.0.0
  */
 anychart.charts.StreamGraph.prototype.maxLabels;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.charts.StreamGraph.prototype.progressiveThreshold
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the point count above which a series is drawn in batches.
+ * @shortDescription Point count for progressive drawing.
+ * @category Specific settings
+ * @example anychart.charts.StreamGraph.progressiveThreshold_get
+ * @return {number|undefined} The current value.
+ * @since 9.1.0
+ */
+anychart.charts.StreamGraph.prototype.progressiveThreshold;
+
+/**
+ * Setter for the point count above which a series is drawn in batches, over several animation frames instead of in one long task.
+ * @detailed
+ * <ul>
+ *   <li><b>Default:</b> undefined, progressive drawing is disabled and draw() draws every series before it returns.</li>
+ *   <li><b>Number:</b> a series whose count exceeds the value is drawn in batches.</li>
+ *   <li><b>Point count:</b> a series is compared by the number of distinct x values of all series of the chart, which can exceed its own points.</li>
+ *   <li><b>Series types:</b> area, splineArea and stepArea series use the value; a line series thinned by maxPointsRendered() is drawn in a single pass.</li>
+ *   <li><b>Zero:</b> every area, splineArea and stepArea series is drawn in batches, regardless of its size.</li>
+ *   <li><b>Fraction or numeric string:</b> a fraction is rounded to a whole number, and a string that starts with a number, such as '300' or '300px', is converted to that number.</li>
+ *   <li><b>Invalid value:</b> a number that rounds below zero, NaN, a boolean, an object that is not an array, or a string that does not start with a number disables the option, and the getter returns NaN.</li>
+ *   <li><b>Infinity:</b> every series is drawn in a single pass, and the getter returns Infinity.</li>
+ *   <li><b>Null:</b> disables the option, and the getter returns NaN.</li>
+ *   <li><b>Undefined:</b> undefined passed to the setter changes nothing.</li>
+ *   <li><b>Event:</b> the chartDraw event is dispatched once, after the last batch of all series.</li>
+ *   <li><b>Export:</b> toSvg() draws the remaining batches inside the call, so the result contains every point.</li>
+ *   <li><b>Drawn chart:</b> a changed value applies to the next draw of the points, for example after the data is replaced, and the points already drawn are not changed.</li>
+ * </ul>
+ * @example anychart.charts.StreamGraph.progressiveThreshold_set
+ * @param {number=} opt_value [undefined] Point count above which a series is drawn in batches.
+ * @return {anychart.charts.StreamGraph} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.StreamGraph.prototype.progressiveThreshold;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.charts.StreamGraph.prototype.boostSeriesThreshold
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the boost series count threshold.
+ * @shortDescription Boost series count threshold.
+ * @category Specific settings
+ * @example anychart.charts.StreamGraph.boostSeriesThreshold_get
+ * @return {number} The current value.
+ * @since 9.1.0
+ */
+anychart.charts.StreamGraph.prototype.boostSeriesThreshold;
+
+/**
+ * Setter for the number of series from which the chart draws them on the boost layer.
+ * @detailed
+ * <ul>
+ *   <li><b>Default:</b> 0, which disables the rule.</li>
+ *   <li><b>Rule:</b> when the number of line series reaches the value, the line series are drawn on the boost layer.</li>
+ *   <li><b>Counted series:</b> only line series are counted; area, splineArea and stepArea series are not.</li>
+ *   <li><b>Series options:</b> boostEnabled() set on a series overrides the rule for that series.</li>
+ *   <li><b>Disabled series:</b> a disabled series is not counted.</li>
+ *   <li><b>Disabling the rule:</b> boostThreshold(0) or boostEnabled(false) on the chart disables the rule.</li>
+ *   <li><b>Numeric string:</b> a string that starts with a number, such as "3" or "2px", is converted to that number.</li>
+ *   <li><b>Rounding:</b> a fractional value is rounded to a whole number.</li>
+ *   <li><b>Invalid values:</b> a number that rounds below zero, a boolean, an object that is not an array or a string that does not start with a number make the getter return NaN and disable the rule.</li>
+ *   <li><b>null:</b> the getter returns NaN and the rule is disabled.</li>
+ *   <li><b>Drawn chart:</b> a call on a drawn chart redraws the chart according to the new value.</li>
+ *   <li><b>JSON:</b> the value is saved by toJson() and restored by fromJson().</li>
+ * </ul>
+ * @example anychart.charts.StreamGraph.boostSeriesThreshold_set
+ * @param {(number|string)=} opt_value [0] Value to set.
+ * @return {anychart.charts.StreamGraph} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.StreamGraph.prototype.boostSeriesThreshold;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
@@ -573,6 +693,37 @@ anychart.charts.StreamGraph.prototype.a11y;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
+//  anychart.charts.StreamGraph.prototype.addClass
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Adds one or more CSS classes to the DOM element of the chart, so the chart can be styled from the page.
+ * @shortDescription Adds CSS classes to the chart element.
+ * @category Specific settings
+ * @detailed
+ * <ul>
+ *   <li><b>Element:</b> the classes go to the root SVG group of the chart, the element getDomElement() returns.</li>
+ *   <li><b>Default:</b> the chart element has no class attribute until this method is called.</li>
+ *   <li><b>Several classes:</b> a string with names separated by spaces adds each name.</li>
+ *   <li><b>Duplicates:</b> a name that is already on the element is not added twice.</li>
+ *   <li><b>Before draw:</b> classes added before the first draw() are written to the element when the chart is drawn.</li>
+ *   <li><b>Drawn chart:</b> a call on a chart that is already drawn writes the classes to the element immediately, with no redraw.</li>
+ *   <li><b>Redraw:</b> the classes remain on the element when the chart is redrawn and when it is moved to another container.</li>
+ *   <li><b>Invalid input:</b> an empty string, null, a number, an array or an object is ignored and the chart is returned unchanged.</li>
+ *   <li><b>Styles:</b> the chart takes the CSS rules the page defines for the class, for example opacity or filter.</li>
+ * </ul>
+ * See {@link anychart.charts.StreamGraph#removeClass} for removing a class.
+ * See {@link anychart.charts.StreamGraph#getDomElement} for the element that has the classes.
+ * @example anychart.charts.StreamGraph.addClass
+ * @param {string} className One CSS class name, or several names separated by spaces.
+ * @return {anychart.charts.StreamGraph} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.StreamGraph.prototype.addClass;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
 //  anychart.charts.StreamGraph.prototype.autoRedraw
 //
 //----------------------------------------------------------------------------------------------------------------------
@@ -595,6 +746,71 @@ anychart.charts.StreamGraph.prototype.autoRedraw;
  * @return {anychart.charts.StreamGraph} Self instance for method chaining.
  */
 anychart.charts.StreamGraph.prototype.autoRedraw;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.charts.StreamGraph.prototype.coalesceRedraw
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the redraw merging flag.
+ * @shortDescription Redraw merging flag.
+ * @category Specific settings
+ * @example anychart.charts.StreamGraph.coalesceRedraw_get
+ * @return {boolean} The redraw merging flag.
+ * @since 9.1.0
+ */
+anychart.charts.StreamGraph.prototype.coalesceRedraw;
+
+/**
+ * Setter for the redraw merging flag.<br/>
+ * Controls whether the changes made to a drawn chart in one synchronous block of code redraw it once, at the end of the block, instead of once per change.
+ * @detailed
+ * <ul>
+ *   <li><b>Default:</b> false, so every change to a drawn chart redraws it immediately and the chart markup is up to date after each setter returns.</li>
+ *   <li><b>true:</b> the first change to a drawn chart schedules one redraw for the end of the current synchronous block, as a microtask, and later changes in the block do not schedule another redraw.</li>
+ *   <li><b>Example:</b> five title() calls in a row redraw the chart once and dispatch one chartdraw event.</li>
+ *   <li><b>Markup:</b> while the redraw is pending, the chart markup in the page still shows the state before the block; it is up to date after the block, and flushRedraw() updates it immediately.</li>
+ *   <li><b>Reads:</b> the methods that read the drawn chart, such as toSvg(), saveAsPng(), print(), toCsv(), getStat(), getPixelBounds() and localToGlobal(), run the pending redraw first.</li>
+ *   <li><b>Immediate redraw:</b> draw(), flushRedraw(), container() and coalesceRedraw(false) run the pending redraw immediately.</li>
+ *   <li><b>autoRedraw:</b> has an effect only while autoRedraw() is true; with autoRedraw(false) changes do not redraw the chart at all.</li>
+ *   <li><b>Value types:</b> any value is converted to a boolean: a truthy value enables merging, a falsy value disables it.</li>
+ *   <li><b>Null:</b> null disables merging.</li>
+ *   <li><b>JSON:</b> toJson() writes coalesceRedraw: true only when merging is enabled, and fromJson() restores it.</li>
+ * </ul>
+ * See {@link anychart.charts.StreamGraph#autoRedraw} for the flag that enables automatic redraws.
+ * @example anychart.charts.StreamGraph.coalesceRedraw_set
+ * @param {boolean=} opt_value [false] Whether to merge the redraws of one synchronous block into one.
+ * @return {anychart.charts.StreamGraph} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.StreamGraph.prototype.coalesceRedraw;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.charts.StreamGraph.prototype.flushRedraw
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Runs the pending merged redraw of the chart immediately.<br/>
+ * With coalesceRedraw(true), the changes made to a drawn chart redraw it at the end of the current synchronous block; flushRedraw() draws them immediately, so the chart markup in the page is up to date when the call returns.
+ * @detailed
+ * <ul>
+ *   <li><b>Pending redraw:</b> the chart is redrawn once, immediately, and the redraw scheduled for the end of the block does not run again.</li>
+ *   <li><b>Nothing pending:</b> the call has no effect, so it can be called at any time, also with coalesceRedraw(false).</li>
+ *   <li><b>autoRedraw:</b> with autoRedraw(false) the call draws nothing.</li>
+ *   <li><b>Not drawn:</b> the call does not draw a chart that draw() has not drawn yet.</li>
+ *   <li><b>Disposed:</b> on a disposed chart the call draws nothing and throws no error.</li>
+ * </ul>
+ * See {@link anychart.charts.StreamGraph#coalesceRedraw} for the flag that merges the redraws of one block.
+ * @category Specific settings
+ * @example anychart.charts.StreamGraph.flushRedraw
+ * @return {anychart.charts.StreamGraph} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.StreamGraph.prototype.flushRedraw;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
@@ -808,6 +1024,33 @@ anychart.charts.StreamGraph.prototype.exports;
  * @return {anychart.charts.StreamGraph} Self instance for method chaining.
  */
 anychart.charts.StreamGraph.prototype.exports;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.charts.StreamGraph.prototype.getDomElement
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Returns the DOM element of the chart, so it can be styled or queried directly.
+ * @shortDescription DOM element of the chart.
+ * @category Specific settings
+ * @detailed
+ * <ul>
+ *   <li><b>Element:</b> the root SVG group (g) of the chart.</li>
+ *   <li><b>Before draw:</b> the method returns null until the chart is rendered on the page.</li>
+ *   <li><b>Redraw:</b> the method returns the same element after the chart is redrawn, so styles set on it remain.</li>
+ *   <li><b>Disabled:</b> after enabled(false) the method returns the same element, which is no longer in the page.</li>
+ *   <li><b>Disposed:</b> after dispose() the method returns null.</li>
+ *   <li><b>Read-only:</b> an argument passed to this method is ignored.</li>
+ * </ul>
+ * See {@link anychart.charts.StreamGraph#addClass} for adding a CSS class to this element.
+ * See {@link anychart.charts.StreamGraph#removeClass} for removing it.
+ * @example anychart.charts.StreamGraph.getDomElement
+ * @return {?Element} The DOM element of the chart, or null.
+ * @since 9.1.0
+ */
+anychart.charts.StreamGraph.prototype.getDomElement;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
@@ -1346,6 +1589,34 @@ anychart.charts.StreamGraph.prototype.print;
  * @return {number} Number of listeners removed.
  */
 anychart.charts.StreamGraph.prototype.removeAllListeners;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.charts.StreamGraph.prototype.removeClass
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Removes CSS classes from the DOM element of the chart.
+ * @shortDescription Removes CSS classes from the chart element.
+ * @category Specific settings
+ * @detailed
+ * <ul>
+ *   <li><b>Several classes:</b> names separated by spaces are removed in one call.</li>
+ *   <li><b>Before the first draw:</b> a class added and then removed before draw() is not on the element when the chart is rendered.</li>
+ *   <li><b>Drawn chart:</b> the class is removed from the element immediately, without another call of draw().</li>
+ *   <li><b>Any class:</b> the method also removes a class that other code added to the element directly, not through addClass().</li>
+ *   <li><b>Persistence:</b> a removed class that other code adds back is removed again the next time the chart redraws, until addClass() adds it.</li>
+ *   <li><b>No effect:</b> a name that is not on the element, an empty string, null or a value that is not a string changes nothing.</li>
+ * </ul>
+ * See {@link anychart.charts.StreamGraph#addClass} for adding classes.
+ * See {@link anychart.charts.StreamGraph#getDomElement} for the element itself.
+ * @example anychart.charts.StreamGraph.removeClass
+ * @param {string} className Class name, or several names separated by spaces.
+ * @return {anychart.charts.StreamGraph} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.StreamGraph.prototype.removeClass;
 
 //----------------------------------------------------------------------------------------------------------------------
 //

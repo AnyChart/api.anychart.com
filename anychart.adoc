@@ -312,14 +312,14 @@ anychart.getChartById;
  * Loads an optional module by name, without a script tag.
  * {docs:Quick_Start/Modules}Learn more about modules.{docs}
  * @shortDescription Loads an optional module by name.
- * @detailed The returned Promise resolves once the script has loaded <b>and</b> the module has registered itself, so anything the module provides is ready to use inside <b>then</b>. A module that is already loaded resolves immediately, and a failed load can be retried.<br/>Modules are resolved through the release manifest, so the name is the one in the file name without the <b>anychart-</b> prefix and the <b>.min.js</b> suffix.
+ * @detailed The returned Promise resolves once the script has loaded <b>and</b> the module has registered itself, so anything the module provides is ready to use inside <b>then</b>. A module that is already loaded resolves immediately, and a failed load can be retried.<br/>Modules are resolved through the release manifest, so the name is the one in the file name without the <b>anychart-</b> prefix and the <b>.min.js</b> suffix.<br/>Loading <b>boost-webgl</b> also loads <b>boost-canvas</b>, a separate module since 9.1.0.
  * @listing See listing
  * anychart.loadModule('boost-webgl').then(function () {
  *   chart.boostEnabled(true);
  *   chart.draw();
  * });
  *
- * @param {string} name Module name, for example <b>'boost-webgl'</b>, <b>'data-sheet'</b> or <b>'theme-coffee'</b>.
+ * @param {string} name Module name, for example <b>'boost-canvas'</b>, <b>'boost-webgl'</b>, <b>'data-sheet'</b> or <b>'theme-coffee'</b>.
  * @param {Object=} opt_options Loader options: <b>cdnBase</b> to load from somewhere other than the default CDN, <b>sri</b> to pin an integrity hash, <b>unsafe</b> to skip the integrity check.
  * @return {!Promise} Promise resolved when the module is loaded and registered.
  * @since 9.0.0

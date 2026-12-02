@@ -244,6 +244,80 @@ anychart.charts.DataSheet.prototype.virtualScroll;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
+//  anychart.charts.DataSheet.prototype.skeleton
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the placeholder rows setting.
+ * @shortDescription Placeholder rows setting.
+ * @category Specific settings
+ * @example anychart.charts.DataSheet.skeleton_get
+ * @return {boolean} <code>true</code> if placeholder rows are enabled.
+ * @since 9.1.0
+ */
+anychart.charts.DataSheet.prototype.skeleton;
+
+/**
+ * Setter for the placeholder rows setting.
+ * @detailed
+ * <ul>
+ *   <li><b>Purpose:</b> while the rows are drawn in batches (see progressiveRowThreshold()), the rows not drawn yet are shown as empty placeholder rows of the row height, so the first frame has no gap.</li>
+ *   <li><b>Default:</b> <code>false</code>, no placeholder rows are shown.</li>
+ *   <li><b>Boolean:</b> <code>true</code> shows placeholder rows, <code>false</code> does not.</li>
+ *   <li><b>Other values:</b> a value that is not a boolean is converted to a boolean, so a non-empty string or an object enables it and <code>0</code> disables it.</li>
+ *   <li><b>null:</b> is converted to <code>false</code>, the getter then returns <code>false</code>.</li>
+ *   <li><b>Amount:</b> the placeholder rows fill about the visible height of the table, not the whole set of rows waiting to be drawn.</li>
+ *   <li><b>Removal:</b> the placeholder rows disappear as the real rows are drawn, and none remain when all rows are drawn.</li>
+ *   <li><b>Without progressiveRowThreshold():</b> rows are drawn in a single pass and no placeholder rows appear.</li>
+ *   <li><b>Redraw:</b> a call on a drawn table takes effect at the next <code>draw()</code> that draws rows in batches.</li>
+ *   <li><b>JSON:</b> <code>true</code> is written to the JSON config, <code>false</code> is not written.</li>
+ * </ul>
+ * @example anychart.charts.DataSheet.skeleton_set
+ * @param {boolean=} opt_value [false] Placeholder rows setting.
+ * @return {anychart.charts.DataSheet} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.DataSheet.prototype.skeleton;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.charts.DataSheet.prototype.progressiveRowThreshold
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the progressive row rendering threshold.
+ * @shortDescription Progressive rendering threshold.
+ * @category Specific settings
+ * @example anychart.charts.DataSheet.progressiveRowThreshold_get
+ * @return {?number} Row count above which rows are rendered over several frames, or <code>null</code> when progressive rendering is disabled.
+ * @since 9.1.0
+ */
+anychart.charts.DataSheet.prototype.progressiveRowThreshold;
+
+/**
+ * Setter for the progressive row rendering threshold.
+ * @detailed
+ * <ul>
+ *   <li><b>Purpose:</b> when more rows than the threshold are rendered at the same time, the first rows appear immediately and the rest in the following animation frames.</li>
+ *   <li><b>Default:</b> <code>null</code>, progressive rendering is disabled and all rows are rendered in a single pass.</li>
+ *   <li><b>Number:</b> a fractional value is rounded down, and <code>0</code> enables progressive rendering for any number of rows.</li>
+ *   <li><b>Rows:</b> counts the rows rendered at the same time, which is every row when virtual scrolling is disabled, or the rows of the visible window otherwise.</li>
+ *   <li><b>Invalid:</b> a numeric string is converted to a number, and a value that does not convert to a non-negative number, such as <code>'abc'</code>, <code>{}</code> or <code>-5</code>, disables it.</li>
+ *   <li><b>null:</b> disables progressive rendering.</li>
+ *   <li><b>Redraw:</b> a value set on a drawn grid is used by the next rendering of rows and does not change the rows already drawn.</li>
+ * </ul>
+ * See {@link anychart.charts.DataSheet#virtualScroll} for the rows rendered at the same time.
+ * @example anychart.charts.DataSheet.progressiveRowThreshold_set
+ * @param {?number=} opt_value [null] Row count above which rows are rendered over several frames.
+ * @return {anychart.charts.DataSheet} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.DataSheet.prototype.progressiveRowThreshold;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
 //  anychart.charts.DataSheet.prototype.selection
 //
 //----------------------------------------------------------------------------------------------------------------------
@@ -316,6 +390,52 @@ anychart.charts.DataSheet.prototype.cellEditor;
  * @since 9.0.0
  */
 anychart.charts.DataSheet.prototype.cellEditor;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.charts.DataSheet.prototype.syncHandler
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the sync handler.
+ * @shortDescription Sync handler of edits, sorts and filters.
+ * @category Interactivity
+ * @example anychart.charts.DataSheet.syncHandler_get
+ * @return {?function(Object)} The sync handler function, or <code>null</code> if none is set.
+ * @since 9.1.0
+ */
+anychart.charts.DataSheet.prototype.syncHandler;
+
+/**
+ * Setter for the sync handler.
+ * @detailed
+ * <ul>
+ *   <li><b>Default:</b> <code>null</code>, no handler is called and no change is rolled back.</li>
+ *   <li><b>Function:</b> called with a change object after each cell edit, sort and filter the grid has already applied.</li>
+ *   <li><b>Kind:</b> the <code>kind</code> field of the change is <code>'edit'</code>, <code>'sort'</code> or <code>'filter'</code>.</li>
+ *   <li><b>Edit change:</b> contains <code>rowIndex</code>, <code>dataIndex</code>, <code>colIndex</code>, <code>field</code>, <code>oldValue</code> and <code>newValue</code>.</li>
+ *   <li><b>Sort change:</b> contains <code>sorts</code> and <code>previousSorts</code>, arrays of <code>{field, order}</code> objects.</li>
+ *   <li><b>Filter change:</b> contains <code>filters</code> and <code>previousFilters</code>, objects of filter settings by field.</li>
+ *   <li><b>Result:</b> a returned promise that resolves, or any returned plain value, keeps the change.</li>
+ *   <li><b>Rejection:</b> a promise that rejects, or a function that throws, restores the previous value, sort or filter and redraws the grid.</li>
+ *   <li><b>Error event:</b> a rejection or a throw dispatches the <code>syncerror</code> event with the fields of the change, <code>error</code> (the rejection reason) and <code>rolledBack</code>.</li>
+ *   <li><b>Rolled back flag:</b> <code>rolledBack</code> is <code>false</code> when a newer change of the same cell, sort or filter has replaced the rejected one, which is then not changed.</li>
+ *   <li><b>Initial state:</b> the sort and filter configured before the first draw do not call the function.</li>
+ *   <li><b>Other values:</b> any value that is not a function is treated as <code>null</code> and removes the handler.</li>
+ *   <li><b>null:</b> removes the handler.</li>
+ *   <li><b>Redraw:</b> a handler set on a drawn grid takes effect for the changes made after that.</li>
+ *   <li><b>JSON:</b> the function is not included in the result of <code>toJson()</code>.</li>
+ * </ul>
+ * See {@link anychart.charts.DataSheet#cellEditor} for cell editing.
+ * See {@link anychart.charts.DataSheet#sorting} for sorting.
+ * See {@link anychart.charts.DataSheet#filter} for filtering.
+ * @example anychart.charts.DataSheet.syncHandler_set
+ * @param {?function(Object)=} opt_value [null] The sync handler function.
+ * @return {anychart.charts.DataSheet} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.DataSheet.prototype.syncHandler;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
@@ -996,6 +1116,42 @@ anychart.charts.DataSheet.prototype.indentSize;
  * @since 9.0.0
  */
 anychart.charts.DataSheet.prototype.indentSize;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.charts.DataSheet.prototype.autoColumnScan
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the number of rows scanned for column names.
+ * @shortDescription Rows scanned for automatic columns.
+ * @category Specific settings
+ * @example anychart.charts.DataSheet.autoColumnScan_get
+ * @return {number} Number of leading rows scanned for column names.
+ * @since 9.1.0
+ */
+anychart.charts.DataSheet.prototype.autoColumnScan;
+
+/**
+ * Setter for the number of rows scanned for column names.
+ * @detailed
+ * <ul>
+ *   <li><b>Purpose:</b> when columns are created automatically, a column is made for every field found in the first rows, in the order the fields first appear.</li>
+ *   <li><b>Default:</b> <code>1</code>, so columns are created from the first row only.</li>
+ *   <li><b>Number:</b> the number of leading rows to scan; a fractional value is rounded down, <code>Infinity</code> scans every row and is returned by the getter as <code>9007199254740991</code>.</li>
+ *   <li><b>Other values:</b> a value that does not convert to a number of at least 1 is treated as <code>1</code>.</li>
+ *   <li><b>null:</b> is treated as <code>1</code>.</li>
+ *   <li><b>Explicit columns:</b> when columns are defined with column(), the option has no effect.</li>
+ *   <li><b>Redraw:</b> a call on a drawn data sheet rebuilds the automatic columns.</li>
+ *   <li><b>Serialization:</b> the value is kept by toJson() and restored by setupByJSON().</li>
+ * </ul>
+ * @example anychart.charts.DataSheet.autoColumnScan_set
+ * @param {number=} opt_value [1] Number of leading rows to scan.
+ * @return {anychart.charts.DataSheet} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.DataSheet.prototype.autoColumnScan;
 
 //----------------------------------------------------------------------------------------------------------------------
 //

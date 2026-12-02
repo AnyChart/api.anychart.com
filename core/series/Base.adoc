@@ -260,9 +260,14 @@ anychart.core.series.Base.prototype.enabled;
  * Appends new data rows to the series.
  * @detailed
  * <ul>
- *   <li>If boost is active for the series, the new rows are rendered incrementally onto the existing boost canvas.</li>
- *   <li>Otherwise (boost disabled, the series is below its threshold, or its drawer is permanently excluded from boost), the rows are appended the normal way: append, then a full redraw.</li>
- *   <li>Area and spline series fall back to a full redraw even when boost is active.</li>
+ *   <li>On a series whose data is an array or a data set, the rows are added to the end of the data.</li>
+ *   <li>With autoRedraw(true), the chart redraws once per call that adds rows, with or without boost.</li>
+ *   <li>The method is not incremental: one call takes about as long as one full draw of the chart, on every series type.</li>
+ *   <li>Each call that adds rows redraws the chart, so pass several rows in one call.</li>
+ *   <li>If autoRedraw(false) is set or the chart signals are suspended, the appended rows do not show until the next chart.draw().</li>
+ *   <li>On a chart that is not drawn yet, the rows are appended.</li>
+ *   <li>An empty array changes nothing and does not redraw the chart.</li>
+ *   <li>Calling the method with null or without an argument throws a TypeError.</li>
  * </ul>
  * @param {!Array} newRows Array of data rows in the same format as the series data (e.g. [x, y] pairs for line, [x, y, size] for bubble).
  */
@@ -270,9 +275,9 @@ anychart.core.series.Base.prototype.boostAppendData;
 
 /**
  * @ignoreDoc
- * Getter/setter for whether this series draws through Canvas/WebGL boost above its threshold. Undefined (default) has no own value; drawing then falls back internally to the chart's own boostEnabled(). An explicit true or false overrides the chart setting for this series only.
+ * Getter/setter for whether this series draws through Canvas/WebGL boost. Undefined (default) has no own value; drawing then falls back internally to the chart's own boostEnabled(), and an unset series is boosted once its point count exceeds boostThreshold(). An explicit true or false overrides the chart setting for this series only. True boosts the series regardless of its point count or boostThreshold(), when its type supports boost; false keeps it in SVG; null resets the value to undefined. A call on a drawn chart redraws the series. On a marker series of a map, true draws the markers on the canvas layer; while neither the series nor the map has boostEnabled(true) they remain SVG, and boostThreshold() does not boost them.
  * @param {(boolean|null)=} opt_value Value to set.
- * @return {(boolean|null|undefined|anychart.core.series.Base)} Boost state or self for chaining.
+ * @return {(boolean|undefined|anychart.core.series.Base)} Boost state or self for chaining.
  */
 anychart.core.series.Base.prototype.boostEnabled;
 

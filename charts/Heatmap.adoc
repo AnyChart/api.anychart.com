@@ -292,6 +292,51 @@ anychart.charts.HeatMap.prototype.colorScale;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
+//  anychart.charts.HeatMap.prototype.colorRange
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the color range of the chart.
+ * @shortDescription Color range settings.
+ * @category Chart Controls
+ * @example anychart.charts.HeatMap.colorRange_get
+ * @return {!anychart.core.ui.ColorRange} Color range of the chart.
+ * @since 9.1.0
+ */
+anychart.charts.HeatMap.prototype.colorRange;
+
+/**
+ * Setter for the color range of the chart, a legend bar that shows the color scale of the chart.
+ * @shortDescription Sets the color range.
+ * @category Chart Controls
+ * @detailed
+ * <ul>
+ *   <li><b>Default:</b> the color range is disabled and nothing is drawn.</li>
+ *   <li><b>Object:</b> the settings of the color range, for example enabled, orientation, length, align, labels and ticks.</li>
+ *   <li><b>Object without enabled:</b> an object that has no enabled setting enables the color range.</li>
+ *   <li><b>Boolean:</b> true enables the color range and false disables it.</li>
+ *   <li><b>Scale:</b> the range shows the scale set by colorScale(), ordinal or linear.</li>
+ *   <li><b>Orientation:</b> the default orientation is bottom.</li>
+ *   <li><b>Length:</b> the default length is 50%.</li>
+ *   <li><b>Layout:</b> an enabled color range takes its space from the data area.</li>
+ *   <li><b>Other values:</b> a string or a number is ignored and the chart is returned unchanged.</li>
+ *   <li><b>null:</b> the color range is disabled; the other settings of the range are not changed.</li>
+ *   <li><b>Drawn chart:</b> a call on a chart that is already drawn changes the layout of the chart immediately.</li>
+ *   <li><b>Disabling:</b> disabling the color range returns its space to the data area.</li>
+ *   <li><b>Serialization:</b> a chart on which colorRange() is never called has no colorRange key in toJson(); once colorRange() is called, as a getter or a setter, toJson() writes it and fromJson() restores it.</li>
+ * </ul>
+ * See {@link anychart.charts.HeatMap#colorRange} for reading the color range.
+ * See {@link anychart.charts.HeatMap#colorScale} for the scale the range shows.
+ * @example anychart.charts.HeatMap.colorRange_set
+ * @param {(Object|boolean|null)=} opt_value [false] Color range settings to set.
+ * @return {anychart.charts.HeatMap} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.HeatMap.prototype.colorRange;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
 //  anychart.charts.HeatMap.prototype.labelsDisplayMode
 //
 //----------------------------------------------------------------------------------------------------------------------
@@ -452,6 +497,7 @@ anychart.charts.HeatMap.prototype.stroke;
 
 /**
  * Setter for the stroke settings.
+ * The default stroke is drawn thinner than set on cells too small for it, and is not drawn on the smallest cells; a stroke set with this method is always drawn as set.
  * {docs:Graphics/Stroke_Settings}Learn more about stroke settings.{docs}
  * @example anychart.charts.HeatMap.stroke_set
  * @param {(anychart.graphics.vector.Stroke|anychart.graphics.vector.ColoredFill|string|null)=} opt_color ['1 #ffffff'] Stroke settings.
@@ -472,7 +518,6 @@ anychart.charts.HeatMap.prototype.stroke;
  * @since 7.8.0
  */
 anychart.charts.HeatMap.prototype.stroke;
-
 
 //----------------------------------------------------------------------------------------------------------------------
 //
@@ -637,6 +682,46 @@ anychart.charts.HeatMap.prototype.data;
  */
 anychart.charts.HeatMap.prototype.data;
 
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.charts.HeatMap.prototype.progressiveThreshold
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the cell count above which the cells are drawn in batches.
+ * @shortDescription Cell count for progressive drawing.
+ * @category Specific settings
+ * @example anychart.charts.HeatMap.progressiveThreshold_get
+ * @return {number|undefined} The current value.
+ * @since 9.1.0
+ */
+anychart.charts.HeatMap.prototype.progressiveThreshold;
+
+/**
+ * Setter for the cell count above which the cells are drawn in batches, over several animation frames instead of in one long task.
+ * @detailed
+ * <ul>
+ *   <li><b>Default:</b> undefined, progressive drawing is disabled and draw() draws every cell before it returns.</li>
+ *   <li><b>Number:</b> a chart with more cells than the value is drawn in batches; a chart with that many cells or fewer is drawn in a single pass.</li>
+ *   <li><b>Zero:</b> the cells are drawn in batches, regardless of their count.</li>
+ *   <li><b>Fraction or numeric string:</b> a fraction is rounded to a whole number, and a string that starts with a number, such as '300' or '300px', is converted to that number.</li>
+ *   <li><b>Invalid value:</b> a number that rounds below zero, NaN, a boolean, an object that is not an array, or a string that does not start with a number disables the option, and the getter returns NaN.</li>
+ *   <li><b>Infinity:</b> the cells are drawn in a single pass, and the getter returns Infinity.</li>
+ *   <li><b>Null:</b> disables the option, and the getter returns NaN.</li>
+ *   <li><b>Undefined:</b> undefined passed to the setter changes nothing.</li>
+ *   <li><b>Event:</b> the chartDraw event is dispatched once, after the last batch.</li>
+ *   <li><b>Export:</b> toSvg(), saveAs*(), get*Base64String(), share*() and print() draw the remaining batches inside the call, so the result contains every cell.</li>
+ *   <li><b>Drawn chart:</b> a changed value applies to the next draw of the cells, and the cells already drawn are not changed.</li>
+ * </ul>
+ * See {@link anychart.charts.HeatMap#data} for the data of the chart.
+ * @example anychart.charts.HeatMap.progressiveThreshold_set
+ * @param {number=} opt_value [undefined] Cell count above which the cells are drawn in batches.
+ * @return {anychart.charts.HeatMap} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.HeatMap.prototype.progressiveThreshold;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
@@ -1927,6 +2012,34 @@ anychart.charts.HeatMap.prototype.removeAllListeners;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
+//  anychart.charts.HeatMap.prototype.removeClass
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Removes CSS classes from the DOM element of the chart.
+ * @shortDescription Removes CSS classes from the chart element.
+ * @category Specific settings
+ * @detailed
+ * <ul>
+ *   <li><b>Several classes:</b> names separated by spaces are removed in one call.</li>
+ *   <li><b>Before the first draw:</b> a class added and then removed before draw() is not on the element when the chart is rendered.</li>
+ *   <li><b>Drawn chart:</b> the class is removed from the element immediately, without another call of draw().</li>
+ *   <li><b>Any class:</b> the method also removes a class that other code added to the element directly, not through addClass().</li>
+ *   <li><b>Persistence:</b> a removed class that other code adds back is removed again the next time the chart redraws, until addClass() adds it.</li>
+ *   <li><b>No effect:</b> a name that is not on the element, an empty string, null or a value that is not a string changes nothing.</li>
+ * </ul>
+ * See {@link anychart.charts.HeatMap#addClass} for adding classes.
+ * See {@link anychart.charts.HeatMap#getDomElement} for the element itself.
+ * @example anychart.charts.HeatMap.removeClass
+ * @param {string} className Class name, or several names separated by spaces.
+ * @return {anychart.charts.HeatMap} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.HeatMap.prototype.removeClass;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
 //  anychart.charts.HeatMap.prototype.localToGlobal
 //
 //----------------------------------------------------------------------------------------------------------------------
@@ -2280,6 +2393,33 @@ anychart.charts.HeatMap.prototype.exports;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
+//  anychart.charts.HeatMap.prototype.getDomElement
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Returns the DOM element of the chart, so it can be styled or queried directly.
+ * @shortDescription DOM element of the chart.
+ * @category Specific settings
+ * @detailed
+ * <ul>
+ *   <li><b>Element:</b> the root SVG group (g) of the chart.</li>
+ *   <li><b>Before draw:</b> the method returns null until the chart is rendered on the page.</li>
+ *   <li><b>Redraw:</b> the method returns the same element after the chart is redrawn, so styles set on it remain.</li>
+ *   <li><b>Disabled:</b> after enabled(false) the method returns the same element, which is no longer in the page.</li>
+ *   <li><b>Disposed:</b> after dispose() the method returns null.</li>
+ *   <li><b>Read-only:</b> an argument passed to this method is ignored.</li>
+ * </ul>
+ * See {@link anychart.charts.HeatMap#addClass} for adding a CSS class to this element.
+ * See {@link anychart.charts.HeatMap#removeClass} for removing it.
+ * @example anychart.charts.HeatMap.getDomElement
+ * @return {?Element} The DOM element of the chart, or null.
+ * @since 9.1.0
+ */
+anychart.charts.HeatMap.prototype.getDomElement;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
 //  anychart.charts.HeatMap.prototype.noData
 //
 //----------------------------------------------------------------------------------------------------------------------
@@ -2326,6 +2466,71 @@ anychart.charts.HeatMap.prototype.autoRedraw;
  * @return {anychart.charts.HeatMap} Self instance for method chaining.
  */
 anychart.charts.HeatMap.prototype.autoRedraw;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.charts.HeatMap.prototype.coalesceRedraw
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the redraw merging flag.
+ * @shortDescription Redraw merging flag.
+ * @category Specific settings
+ * @example anychart.charts.HeatMap.coalesceRedraw_get
+ * @return {boolean} The redraw merging flag.
+ * @since 9.1.0
+ */
+anychart.charts.HeatMap.prototype.coalesceRedraw;
+
+/**
+ * Setter for the redraw merging flag.<br/>
+ * Controls whether the changes made to a drawn chart in one synchronous block of code redraw it once, at the end of the block, instead of once per change.
+ * @detailed
+ * <ul>
+ *   <li><b>Default:</b> false, so every change to a drawn chart redraws it immediately and the chart markup is up to date after each setter returns.</li>
+ *   <li><b>true:</b> the first change to a drawn chart schedules one redraw for the end of the current synchronous block, as a microtask, and later changes in the block do not schedule another redraw.</li>
+ *   <li><b>Example:</b> five title() calls in a row redraw the chart once and dispatch one chartdraw event.</li>
+ *   <li><b>Markup:</b> while the redraw is pending, the chart markup in the page still shows the state before the block; it is up to date after the block, and flushRedraw() updates it immediately.</li>
+ *   <li><b>Reads:</b> the methods that read the drawn chart, such as toSvg(), saveAsPng(), print(), toCsv(), getStat(), getPixelBounds() and localToGlobal(), run the pending redraw first.</li>
+ *   <li><b>Immediate redraw:</b> draw(), flushRedraw(), container() and coalesceRedraw(false) run the pending redraw immediately.</li>
+ *   <li><b>autoRedraw:</b> has an effect only while autoRedraw() is true; with autoRedraw(false) changes do not redraw the chart at all.</li>
+ *   <li><b>Value types:</b> any value is converted to a boolean: a truthy value enables merging, a falsy value disables it.</li>
+ *   <li><b>Null:</b> null disables merging.</li>
+ *   <li><b>JSON:</b> toJson() writes coalesceRedraw: true only when merging is enabled, and fromJson() restores it.</li>
+ * </ul>
+ * See {@link anychart.charts.HeatMap#autoRedraw} for the flag that enables automatic redraws.
+ * @example anychart.charts.HeatMap.coalesceRedraw_set
+ * @param {boolean=} opt_value [false] Whether to merge the redraws of one synchronous block into one.
+ * @return {anychart.charts.HeatMap} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.HeatMap.prototype.coalesceRedraw;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.charts.HeatMap.prototype.flushRedraw
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Runs the pending merged redraw of the chart immediately.<br/>
+ * With coalesceRedraw(true), the changes made to a drawn chart redraw it at the end of the current synchronous block; flushRedraw() draws them immediately, so the chart markup in the page is up to date when the call returns.
+ * @detailed
+ * <ul>
+ *   <li><b>Pending redraw:</b> the chart is redrawn once, immediately, and the redraw scheduled for the end of the block does not run again.</li>
+ *   <li><b>Nothing pending:</b> the call has no effect, so it can be called at any time, also with coalesceRedraw(false).</li>
+ *   <li><b>autoRedraw:</b> with autoRedraw(false) the call draws nothing.</li>
+ *   <li><b>Not drawn:</b> the call does not draw a chart that draw() has not drawn yet.</li>
+ *   <li><b>Disposed:</b> on a disposed chart the call draws nothing and throws no error.</li>
+ * </ul>
+ * See {@link anychart.charts.HeatMap#coalesceRedraw} for the flag that merges the redraws of one block.
+ * @category Specific settings
+ * @example anychart.charts.HeatMap.flushRedraw
+ * @return {anychart.charts.HeatMap} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.HeatMap.prototype.flushRedraw;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
@@ -2415,6 +2620,37 @@ anychart.charts.HeatMap.prototype.a11y;
  * @return {anychart.charts.HeatMap} Self instance for method chaining.
  */
 anychart.charts.HeatMap.prototype.a11y;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.charts.HeatMap.prototype.addClass
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Adds one or more CSS classes to the DOM element of the chart, so the chart can be styled from the page.
+ * @shortDescription Adds CSS classes to the chart element.
+ * @category Specific settings
+ * @detailed
+ * <ul>
+ *   <li><b>Element:</b> the classes go to the root SVG group of the chart, the element getDomElement() returns.</li>
+ *   <li><b>Default:</b> the chart element has no class attribute until this method is called.</li>
+ *   <li><b>Several classes:</b> a string with names separated by spaces adds each name.</li>
+ *   <li><b>Duplicates:</b> a name that is already on the element is not added twice.</li>
+ *   <li><b>Before draw:</b> classes added before the first draw() are written to the element when the chart is drawn.</li>
+ *   <li><b>Drawn chart:</b> a call on a chart that is already drawn writes the classes to the element immediately, with no redraw.</li>
+ *   <li><b>Redraw:</b> the classes remain on the element when the chart is redrawn and when it is moved to another container.</li>
+ *   <li><b>Invalid input:</b> an empty string, null, a number, an array or an object is ignored and the chart is returned unchanged.</li>
+ *   <li><b>Styles:</b> the chart takes the CSS rules the page defines for the class, for example opacity or filter.</li>
+ * </ul>
+ * See {@link anychart.charts.HeatMap#removeClass} for removing a class.
+ * See {@link anychart.charts.HeatMap#getDomElement} for the element that has the classes.
+ * @example anychart.charts.HeatMap.addClass
+ * @param {string} className One CSS class name, or several names separated by spaces.
+ * @return {anychart.charts.HeatMap} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.HeatMap.prototype.addClass;
 
 //----------------------------------------------------------------------------------------------------------------------
 //

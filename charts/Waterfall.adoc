@@ -895,6 +895,42 @@ anychart.charts.Waterfall.prototype.palette;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
+//  anychart.charts.Waterfall.prototype.usePaletteColors
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the palette colors mode of the waterfall chart.
+ * @shortDescription Palette colors mode.
+ * @category Chart Coloring
+ * @example anychart.charts.Waterfall.usePaletteColors_get
+ * @return {boolean} Whether the rising, falling and total fills are taken from the chart palette.
+ * @since 9.1.0
+ */
+anychart.charts.Waterfall.prototype.usePaletteColors;
+
+/**
+ * Setter for the palette colors mode of the waterfall chart.
+ * @detailed <ul>
+ *   <li><b>Default:</b> false, the columns use the fills of the theme and the palette is ignored.</li>
+ *   <li><b>true:</b> the rising, falling and total fills are the first, second and third colors of the chart palette.</li>
+ *   <li><b>Palette:</b> when the chart palette is not set, the palette of the theme is used.</li>
+ *   <li><b>Strokes:</b> only the fills change, the strokes of the columns and connectors keep their colors.</li>
+ *   <li><b>Own fills:</b> a fill set on the series overrides the palette color.</li>
+ *   <li><b>null:</b> the same as false.</li>
+ *   <li><b>Other values:</b> a value of another type is converted to boolean, so 1 or any non-empty string enables the mode and 0 disables it.</li>
+ *   <li><b>Redraw:</b> a call after draw() changes the colors of the drawn chart.</li>
+ * </ul>
+ * See {@link anychart.charts.Waterfall#palette} for setting the palette colors.
+ * @example anychart.charts.Waterfall.usePaletteColors_set
+ * @param {boolean=} opt_value [false] Whether to take the rising, falling and total fills from the chart palette.
+ * @return {anychart.charts.Waterfall} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.Waterfall.prototype.usePaletteColors;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
 //  anychart.charts.Waterfall.prototype.markerPalette
 //
 //----------------------------------------------------------------------------------------------------------------------
@@ -2619,6 +2655,34 @@ anychart.charts.Waterfall.prototype.removeAllListeners;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
+//  anychart.charts.Waterfall.prototype.removeClass
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Removes CSS classes from the DOM element of the chart.
+ * @shortDescription Removes CSS classes from the chart element.
+ * @category Specific settings
+ * @detailed
+ * <ul>
+ *   <li><b>Several classes:</b> names separated by spaces are removed in one call.</li>
+ *   <li><b>Before the first draw:</b> a class added and then removed before draw() is not on the element when the chart is rendered.</li>
+ *   <li><b>Drawn chart:</b> the class is removed from the element immediately, without another call of draw().</li>
+ *   <li><b>Any class:</b> the method also removes a class that other code added to the element directly, not through addClass().</li>
+ *   <li><b>Persistence:</b> a removed class that other code adds back is removed again the next time the chart redraws, until addClass() adds it.</li>
+ *   <li><b>No effect:</b> a name that is not on the element, an empty string, null or a value that is not a string changes nothing.</li>
+ * </ul>
+ * See {@link anychart.charts.Waterfall#addClass} for adding classes.
+ * See {@link anychart.charts.Waterfall#getDomElement} for the element itself.
+ * @example anychart.charts.Waterfall.removeClass
+ * @param {string} className Class name, or several names separated by spaces.
+ * @return {anychart.charts.Waterfall} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.Waterfall.prototype.removeClass;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
 //  anychart.charts.Waterfall.prototype.localToGlobal
 //
 //----------------------------------------------------------------------------------------------------------------------
@@ -2828,6 +2892,33 @@ anychart.charts.Waterfall.prototype.exports;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
+//  anychart.charts.Waterfall.prototype.getDomElement
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Returns the DOM element of the chart, so it can be styled or queried directly.
+ * @shortDescription DOM element of the chart.
+ * @category Specific settings
+ * @detailed
+ * <ul>
+ *   <li><b>Element:</b> the root SVG group (g) of the chart.</li>
+ *   <li><b>Before draw:</b> the method returns null until the chart is rendered on the page.</li>
+ *   <li><b>Redraw:</b> the method returns the same element after the chart is redrawn, so styles set on it remain.</li>
+ *   <li><b>Disabled:</b> after enabled(false) the method returns the same element, which is no longer in the page.</li>
+ *   <li><b>Disposed:</b> after dispose() the method returns null.</li>
+ *   <li><b>Read-only:</b> an argument passed to this method is ignored.</li>
+ * </ul>
+ * See {@link anychart.charts.Waterfall#addClass} for adding a CSS class to this element.
+ * See {@link anychart.charts.Waterfall#removeClass} for removing it.
+ * @example anychart.charts.Waterfall.getDomElement
+ * @return {?Element} The DOM element of the chart, or null.
+ * @since 9.1.0
+ */
+anychart.charts.Waterfall.prototype.getDomElement;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
 //  anychart.charts.Waterfall.prototype.noData
 //
 //----------------------------------------------------------------------------------------------------------------------
@@ -2875,6 +2966,71 @@ anychart.charts.Waterfall.prototype.autoRedraw;
  */
 anychart.charts.Waterfall.prototype.autoRedraw;
 
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.charts.Waterfall.prototype.coalesceRedraw
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the redraw merging flag.
+ * @shortDescription Redraw merging flag.
+ * @category Specific settings
+ * @example anychart.charts.Waterfall.coalesceRedraw_get
+ * @return {boolean} The redraw merging flag.
+ * @since 9.1.0
+ */
+anychart.charts.Waterfall.prototype.coalesceRedraw;
+
+/**
+ * Setter for the redraw merging flag.<br/>
+ * Controls whether the changes made to a drawn chart in one synchronous block of code redraw it once, at the end of the block, instead of once per change.
+ * @detailed
+ * <ul>
+ *   <li><b>Default:</b> false, so every change to a drawn chart redraws it immediately and the chart markup is up to date after each setter returns.</li>
+ *   <li><b>true:</b> the first change to a drawn chart schedules one redraw for the end of the current synchronous block, as a microtask, and later changes in the block do not schedule another redraw.</li>
+ *   <li><b>Example:</b> five title() calls in a row redraw the chart once and dispatch one chartdraw event.</li>
+ *   <li><b>Markup:</b> while the redraw is pending, the chart markup in the page still shows the state before the block; it is up to date after the block, and flushRedraw() updates it immediately.</li>
+ *   <li><b>Reads:</b> the methods that read the drawn chart, such as toSvg(), saveAsPng(), print(), toCsv(), getStat(), getPixelBounds() and localToGlobal(), run the pending redraw first.</li>
+ *   <li><b>Immediate redraw:</b> draw(), flushRedraw(), container() and coalesceRedraw(false) run the pending redraw immediately.</li>
+ *   <li><b>autoRedraw:</b> has an effect only while autoRedraw() is true; with autoRedraw(false) changes do not redraw the chart at all.</li>
+ *   <li><b>Value types:</b> any value is converted to a boolean: a truthy value enables merging, a falsy value disables it.</li>
+ *   <li><b>Null:</b> null disables merging.</li>
+ *   <li><b>JSON:</b> toJson() writes coalesceRedraw: true only when merging is enabled, and fromJson() restores it.</li>
+ * </ul>
+ * See {@link anychart.charts.Waterfall#autoRedraw} for the flag that enables automatic redraws.
+ * @example anychart.charts.Waterfall.coalesceRedraw_set
+ * @param {boolean=} opt_value [false] Whether to merge the redraws of one synchronous block into one.
+ * @return {anychart.charts.Waterfall} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.Waterfall.prototype.coalesceRedraw;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.charts.Waterfall.prototype.flushRedraw
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Runs the pending merged redraw of the chart immediately.<br/>
+ * With coalesceRedraw(true), the changes made to a drawn chart redraw it at the end of the current synchronous block; flushRedraw() draws them immediately, so the chart markup in the page is up to date when the call returns.
+ * @detailed
+ * <ul>
+ *   <li><b>Pending redraw:</b> the chart is redrawn once, immediately, and the redraw scheduled for the end of the block does not run again.</li>
+ *   <li><b>Nothing pending:</b> the call has no effect, so it can be called at any time, also with coalesceRedraw(false).</li>
+ *   <li><b>autoRedraw:</b> with autoRedraw(false) the call draws nothing.</li>
+ *   <li><b>Not drawn:</b> the call does not draw a chart that draw() has not drawn yet.</li>
+ *   <li><b>Disposed:</b> on a disposed chart the call draws nothing and throws no error.</li>
+ * </ul>
+ * See {@link anychart.charts.Waterfall#coalesceRedraw} for the flag that merges the redraws of one block.
+ * @category Specific settings
+ * @example anychart.charts.Waterfall.flushRedraw
+ * @return {anychart.charts.Waterfall} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.Waterfall.prototype.flushRedraw;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
@@ -2964,6 +3120,37 @@ anychart.charts.Waterfall.prototype.a11y;
  * @return {anychart.charts.Waterfall} Self instance for method chaining.
  */
 anychart.charts.Waterfall.prototype.a11y;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.charts.Waterfall.prototype.addClass
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Adds one or more CSS classes to the DOM element of the chart, so the chart can be styled from the page.
+ * @shortDescription Adds CSS classes to the chart element.
+ * @category Specific settings
+ * @detailed
+ * <ul>
+ *   <li><b>Element:</b> the classes go to the root SVG group of the chart, the element getDomElement() returns.</li>
+ *   <li><b>Default:</b> the chart element has no class attribute until this method is called.</li>
+ *   <li><b>Several classes:</b> a string with names separated by spaces adds each name.</li>
+ *   <li><b>Duplicates:</b> a name that is already on the element is not added twice.</li>
+ *   <li><b>Before draw:</b> classes added before the first draw() are written to the element when the chart is drawn.</li>
+ *   <li><b>Drawn chart:</b> a call on a chart that is already drawn writes the classes to the element immediately, with no redraw.</li>
+ *   <li><b>Redraw:</b> the classes remain on the element when the chart is redrawn and when it is moved to another container.</li>
+ *   <li><b>Invalid input:</b> an empty string, null, a number, an array or an object is ignored and the chart is returned unchanged.</li>
+ *   <li><b>Styles:</b> the chart takes the CSS rules the page defines for the class, for example opacity or filter.</li>
+ * </ul>
+ * See {@link anychart.charts.Waterfall#removeClass} for removing a class.
+ * See {@link anychart.charts.Waterfall#getDomElement} for the element that has the classes.
+ * @example anychart.charts.Waterfall.addClass
+ * @param {string} className One CSS class name, or several names separated by spaces.
+ * @return {anychart.charts.Waterfall} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.Waterfall.prototype.addClass;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
@@ -3382,6 +3569,80 @@ anychart.charts.Waterfall.prototype.connectors;
  * @return {anychart.core.waterfall.Arrow} Arrow instance.
  */
 anychart.charts.Waterfall.prototype.addArrow;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.charts.Waterfall.prototype.avoidArrowCrossings
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the arrow crossing avoidance mode of the waterfall chart.
+ * @shortDescription Arrow crossing avoidance mode.
+ * @category Arrow settings
+ * @example anychart.charts.Waterfall.avoidArrowCrossings_get
+ * @return {boolean} Whether the arrows that share a category are ordered by their length.
+ * @since 9.1.0
+ */
+anychart.charts.Waterfall.prototype.avoidArrowCrossings;
+
+/**
+ * Setter for the arrow crossing avoidance mode of the waterfall chart.
+ * @detailed <ul>
+ *   <li><b>Default:</b> true.</li>
+ *   <li><b>true:</b> the arrows that share a category are ordered by their length instead of the order of addArrow() calls.</li>
+ *   <li><b>false:</b> the arrows are placed in the order they were added, so a later arrow can cross an earlier one.</li>
+ *   <li><b>arrowsInsidePlot():</b> the result depends on it, and the arrows can cross with the option true while arrowsInsidePlot() is true.</li>
+ *   <li><b>Dense arrows:</b> arrows that overlap in several categories can still cross each other when the option is true.</li>
+ *   <li><b>null:</b> the same as false, although the getter returns true for an option that was never set.</li>
+ *   <li><b>Other values:</b> a value of another type is converted to boolean, so 1 or any non-empty string enables the mode and 0 or an empty string disables it.</li>
+ *   <li><b>JSON:</b> toJson() has no key for the option until it is set.</li>
+ *   <li><b>Redraw:</b> a call after draw() lays the arrows of the drawn chart out again.</li>
+ * </ul>
+ * See {@link anychart.charts.Waterfall#addArrow} for adding arrows.
+ * See {@link anychart.charts.Waterfall#arrowsInsidePlot} for keeping the arrows inside the plot.
+ * @example anychart.charts.Waterfall.avoidArrowCrossings_set
+ * @param {boolean=} opt_value [true] Whether to order the arrows that share a category by their length.
+ * @return {anychart.charts.Waterfall} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.Waterfall.prototype.avoidArrowCrossings;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.charts.Waterfall.prototype.arrowsInsidePlot
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the mode that keeps the arrows inside the plot of the waterfall chart.
+ * @shortDescription Arrows inside the plot mode.
+ * @category Arrow settings
+ * @example anychart.charts.Waterfall.arrowsInsidePlot_get
+ * @return {boolean} Whether the arrows are kept inside the plot.
+ * @since 9.1.0
+ */
+anychart.charts.Waterfall.prototype.arrowsInsidePlot;
+
+/**
+ * Setter for the mode that keeps the arrows inside the plot of the waterfall chart.
+ * @detailed <ul>
+ *   <li><b>Default:</b> true, the horizontal line and the label of an arrow added with addArrow() are kept inside the plot bounds.</li>
+ *   <li><b>true:</b> an arrow that would lie beyond the plot edge is moved toward the bars, so its line and label are not cut off.</li>
+ *   <li><b>false:</b> the arrows keep their own position, and the part of an arrow beyond the plot edge is cut off.</li>
+ *   <li><b>Arrows inside:</b> an arrow that already lies inside the plot is drawn at the same place in both modes.</li>
+ *   <li><b>Scale:</b> the scale is not widened to make room for the arrows.</li>
+ *   <li><b>null:</b> the same as false.</li>
+ *   <li><b>Other values:</b> a value of another type is converted to boolean, so 1 or any non-empty string enables the mode and 0 disables it.</li>
+ *   <li><b>Redraw:</b> a call after draw() moves the arrows of the drawn chart.</li>
+ * </ul>
+ * See {@link anychart.charts.Waterfall#addArrow} for adding arrows.
+ * @example anychart.charts.Waterfall.arrowsInsidePlot_set
+ * @param {boolean=} opt_value [true] Whether to keep the arrows inside the plot.
+ * @return {anychart.charts.Waterfall} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.Waterfall.prototype.arrowsInsidePlot;
 
 //----------------------------------------------------------------------------------------------------------------------
 //

@@ -536,6 +536,48 @@ anychart.charts.Pyramid.prototype.connectorStroke;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
+//  anychart.charts.Pyramid.prototype.boostEnabled
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the boost rendering state.
+ * @shortDescription Boost rendering state.
+ * @category Specific settings
+ * @example anychart.charts.Pyramid.boostEnabled_get
+ * @return {boolean} The boost rendering state.
+ * @since 9.1.0
+ */
+anychart.charts.Pyramid.prototype.boostEnabled;
+
+/**
+ * Setter for the boost rendering state.<br/>
+ * Draws the points on a canvas layer instead of one SVG path per point.
+ * @detailed
+ * <ul>
+ *   <li><b>Default:</b> false, so every point is an SVG path.</li>
+ *   <li><b>true:</b> the points are drawn on a canvas layer.</li>
+ *   <li><b>Title and legend:</b> they remain SVG on a boosted chart.</li>
+ *   <li><b>Labels and markers:</b> a chart drawn on the canvas layer has no point labels and no markers, even when labels() or markers() are enabled.</li>
+ *   <li><b>WebGL:</b> when the boost-webgl module is on the page and the browser provides a WebGL context, the points are drawn by WebGL; otherwise they are drawn on a 2D canvas.</li>
+ *   <li><b>First frame:</b> without the boost-canvas module on the page, the first draw shows SVG points and the chart redraws them on the canvas once the module has loaded.</li>
+ *   <li><b>Interactivity:</b> hovering and clicking a point on the canvas dispatches pointMouseOver and pointClick for that point, and a click selects it.</li>
+ *   <li><b>Value types:</b> a value other than undefined is converted to a boolean: 0, NaN and an empty string become false, any other value becomes true; undefined does not change the state.</li>
+ *   <li><b>null:</b> null sets false.</li>
+ *   <li><b>Redraw:</b> a call on a chart that is already drawn takes effect.</li>
+ *   <li><b>false:</b> the points are drawn as SVG paths and the labels and markers are drawn again.</li>
+ * </ul>
+ * See {@link anychart.charts.Pyramid#labels} for the point labels.
+ * See {@link anychart.charts.Pyramid#markers} for the point markers.
+ * @example anychart.charts.Pyramid.boostEnabled_set
+ * @param {boolean=} opt_enabled [false] Whether to draw the points on a canvas layer.
+ * @return {anychart.charts.Pyramid} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.Pyramid.prototype.boostEnabled;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
 //  anychart.charts.Pyramid.prototype.markers
 //
 //----------------------------------------------------------------------------------------------------------------------
@@ -1707,6 +1749,34 @@ anychart.charts.Pyramid.prototype.removeAllListeners;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
+//  anychart.charts.Pyramid.prototype.removeClass
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Removes CSS classes from the DOM element of the chart.
+ * @shortDescription Removes CSS classes from the chart element.
+ * @category Specific settings
+ * @detailed
+ * <ul>
+ *   <li><b>Several classes:</b> names separated by spaces are removed in one call.</li>
+ *   <li><b>Before the first draw:</b> a class added and then removed before draw() is not on the element when the chart is rendered.</li>
+ *   <li><b>Drawn chart:</b> the class is removed from the element immediately, without another call of draw().</li>
+ *   <li><b>Any class:</b> the method also removes a class that other code added to the element directly, not through addClass().</li>
+ *   <li><b>Persistence:</b> a removed class that other code adds back is removed again the next time the chart redraws, until addClass() adds it.</li>
+ *   <li><b>No effect:</b> a name that is not on the element, an empty string, null or a value that is not a string changes nothing.</li>
+ * </ul>
+ * See {@link anychart.charts.Pyramid#addClass} for adding classes.
+ * See {@link anychart.charts.Pyramid#getDomElement} for the element itself.
+ * @example anychart.charts.Pyramid.removeClass
+ * @param {string} className Class name, or several names separated by spaces.
+ * @return {anychart.charts.Pyramid} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.Pyramid.prototype.removeClass;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
 //  anychart.charts.Pyramid.prototype.localToGlobal
 //
 //----------------------------------------------------------------------------------------------------------------------
@@ -2087,6 +2157,33 @@ anychart.charts.Pyramid.prototype.exports;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
+//  anychart.charts.Pyramid.prototype.getDomElement
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Returns the DOM element of the chart, so it can be styled or queried directly.
+ * @shortDescription DOM element of the chart.
+ * @category Specific settings
+ * @detailed
+ * <ul>
+ *   <li><b>Element:</b> the root SVG group (g) of the chart.</li>
+ *   <li><b>Before draw:</b> the method returns null until the chart is rendered on the page.</li>
+ *   <li><b>Redraw:</b> the method returns the same element after the chart is redrawn, so styles set on it remain.</li>
+ *   <li><b>Disabled:</b> after enabled(false) the method returns the same element, which is no longer in the page.</li>
+ *   <li><b>Disposed:</b> after dispose() the method returns null.</li>
+ *   <li><b>Read-only:</b> an argument passed to this method is ignored.</li>
+ * </ul>
+ * See {@link anychart.charts.Pyramid#addClass} for adding a CSS class to this element.
+ * See {@link anychart.charts.Pyramid#removeClass} for removing it.
+ * @example anychart.charts.Pyramid.getDomElement
+ * @return {?Element} The DOM element of the chart, or null.
+ * @since 9.1.0
+ */
+anychart.charts.Pyramid.prototype.getDomElement;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
 //  anychart.charts.Pyramid.prototype.noData
 //
 //----------------------------------------------------------------------------------------------------------------------
@@ -2133,6 +2230,71 @@ anychart.charts.Pyramid.prototype.autoRedraw;
  * @return {anychart.charts.Pyramid} Self instance for method chaining.
  */
 anychart.charts.Pyramid.prototype.autoRedraw;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.charts.Pyramid.prototype.coalesceRedraw
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the redraw merging flag.
+ * @shortDescription Redraw merging flag.
+ * @category Specific settings
+ * @example anychart.charts.Pyramid.coalesceRedraw_get
+ * @return {boolean} The redraw merging flag.
+ * @since 9.1.0
+ */
+anychart.charts.Pyramid.prototype.coalesceRedraw;
+
+/**
+ * Setter for the redraw merging flag.<br/>
+ * Controls whether the changes made to a drawn chart in one synchronous block of code redraw it once, at the end of the block, instead of once per change.
+ * @detailed
+ * <ul>
+ *   <li><b>Default:</b> false, so every change to a drawn chart redraws it immediately and the chart markup is up to date after each setter returns.</li>
+ *   <li><b>true:</b> the first change to a drawn chart schedules one redraw for the end of the current synchronous block, as a microtask, and later changes in the block do not schedule another redraw.</li>
+ *   <li><b>Example:</b> five title() calls in a row redraw the chart once and dispatch one chartdraw event.</li>
+ *   <li><b>Markup:</b> while the redraw is pending, the chart markup in the page still shows the state before the block; it is up to date after the block, and flushRedraw() updates it immediately.</li>
+ *   <li><b>Reads:</b> the methods that read the drawn chart, such as toSvg(), saveAsPng(), print(), toCsv(), getStat(), getPixelBounds() and localToGlobal(), run the pending redraw first.</li>
+ *   <li><b>Immediate redraw:</b> draw(), flushRedraw(), container() and coalesceRedraw(false) run the pending redraw immediately.</li>
+ *   <li><b>autoRedraw:</b> has an effect only while autoRedraw() is true; with autoRedraw(false) changes do not redraw the chart at all.</li>
+ *   <li><b>Value types:</b> any value is converted to a boolean: a truthy value enables merging, a falsy value disables it.</li>
+ *   <li><b>Null:</b> null disables merging.</li>
+ *   <li><b>JSON:</b> toJson() writes coalesceRedraw: true only when merging is enabled, and fromJson() restores it.</li>
+ * </ul>
+ * See {@link anychart.charts.Pyramid#autoRedraw} for the flag that enables automatic redraws.
+ * @example anychart.charts.Pyramid.coalesceRedraw_set
+ * @param {boolean=} opt_value [false] Whether to merge the redraws of one synchronous block into one.
+ * @return {anychart.charts.Pyramid} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.Pyramid.prototype.coalesceRedraw;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.charts.Pyramid.prototype.flushRedraw
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Runs the pending merged redraw of the chart immediately.<br/>
+ * With coalesceRedraw(true), the changes made to a drawn chart redraw it at the end of the current synchronous block; flushRedraw() draws them immediately, so the chart markup in the page is up to date when the call returns.
+ * @detailed
+ * <ul>
+ *   <li><b>Pending redraw:</b> the chart is redrawn once, immediately, and the redraw scheduled for the end of the block does not run again.</li>
+ *   <li><b>Nothing pending:</b> the call has no effect, so it can be called at any time, also with coalesceRedraw(false).</li>
+ *   <li><b>autoRedraw:</b> with autoRedraw(false) the call draws nothing.</li>
+ *   <li><b>Not drawn:</b> the call does not draw a chart that draw() has not drawn yet.</li>
+ *   <li><b>Disposed:</b> on a disposed chart the call draws nothing and throws no error.</li>
+ * </ul>
+ * See {@link anychart.charts.Pyramid#coalesceRedraw} for the flag that merges the redraws of one block.
+ * @category Specific settings
+ * @example anychart.charts.Pyramid.flushRedraw
+ * @return {anychart.charts.Pyramid} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.Pyramid.prototype.flushRedraw;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
@@ -2222,6 +2384,37 @@ anychart.charts.Pyramid.prototype.a11y;
  * @return {anychart.charts.Pyramid} Self instance for method chaining.
  */
 anychart.charts.Pyramid.prototype.a11y;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.charts.Pyramid.prototype.addClass
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Adds one or more CSS classes to the DOM element of the chart, so the chart can be styled from the page.
+ * @shortDescription Adds CSS classes to the chart element.
+ * @category Specific settings
+ * @detailed
+ * <ul>
+ *   <li><b>Element:</b> the classes go to the root SVG group of the chart, the element getDomElement() returns.</li>
+ *   <li><b>Default:</b> the chart element has no class attribute until this method is called.</li>
+ *   <li><b>Several classes:</b> a string with names separated by spaces adds each name.</li>
+ *   <li><b>Duplicates:</b> a name that is already on the element is not added twice.</li>
+ *   <li><b>Before draw:</b> classes added before the first draw() are written to the element when the chart is drawn.</li>
+ *   <li><b>Drawn chart:</b> a call on a chart that is already drawn writes the classes to the element immediately, with no redraw.</li>
+ *   <li><b>Redraw:</b> the classes remain on the element when the chart is redrawn and when it is moved to another container.</li>
+ *   <li><b>Invalid input:</b> an empty string, null, a number, an array or an object is ignored and the chart is returned unchanged.</li>
+ *   <li><b>Styles:</b> the chart takes the CSS rules the page defines for the class, for example opacity or filter.</li>
+ * </ul>
+ * See {@link anychart.charts.Pyramid#removeClass} for removing a class.
+ * See {@link anychart.charts.Pyramid#getDomElement} for the element that has the classes.
+ * @example anychart.charts.Pyramid.addClass
+ * @param {string} className One CSS class name, or several names separated by spaces.
+ * @return {anychart.charts.Pyramid} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.Pyramid.prototype.addClass;
 
 //----------------------------------------------------------------------------------------------------------------------
 //

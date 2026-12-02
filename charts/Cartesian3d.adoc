@@ -590,6 +590,48 @@ anychart.charts.Cartesian3d.prototype.yScale;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
+//  anychart.charts.Cartesian3d.prototype.percentStackExcludesUnstackable
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the setting that excludes series that cannot be stacked from a percent stack.
+ * @shortDescription Getter for the percent stack setting.
+ * @category Specific settings
+ * @example anychart.charts.Cartesian3d.percentStackExcludesUnstackable_get
+ * @return {boolean} Current setting.
+ * @since 9.1.0
+ */
+anychart.charts.Cartesian3d.prototype.percentStackExcludesUnstackable;
+
+/**
+ * Setter for the setting that excludes series that cannot be stacked from a percent stack.
+ * @shortDescription Excludes series that cannot be stacked from a percent stack.
+ * @category Specific settings
+ * @detailed
+ * <ul>
+ *   <li><b>Purpose:</b> with the percent stack mode of the Y scale, a line series is drawn by its own values and is not included in the percentages.</li>
+ *   <li><b>Default:</b> true.</li>
+ *   <li><b>True:</b> a line series is not included in the stack sums, so the stacked series fill the whole 0..100 scale.</li>
+ *   <li><b>True, statistics:</b> the yPercentOfCategory statistic of a stacked point is its share of the stacked series only.</li>
+ *   <li><b>False:</b> a line series is added to the percent sums, so the stacked series fill less than the whole scale and their shares change.</li>
+ *   <li><b>Stackable series only:</b> the setting has no effect when all series of the chart can be stacked.</li>
+ *   <li><b>Other stack modes:</b> the setting has no effect when the Y scale is not in the percent stack mode.</li>
+ *   <li><b>Invalid value:</b> a value that is not a boolean is converted to one, so 0 and an empty string are converted to false, and 1 and any other string, including 'false', are converted to true.</li>
+ *   <li><b>Null:</b> null is converted to false.</li>
+ *   <li><b>Drawn chart:</b> a call after draw() changes the chart immediately, without another call of draw().</li>
+ *   <li><b>JSON:</b> the setting is written by toJson() and restored when the chart is created from that JSON.</li>
+ * </ul>
+ * See {@link anychart.charts.Cartesian3d#yScale} for the Y scale whose stack mode is set to percent.
+ * @example anychart.charts.Cartesian3d.percentStackExcludesUnstackable_set
+ * @param {boolean=} opt_value [true] Value to set.
+ * @return {anychart.charts.Cartesian3d} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.Cartesian3d.prototype.percentStackExcludesUnstackable;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
 //  anychart.charts.Cartesian3d.prototype.xAxis
 //
 //----------------------------------------------------------------------------------------------------------------------
@@ -667,6 +709,46 @@ anychart.charts.Cartesian3d.prototype.yAxis;
  * @return {anychart.charts.Cartesian3d} Self instance for method chaining.
  */
 anychart.charts.Cartesian3d.prototype.yAxis;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.charts.Cartesian3d.prototype.yAxesPlane
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the plane the Y axes are drawn on.
+ * @shortDescription Gets the plane of the Y axes.
+ * @category Axes and Scales
+ * @example anychart.charts.Cartesian3d.yAxesPlane_get
+ * @return {string} The plane: 'near' or 'far'.
+ * @since 9.1.0
+ */
+anychart.charts.Cartesian3d.prototype.yAxesPlane;
+
+/**
+ * Setter for the plane the Y axes are drawn on.
+ * @shortDescription Sets the plane of the Y axes.
+ * @detailed
+ * <ul>
+ *   <li><b>Purpose:</b> 'far' draws the Y axes on the back face of the box, behind the columns, instead of the front face.</li>
+ *   <li><b>Pinned axis:</b> a Y axis with value() set remains where value() places it.</li>
+ *   <li><b>Default:</b> 'near', the front face.</li>
+ *   <li><b>Shift:</b> on 'far' the axes are moved along the zAngle() direction, so they are placed at the left edge of the back wall.</li>
+ *   <li><b>Accepted values:</b> 'near' and 'far', in any letter case.</li>
+ *   <li><b>Other values:</b> any other string or a value of another type sets 'near'.</li>
+ *   <li><b>null:</b> sets 'near'.</li>
+ *   <li><b>Drawn chart:</b> a call after draw() does not move the axis labels correctly; set the value before draw().</li>
+ *   <li><b>JSON:</b> toJson() contains yAxesPlane only when the value is 'far', and fromJson() restores it.</li>
+ * </ul>
+ * See {@link anychart.charts.Cartesian3d#zAngle} for the angle of the shift.
+ * See {@link anychart.charts.Cartesian3d#yAxis} for the Y axes.
+ * @example anychart.charts.Cartesian3d.yAxesPlane_set
+ * @param {string=} opt_value ['near'] 'near' or 'far'.
+ * @return {anychart.charts.Cartesian3d} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.Cartesian3d.prototype.yAxesPlane;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
@@ -2459,6 +2541,34 @@ anychart.charts.Cartesian3d.prototype.removeAllListeners;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
+//  anychart.charts.Cartesian3d.prototype.removeClass
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Removes CSS classes from the DOM element of the chart.
+ * @shortDescription Removes CSS classes from the chart element.
+ * @category Specific settings
+ * @detailed
+ * <ul>
+ *   <li><b>Several classes:</b> names separated by spaces are removed in one call.</li>
+ *   <li><b>Before the first draw:</b> a class added and then removed before draw() is not on the element when the chart is rendered.</li>
+ *   <li><b>Drawn chart:</b> the class is removed from the element immediately, without another call of draw().</li>
+ *   <li><b>Any class:</b> the method also removes a class that other code added to the element directly, not through addClass().</li>
+ *   <li><b>Persistence:</b> a removed class that other code adds back is removed again the next time the chart redraws, until addClass() adds it.</li>
+ *   <li><b>No effect:</b> a name that is not on the element, an empty string, null or a value that is not a string changes nothing.</li>
+ * </ul>
+ * See {@link anychart.charts.Cartesian3d#addClass} for adding classes.
+ * See {@link anychart.charts.Cartesian3d#getDomElement} for the element itself.
+ * @example anychart.charts.Cartesian3d.removeClass
+ * @param {string} className Class name, or several names separated by spaces.
+ * @return {anychart.charts.Cartesian3d} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.Cartesian3d.prototype.removeClass;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
 //  anychart.charts.Cartesian3d.prototype.localToGlobal
 //
 //----------------------------------------------------------------------------------------------------------------------
@@ -2864,6 +2974,33 @@ anychart.charts.Cartesian3d.prototype.exports;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
+//  anychart.charts.Cartesian3d.prototype.getDomElement
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Returns the DOM element of the chart, so it can be styled or queried directly.
+ * @shortDescription DOM element of the chart.
+ * @category Specific settings
+ * @detailed
+ * <ul>
+ *   <li><b>Element:</b> the root SVG group (g) of the chart.</li>
+ *   <li><b>Before draw:</b> the method returns null until the chart is rendered on the page.</li>
+ *   <li><b>Redraw:</b> the method returns the same element after the chart is redrawn, so styles set on it remain.</li>
+ *   <li><b>Disabled:</b> after enabled(false) the method returns the same element, which is no longer in the page.</li>
+ *   <li><b>Disposed:</b> after dispose() the method returns null.</li>
+ *   <li><b>Read-only:</b> an argument passed to this method is ignored.</li>
+ * </ul>
+ * See {@link anychart.charts.Cartesian3d#addClass} for adding a CSS class to this element.
+ * See {@link anychart.charts.Cartesian3d#removeClass} for removing it.
+ * @example anychart.charts.Cartesian3d.getDomElement
+ * @return {?Element} The DOM element of the chart, or null.
+ * @since 9.1.0
+ */
+anychart.charts.Cartesian3d.prototype.getDomElement;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
 //  anychart.charts.Cartesian3d.prototype.autoRedraw
 //
 //----------------------------------------------------------------------------------------------------------------------
@@ -2886,6 +3023,71 @@ anychart.charts.Cartesian3d.prototype.autoRedraw;
  * @return {anychart.charts.Cartesian3d} Self instance for method chaining.
  */
 anychart.charts.Cartesian3d.prototype.autoRedraw;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.charts.Cartesian3d.prototype.coalesceRedraw
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the redraw merging flag.
+ * @shortDescription Redraw merging flag.
+ * @category Specific settings
+ * @example anychart.charts.Cartesian3d.coalesceRedraw_get
+ * @return {boolean} The redraw merging flag.
+ * @since 9.1.0
+ */
+anychart.charts.Cartesian3d.prototype.coalesceRedraw;
+
+/**
+ * Setter for the redraw merging flag.<br/>
+ * Controls whether the changes made to a drawn chart in one synchronous block of code redraw it once, at the end of the block, instead of once per change.
+ * @detailed
+ * <ul>
+ *   <li><b>Default:</b> false, so every change to a drawn chart redraws it immediately and the chart markup is up to date after each setter returns.</li>
+ *   <li><b>true:</b> the first change to a drawn chart schedules one redraw for the end of the current synchronous block, as a microtask, and later changes in the block do not schedule another redraw.</li>
+ *   <li><b>Example:</b> five title() calls in a row redraw the chart once and dispatch one chartdraw event.</li>
+ *   <li><b>Markup:</b> while the redraw is pending, the chart markup in the page still shows the state before the block; it is up to date after the block, and flushRedraw() updates it immediately.</li>
+ *   <li><b>Reads:</b> the methods that read the drawn chart, such as toSvg(), saveAsPng(), print(), toCsv(), getStat(), getPixelBounds() and localToGlobal(), run the pending redraw first.</li>
+ *   <li><b>Immediate redraw:</b> draw(), flushRedraw(), container() and coalesceRedraw(false) run the pending redraw immediately.</li>
+ *   <li><b>autoRedraw:</b> has an effect only while autoRedraw() is true; with autoRedraw(false) changes do not redraw the chart at all.</li>
+ *   <li><b>Value types:</b> any value is converted to a boolean: a truthy value enables merging, a falsy value disables it.</li>
+ *   <li><b>Null:</b> null disables merging.</li>
+ *   <li><b>JSON:</b> toJson() writes coalesceRedraw: true only when merging is enabled, and fromJson() restores it.</li>
+ * </ul>
+ * See {@link anychart.charts.Cartesian3d#autoRedraw} for the flag that enables automatic redraws.
+ * @example anychart.charts.Cartesian3d.coalesceRedraw_set
+ * @param {boolean=} opt_value [false] Whether to merge the redraws of one synchronous block into one.
+ * @return {anychart.charts.Cartesian3d} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.Cartesian3d.prototype.coalesceRedraw;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.charts.Cartesian3d.prototype.flushRedraw
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Runs the pending merged redraw of the chart immediately.<br/>
+ * With coalesceRedraw(true), the changes made to a drawn chart redraw it at the end of the current synchronous block; flushRedraw() draws them immediately, so the chart markup in the page is up to date when the call returns.
+ * @detailed
+ * <ul>
+ *   <li><b>Pending redraw:</b> the chart is redrawn once, immediately, and the redraw scheduled for the end of the block does not run again.</li>
+ *   <li><b>Nothing pending:</b> the call has no effect, so it can be called at any time, also with coalesceRedraw(false).</li>
+ *   <li><b>autoRedraw:</b> with autoRedraw(false) the call draws nothing.</li>
+ *   <li><b>Not drawn:</b> the call does not draw a chart that draw() has not drawn yet.</li>
+ *   <li><b>Disposed:</b> on a disposed chart the call draws nothing and throws no error.</li>
+ * </ul>
+ * See {@link anychart.charts.Cartesian3d#coalesceRedraw} for the flag that merges the redraws of one block.
+ * @category Specific settings
+ * @example anychart.charts.Cartesian3d.flushRedraw
+ * @return {anychart.charts.Cartesian3d} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.Cartesian3d.prototype.flushRedraw;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
@@ -2975,6 +3177,37 @@ anychart.charts.Cartesian3d.prototype.a11y;
  * @return {anychart.charts.Cartesian3d} Self instance for method chaining.
  */
 anychart.charts.Cartesian3d.prototype.a11y;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.charts.Cartesian3d.prototype.addClass
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Adds one or more CSS classes to the DOM element of the chart, so the chart can be styled from the page.
+ * @shortDescription Adds CSS classes to the chart element.
+ * @category Specific settings
+ * @detailed
+ * <ul>
+ *   <li><b>Element:</b> the classes go to the root SVG group of the chart, the element getDomElement() returns.</li>
+ *   <li><b>Default:</b> the chart element has no class attribute until this method is called.</li>
+ *   <li><b>Several classes:</b> a string with names separated by spaces adds each name.</li>
+ *   <li><b>Duplicates:</b> a name that is already on the element is not added twice.</li>
+ *   <li><b>Before draw:</b> classes added before the first draw() are written to the element when the chart is drawn.</li>
+ *   <li><b>Drawn chart:</b> a call on a chart that is already drawn writes the classes to the element immediately, with no redraw.</li>
+ *   <li><b>Redraw:</b> the classes remain on the element when the chart is redrawn and when it is moved to another container.</li>
+ *   <li><b>Invalid input:</b> an empty string, null, a number, an array or an object is ignored and the chart is returned unchanged.</li>
+ *   <li><b>Styles:</b> the chart takes the CSS rules the page defines for the class, for example opacity or filter.</li>
+ * </ul>
+ * See {@link anychart.charts.Cartesian3d#removeClass} for removing a class.
+ * See {@link anychart.charts.Cartesian3d#getDomElement} for the element that has the classes.
+ * @example anychart.charts.Cartesian3d.addClass
+ * @param {string} className One CSS class name, or several names separated by spaces.
+ * @return {anychart.charts.Cartesian3d} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.Cartesian3d.prototype.addClass;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
@@ -3277,6 +3510,45 @@ anychart.charts.Cartesian3d.prototype.boostThreshold;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
+//  anychart.charts.Cartesian3d.prototype.boostSeriesThreshold
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the boost series count threshold.
+ * @shortDescription Boost series count threshold.
+ * @category Specific settings
+ * @example anychart.charts.Cartesian3d.boostSeriesThreshold_get
+ * @return {number} The current value.
+ * @since 9.1.0
+ */
+anychart.charts.Cartesian3d.prototype.boostSeriesThreshold;
+
+/**
+ * Setter for the number of series from which the chart draws them on the boost layer.
+ * @detailed
+ * <ul>
+ *   <li><b>Default:</b> 0, which disables the rule.</li>
+ *   <li><b>Rule:</b> when the chart has as many 'line-2d' series as the value, they are drawn on the boost layer, regardless of their point count.</li>
+ *   <li><b>3D series:</b> the rule does not boost column, bar, area and line series of the 3D chart, they reach the boost layer only through boostEnabled(true).</li>
+ *   <li><b>Rounding:</b> a fractional value is rounded to a whole number.</li>
+ *   <li><b>Numeric string:</b> a string that starts with a number, such as "3" or "2px", is converted to that number.</li>
+ *   <li><b>Invalid values:</b> a number that rounds below zero, a boolean, an object that is not an array or a string that does not start with a number make the getter return NaN.</li>
+ *   <li><b>null:</b> the getter returns NaN.</li>
+ *   <li><b>Drawn chart:</b> a call on a drawn chart redraws the chart according to the new value.</li>
+ * </ul>
+ * See {@link anychart.charts.Cartesian3d#boostEnabled} for enabling or disabling boost.
+ * See {@link anychart.charts.Cartesian3d#boostThreshold} for the point count threshold.
+ * See {@link anychart.charts.Cartesian3d#line2d} for the series the rule boosts.
+ * @example anychart.charts.Cartesian3d.boostSeriesThreshold_set
+ * @param {(number|string)=} opt_value [0] Value to set.
+ * @return {anychart.charts.Cartesian3d} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.Cartesian3d.prototype.boostSeriesThreshold;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
 //  anychart.charts.Cartesian3d.prototype.maxPointsRendered
 //
 //----------------------------------------------------------------------------------------------------------------------
@@ -3302,6 +3574,93 @@ anychart.charts.Cartesian3d.prototype.maxPointsRendered;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
+//  anychart.charts.Cartesian3d.prototype.progressiveThreshold
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the point count above which a series is drawn in batches.
+ * @shortDescription Point count for progressive drawing.
+ * @category Specific settings
+ * @example anychart.charts.Cartesian3d.progressiveThreshold_get
+ * @return {number|undefined} The current value.
+ * @since 9.1.0
+ */
+anychart.charts.Cartesian3d.prototype.progressiveThreshold;
+
+/**
+ * Setter for the point count above which a series is drawn in batches, over several animation frames instead of in one long task.
+ * @detailed
+ * <ul>
+ *   <li><b>Default:</b> undefined, progressive drawing is disabled and draw() draws every series before it returns.</li>
+ *   <li><b>Number:</b> a series with more points than the value, drawn without thinning or boost, is drawn in batches; a series with that many points or fewer is drawn in a single pass.</li>
+ *   <li><b>Thinning:</b> a series thinned by maxPointsRendered() is drawn in a single pass.</li>
+ *   <li><b>Zero:</b> every series is drawn in batches, regardless of its size.</li>
+ *   <li><b>Fraction or numeric string:</b> a fraction is rounded to a whole number, and a string that starts with a number, such as '300' or '300px', is converted to that number.</li>
+ *   <li><b>Invalid value:</b> a number that rounds below zero, NaN, a boolean, an object that is not an array, or a string that does not start with a number disables the option, and the getter returns NaN.</li>
+ *   <li><b>Infinity:</b> every series is drawn in a single pass, and the getter returns Infinity.</li>
+ *   <li><b>Null:</b> disables the option, and the getter returns NaN.</li>
+ *   <li><b>Undefined:</b> undefined passed to the setter changes nothing.</li>
+ *   <li><b>Event:</b> the chartDraw event is dispatched once, after the last batch of all series.</li>
+ *   <li><b>Export:</b> toSvg() draws the remaining batches inside the call, so the result contains every point.</li>
+ *   <li><b>Drawn chart:</b> a changed value applies to the next draw of the points, and the points already drawn are not changed.</li>
+ * </ul>
+ * See {@link anychart.charts.Cartesian3d#maxPointsRendered} for thinning out the points of a series.
+ * See {@link anychart.charts.Cartesian3d#boostEnabled} for drawing a series on a canvas.
+ * @example anychart.charts.Cartesian3d.progressiveThreshold_set
+ * @param {number=} opt_value [undefined] Point count above which a series is drawn in batches.
+ * @return {anychart.charts.Cartesian3d} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.Cartesian3d.prototype.progressiveThreshold;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.charts.Cartesian3d.prototype.dateTimeGrouping
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the time grouping of the chart series.
+ * @shortDescription Time grouping.
+ * @category Specific settings
+ * @example anychart.charts.Cartesian3d.dateTimeGrouping_get
+ * @return {boolean|string|Function|undefined} The current value, undefined when it is not set.
+ * @since 9.1.0
+ */
+anychart.charts.Cartesian3d.prototype.dateTimeGrouping;
+
+/**
+ * Setter for the time grouping of the chart series: a series on a date-time x scale is drawn with one point per time interval instead of every point.
+ * @detailed
+ * <ul>
+ *   <li><b>Default:</b> undefined, the grouping is disabled; the getter returns undefined until a value is set.</li>
+ *   <li><b>true or 'auto':</b> the values of the points of an interval are averaged into one point.</li>
+ *   <li><b>Names:</b> 'average', 'sum', 'first', 'last', 'min' and 'max' set how the values of an interval are combined; names are not case-sensitive.</li>
+ *   <li><b>Function:</b> function(rows, context) is called once for every interval and returns the row that replaces its points.</li>
+ *   <li><b>Function context:</b> context contains xField, yNames, series, start, end and interval.</li>
+ *   <li><b>false:</b> the grouping is disabled and every point is drawn.</li>
+ *   <li><b>null:</b> the same as false.</li>
+ *   <li><b>Invalid values:</b> a string that is not a name, an empty string, a number or an object are treated as true.</li>
+ *   <li><b>Interval:</b> the length of the interval depends on the plot width and the visible range of the x scale, so zooming changes it.</li>
+ *   <li><b>Few points:</b> a series with no more points than the plot can show is drawn unchanged.</li>
+ *   <li><b>Scale:</b> a series on an ordinal or linear x scale is drawn unchanged.</li>
+ *   <li><b>Series types:</b> column, bar, area and line series of the chart are grouped.</li>
+ *   <li><b>Series:</b> a value set on a series overrides the value of the chart; a series that has no value of its own returns undefined.</li>
+ *   <li><b>Drawn chart:</b> the value set after draw() is applied at the next redraw that recalculates the series (zoom, new data, a size change); draw() alone does not apply it.</li>
+ *   <li><b>JSON:</b> toJson() saves a boolean and a name; a function is skipped with a warning.</li>
+ * </ul>
+ * See {@link anychart.charts.Cartesian3d#decimationAlgorithm} for thinning out series that are not grouped.
+ * See {@link anychart.charts.Cartesian3d#boostEnabled} for drawing all points.
+ * @example anychart.charts.Cartesian3d.dateTimeGrouping_set
+ * @param {(boolean|string|Function|null)=} opt_value [undefined] Value to set.
+ * @return {anychart.charts.Cartesian3d} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.Cartesian3d.prototype.dateTimeGrouping;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
 //  anychart.charts.Cartesian3d.prototype.decimationAlgorithm
 //
 //----------------------------------------------------------------------------------------------------------------------
@@ -3311,7 +3670,7 @@ anychart.charts.Cartesian3d.prototype.maxPointsRendered;
  * @shortDescription Decimation algorithm.
  * @category Specific settings
  * @example anychart.charts.Cartesian3d.decimationAlgorithm_get
- * @return {anychart.enums.DecimationAlgorithm|string} The current value.
+ * @return {anychart.enums.DecimationAlgorithm|string|function} The current value.
  * @since 9.0.0
  */
 anychart.charts.Cartesian3d.prototype.decimationAlgorithm;
@@ -3322,10 +3681,24 @@ anychart.charts.Cartesian3d.prototype.decimationAlgorithm;
  *   <li><b>'auto'</b> - picks <b>'min-max'</b> for discrete series, the ones that draw a separate mark per point, and <b>'lttb'</b> for continuous ones (line, area).</li>
  *   <li><b>'lttb'</b> - Largest-Triangle-Three-Buckets; keeps the visual shape of the curve.</li>
  *   <li><b>'min-max'</b> - keeps the extremes of every bucket, so peaks and troughs survive.</li>
+ *   <li><b>'m4'</b> - keeps the first, the last, the lowest and the highest point of every bucket.</li>
+ *   <li><b>'minmax-lttb'</b> - selects the extremes of finer buckets first, then thins them with Largest-Triangle-Three-Buckets.</li>
+ *   <li><b>function(rows, maxPoints, context)</b> - custom thinning; it receives the rows of a series, the limit set by maxPointsRendered() and an object with the fields xField, yField, yNames and series, and returns the rows to draw.</li>
  * </ul>
  * Learn more about permitted values at {@link anychart.enums.DecimationAlgorithm}
+ * <ul>
+ *   <li><b>Function call:</b> the function is called only for a series that has more rows than the limit set by maxPointsRendered().</li>
+ *   <li><b>Rows:</b> every row is an object with the fields data and meta.</li>
+ *   <li><b>Names:</b> a name is accepted in any letter case and the getter returns it in lower case.</li>
+ *   <li><b>Default:</b> 'auto'.</li>
+ *   <li><b>Invalid value:</b> a string that is not a name of an algorithm, a number or null sets 'auto' and shows a warning.</li>
+ *   <li><b>undefined:</b> the call keeps the current value.</li>
+ *   <li><b>Drawn chart:</b> a call after draw() changes the value that the getter returns, but the points on the chart are not changed.</li>
+ *   <li><b>JSON:</b> toJson() writes a name; a function is skipped with a warning.</li>
+ * </ul>
  * @example anychart.charts.Cartesian3d.decimationAlgorithm_set
- * @param {(anychart.enums.DecimationAlgorithm|string)=} opt_value ['auto'] Value to set.
+ * @example anychart.charts.Cartesian3d.decimationAlgorithm_set_function
+ * @param {(anychart.enums.DecimationAlgorithm|string|function)=} opt_value ['auto'] Value to set.
  * @return {anychart.charts.Cartesian3d} Self instance for method chaining.
  * @since 9.0.0
  */

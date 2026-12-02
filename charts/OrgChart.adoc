@@ -342,7 +342,9 @@ anychart.charts.OrgChart.prototype.normal;
  * Getter for hovered state settings.
  * @shortDescription Hovered state settings.
  * @category Interactivity
- * @detailed Besides fill, stroke and labels, this state also accepts its own cornerRadius().
+ * @detailed Besides fill, stroke and labels, this state also accepts its own cornerRadius(), connectorStartMarker(),
+ * connectorMiddleMarker() and connectorEndMarker(). A connector marker set here is drawn on the connector that leads
+ * into the hovered node; the marker fields not set in the state are taken from the normal marker.
  * See {@link anychart.charts.OrgChart#cornerRadius} for the chart-wide shortcut.
  * @example anychart.charts.OrgChart.hovered_get
  * @return {anychart.core.StateSettings} Hovered state settings.
@@ -353,6 +355,7 @@ anychart.charts.OrgChart.prototype.hovered;
 /**
  * Setter for hovered state settings.
  * @example anychart.charts.OrgChart.hovered_set
+ * @example anychart.charts.OrgChart.hovered_set_connectorEndMarker
  * @param {!Object=} opt_settings State settings to set.
  * @return {anychart.charts.OrgChart} Self instance for method chaining.
  * @since 9.0.0
@@ -369,7 +372,7 @@ anychart.charts.OrgChart.prototype.hovered;
  * Getter for selected state settings.
  * @shortDescription Selected state settings.
  * @category Interactivity
- * @detailed Besides fill, stroke and labels, this state also accepts its own cornerRadius().
+ * @detailed Besides fill, stroke and labels, this state also accepts its own cornerRadius(), connectorStartMarker(), connectorMiddleMarker() and connectorEndMarker().
  * See {@link anychart.charts.OrgChart#cornerRadius} for the chart-wide shortcut.
  * @example anychart.charts.OrgChart.selected_get
  * @return {anychart.core.StateSettings} Selected state settings.
@@ -379,7 +382,18 @@ anychart.charts.OrgChart.prototype.selected;
 
 /**
  * Setter for selected state settings.
+ * @detailed <ul>
+ *   <li><b>Default:</b> the getter returns the selected state settings object; connectorStartMarker(), connectorMiddleMarker() and connectorEndMarker() of it return undefined until set.</li>
+ *   <li><b>Connector markers:</b> a marker set on this state is drawn on the connector that leads into a selected node, in the same object form as connectorEndMarker().</li>
+ *   <li><b>Cascade:</b> for a selected node, the fields set here override the same fields of connectorEndMarker() and the other marker settings; other fields are inherited.</li>
+ *   <li><b>Hovered state:</b> hovered() accepts the same connector marker keys.</li>
+ *   <li><b>Invalid values:</b> a string or a number set as a connector marker is returned by the getter as null.</li>
+ *   <li><b>Null:</b> null set as a connector marker is returned by the getter as null.</li>
+ *   <li><b>Redraw:</b> takes effect on a chart that is already drawn.</li>
+ * </ul>
+ * See {@link anychart.charts.OrgChart#connectorEndMarker} for the marker settings.
  * @example anychart.charts.OrgChart.selected_set
+ * @example anychart.charts.OrgChart.selected_set_connectorEndMarker
  * @param {!Object=} opt_settings State settings to set.
  * @return {anychart.charts.OrgChart} Self instance for method chaining.
  * @since 9.0.0
@@ -1121,7 +1135,7 @@ anychart.charts.OrgChart.prototype.nameMaxLines;
  * Getter for the card slot bindings per node type.
  * @shortDescription Node type bindings.
  * @category Specific settings
- * @detailed Binds each value of the data field 'type' to the card slots it fills (image, title, subtitle, details, badge, counter), plus the fill/stroke/cornerRadius/labels/connectorStroke/titleFontColor/normal/hovered/selected style keys that form the node-type tier of the style cascade.
+ * @detailed Binds each value of the data field 'type' to the card slots it fills (image, title, subtitle, details, badge, counter), plus the fill/stroke/cornerRadius/labels/connectorStroke/connectorStartMarker/connectorMiddleMarker/connectorEndMarker/titleFontColor/normal/hovered/selected style keys that form the node-type tier of the style cascade.
  * See {@link anychart.charts.OrgChart#fill} for the full priority order.
  * <ul>
  *   <li><b>Default:</b> {} (empty) - the built-in 'person', 'department' and 'agent' bindings already apply without appearing here; the getter returns only the bindings your own calls added or overrode.</li>
@@ -1138,7 +1152,11 @@ anychart.charts.OrgChart.prototype.nodeTypes;
  * Setter for the card slot bindings per node type.
  * @detailed <ul>
  *   <li><b>Value:</b> an object keyed by type name ('person', 'department', 'agent', or a custom name matched against a data item's own 'type' field). Each type's config gives, per slot, a data field name, a function, a settings object ({field, format, defaultValue, enabled, hideIfEmpty, label, maxLines, fontSize, fontColor, fontWeight, fontFamily, fontStyle, background}), or null to hide the slot; 'details' also accepts an array of those; 'order' lists the text slots top to bottom.</li>
+ *   <li><b>Default:</b> {} (empty) - the getter returns an empty object on a chart without a call.</li>
+ *   <li><b>Connector markers:</b> connectorStartMarker, connectorMiddleMarker and connectorEndMarker in a type's config are drawn on each connector that leads to a node of that type.</li>
+ *   <li><b>Marker merge:</b> a type's marker settings are merged field by field with the same keys set elsewhere.</li>
  *   <li><b>Merge:</b> a type's config replaces that type's own previous config and is merged slot by slot over the built-in bindings of 'person', 'department' and 'agent' - it does not need to repeat every slot.</li>
+ *   <li><b>Redraw:</b> a call on a drawn chart takes effect and redraws the chart.</li>
  *   <li><b>Removing a type:</b> {type: null} removes that type's own bindings (a built-in type falls back to its built-in slots; a custom type falls back to the default title/subtitle binding).</li>
  *   <li><b>Clearing everything:</b> nodeTypes(null) removes every type's own bindings.</li>
  *   <li><b>Invalid values:</b> a value that is not a plain object (a string, an array, a function) is ignored and the bindings stay as they were; false, 0 or an empty string for one type removes that type the same way as null.</li>
@@ -1146,6 +1164,7 @@ anychart.charts.OrgChart.prototype.nodeTypes;
  * @listing See listing
  * chart.nodeTypes({person: {badge: null}});
  * @example anychart.charts.OrgChart.nodeTypes_set
+ * @example anychart.charts.OrgChart.nodeTypes_set_markers
  * @param {Object=} opt_value Node type bindings, or null to clear them.
  * @return {anychart.charts.OrgChart} Self instance for method chaining.
  * @since 9.0.0
@@ -1301,15 +1320,55 @@ anychart.charts.OrgChart.prototype.shape;
  *   <li><b>'circle'</b> - a circle as wide as the smaller side of the card box, centered in it.</li>
  *   <li><b>States:</b> hovered and selected cards keep this shape unless hovered() or selected() sets a shape of its own.</li>
  *   <li><b>Cascade:</b> this chart-wide value is the lowest-priority tier. A data row's own shape beats {@link anychart.charts.OrgChart#level}, which beats {@link anychart.charts.OrgChart#nodeTypes}, which beats this setter.</li>
- *   <li><b>Invalid values:</b> any other value is stored as a string and read back as given ('ELLIPSE', '5'), and the card is drawn as 'rectangle'. <code>null</code> clears the value and the cards are drawn as 'rectangle'.</li>
+ *   <li><b>Case:</b> shape names are matched without regard to case, so 'ELLIPSE' draws an ellipse, and the getter returns the value as given.</li>
+ *   <li><b>Invalid values:</b> any other value is stored as a string and returned by the getter as given ('5'), and the card is drawn as 'rectangle'. <code>null</code> clears the value and the cards are drawn as 'rectangle'.</li>
  *   <li><b>Redraw:</b> takes effect on a chart that is already drawn.</li>
  * </ul>
  * @example anychart.charts.OrgChart.shape_set
+ * @example anychart.charts.OrgChart.shape_set_case
  * @param {string=} opt_shape [undefined] Card shape to set: 'rectangle', 'ellipse' or 'circle'.
  * @return {anychart.charts.OrgChart} Self instance for method chaining.
  * @since 9.0.0
  */
 anychart.charts.OrgChart.prototype.shape;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.charts.OrgChart.prototype.boostEnabled
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the boost rendering state.
+ * @shortDescription Boost rendering state.
+ * @category Specific settings
+ * @example anychart.charts.OrgChart.boostEnabled_get
+ * @return {boolean} The boost rendering state.
+ * @since 9.1.0
+ */
+anychart.charts.OrgChart.prototype.boostEnabled;
+
+/**
+ * Setter for the boost rendering state.<br/>
+ * Draws the card bodies and the connectors on a canvas layer instead of one SVG shape each.
+ * @detailed
+ * <ul>
+ *   <li><b>Default:</b> false, so every card body and every connector is an SVG shape.</li>
+ *   <li><b>true:</b> the card bodies and the connectors are drawn on one canvas layer; the card text remains SVG above it.</li>
+ *   <li><b>Export:</b> toSvg() and the SVG export contain the cards and the connectors as vector paths in both modes.</li>
+ *   <li><b>Zoom and collapse:</b> the canvas layer remains in use after zoomIn() and after collapse().</li>
+ *   <li><b>Value types:</b> 0, NaN, an empty string and null are returned by the getter as false; any other value, a string such as 'false' included, is returned by the getter as true.</li>
+ *   <li><b>null:</b> is converted to false, and the chart is drawn as SVG shapes again.</li>
+ *   <li><b>Undefined:</b> a call with undefined does not change the state.</li>
+ *   <li><b>Redraw:</b> takes effect on a chart that is already drawn; false removes the canvas layer and draws the SVG shapes again.</li>
+ *   <li><b>Serialization:</b> the option is written to JSON only when it is set.</li>
+ * </ul>
+ * @example anychart.charts.OrgChart.boostEnabled_set
+ * @param {boolean=} opt_enabled [false] Whether to draw the card bodies and the connectors on a canvas layer.
+ * @return {anychart.charts.OrgChart} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.OrgChart.prototype.boostEnabled;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
@@ -1344,6 +1403,37 @@ anychart.charts.OrgChart.prototype.a11y;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
+//  anychart.charts.OrgChart.prototype.addClass
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Adds one or more CSS classes to the DOM element of the chart, so the chart can be styled from the page.
+ * @shortDescription Adds CSS classes to the chart element.
+ * @category Specific settings
+ * @detailed
+ * <ul>
+ *   <li><b>Element:</b> the classes go to the root SVG group of the chart, the element getDomElement() returns.</li>
+ *   <li><b>Default:</b> the chart element has no class attribute until this method is called.</li>
+ *   <li><b>Several classes:</b> a string with names separated by spaces adds each name.</li>
+ *   <li><b>Duplicates:</b> a name that is already on the element is not added twice.</li>
+ *   <li><b>Before draw:</b> classes added before the first draw() are written to the element when the chart is drawn.</li>
+ *   <li><b>Drawn chart:</b> a call on a chart that is already drawn writes the classes to the element immediately, with no redraw.</li>
+ *   <li><b>Redraw:</b> the classes remain on the element when the chart is redrawn and when it is moved to another container.</li>
+ *   <li><b>Invalid input:</b> an empty string, null, a number, an array or an object is ignored and the chart is returned unchanged.</li>
+ *   <li><b>Styles:</b> the chart takes the CSS rules the page defines for the class, for example opacity or filter.</li>
+ * </ul>
+ * See {@link anychart.charts.OrgChart#removeClass} for removing a class.
+ * See {@link anychart.charts.OrgChart#getDomElement} for the element that has the classes.
+ * @example anychart.charts.OrgChart.addClass
+ * @param {string} className One CSS class name, or several names separated by spaces.
+ * @return {anychart.charts.OrgChart} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.OrgChart.prototype.addClass;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
 //  anychart.charts.OrgChart.prototype.autoRedraw
 //
 //----------------------------------------------------------------------------------------------------------------------
@@ -1366,6 +1456,71 @@ anychart.charts.OrgChart.prototype.autoRedraw;
  * @return {anychart.charts.OrgChart} Self instance for method chaining.
  */
 anychart.charts.OrgChart.prototype.autoRedraw;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.charts.OrgChart.prototype.coalesceRedraw
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the redraw merging flag.
+ * @shortDescription Redraw merging flag.
+ * @category Specific settings
+ * @example anychart.charts.OrgChart.coalesceRedraw_get
+ * @return {boolean} The redraw merging flag.
+ * @since 9.1.0
+ */
+anychart.charts.OrgChart.prototype.coalesceRedraw;
+
+/**
+ * Setter for the redraw merging flag.<br/>
+ * Controls whether the changes made to a drawn chart in one synchronous block of code redraw it once, at the end of the block, instead of once per change.
+ * @detailed
+ * <ul>
+ *   <li><b>Default:</b> false, so every change to a drawn chart redraws it immediately and the chart markup is up to date after each setter returns.</li>
+ *   <li><b>true:</b> the first change to a drawn chart schedules one redraw for the end of the current synchronous block, as a microtask, and later changes in the block do not schedule another redraw.</li>
+ *   <li><b>Example:</b> five title() calls in a row redraw the chart once and dispatch one chartdraw event.</li>
+ *   <li><b>Markup:</b> while the redraw is pending, the chart markup in the page still shows the state before the block; it is up to date after the block, and flushRedraw() updates it immediately.</li>
+ *   <li><b>Reads:</b> the methods that read the drawn chart, such as toSvg(), saveAsPng(), print(), toCsv(), getStat(), getPixelBounds() and localToGlobal(), run the pending redraw first.</li>
+ *   <li><b>Immediate redraw:</b> draw(), flushRedraw(), container() and coalesceRedraw(false) run the pending redraw immediately.</li>
+ *   <li><b>autoRedraw:</b> has an effect only while autoRedraw() is true; with autoRedraw(false) changes do not redraw the chart at all.</li>
+ *   <li><b>Value types:</b> any value is converted to a boolean: a truthy value enables merging, a falsy value disables it.</li>
+ *   <li><b>Null:</b> null disables merging.</li>
+ *   <li><b>JSON:</b> toJson() writes coalesceRedraw: true only when merging is enabled, and fromJson() restores it.</li>
+ * </ul>
+ * See {@link anychart.charts.OrgChart#autoRedraw} for the flag that enables automatic redraws.
+ * @example anychart.charts.OrgChart.coalesceRedraw_set
+ * @param {boolean=} opt_value [false] Whether to merge the redraws of one synchronous block into one.
+ * @return {anychart.charts.OrgChart} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.OrgChart.prototype.coalesceRedraw;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.charts.OrgChart.prototype.flushRedraw
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Runs the pending merged redraw of the chart immediately.<br/>
+ * With coalesceRedraw(true), the changes made to a drawn chart redraw it at the end of the current synchronous block; flushRedraw() draws them immediately, so the chart markup in the page is up to date when the call returns.
+ * @detailed
+ * <ul>
+ *   <li><b>Pending redraw:</b> the chart is redrawn once, immediately, and the redraw scheduled for the end of the block does not run again.</li>
+ *   <li><b>Nothing pending:</b> the call has no effect, so it can be called at any time, also with coalesceRedraw(false).</li>
+ *   <li><b>autoRedraw:</b> with autoRedraw(false) the call draws nothing.</li>
+ *   <li><b>Not drawn:</b> the call does not draw a chart that draw() has not drawn yet.</li>
+ *   <li><b>Disposed:</b> on a disposed chart the call draws nothing and throws no error.</li>
+ * </ul>
+ * See {@link anychart.charts.OrgChart#coalesceRedraw} for the flag that merges the redraws of one block.
+ * @category Specific settings
+ * @example anychart.charts.OrgChart.flushRedraw
+ * @return {anychart.charts.OrgChart} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.OrgChart.prototype.flushRedraw;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
@@ -1579,6 +1734,33 @@ anychart.charts.OrgChart.prototype.exports;
  * @return {anychart.charts.OrgChart} Self instance for method chaining.
  */
 anychart.charts.OrgChart.prototype.exports;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.charts.OrgChart.prototype.getDomElement
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Returns the DOM element of the chart, so it can be styled or queried directly.
+ * @shortDescription DOM element of the chart.
+ * @category Specific settings
+ * @detailed
+ * <ul>
+ *   <li><b>Element:</b> the root SVG group (g) of the chart.</li>
+ *   <li><b>Before draw:</b> the method returns null until the chart is rendered on the page.</li>
+ *   <li><b>Redraw:</b> the method returns the same element after the chart is redrawn, so styles set on it remain.</li>
+ *   <li><b>Disabled:</b> after enabled(false) the method returns the same element, which is no longer in the page.</li>
+ *   <li><b>Disposed:</b> after dispose() the method returns null.</li>
+ *   <li><b>Read-only:</b> an argument passed to this method is ignored.</li>
+ * </ul>
+ * See {@link anychart.charts.OrgChart#addClass} for adding a CSS class to this element.
+ * See {@link anychart.charts.OrgChart#removeClass} for removing it.
+ * @example anychart.charts.OrgChart.getDomElement
+ * @return {?Element} The DOM element of the chart, or null.
+ * @since 9.1.0
+ */
+anychart.charts.OrgChart.prototype.getDomElement;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
@@ -2117,6 +2299,34 @@ anychart.charts.OrgChart.prototype.print;
  * @return {number} Number of listeners removed.
  */
 anychart.charts.OrgChart.prototype.removeAllListeners;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.charts.OrgChart.prototype.removeClass
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Removes CSS classes from the DOM element of the chart.
+ * @shortDescription Removes CSS classes from the chart element.
+ * @category Specific settings
+ * @detailed
+ * <ul>
+ *   <li><b>Several classes:</b> names separated by spaces are removed in one call.</li>
+ *   <li><b>Before the first draw:</b> a class added and then removed before draw() is not on the element when the chart is rendered.</li>
+ *   <li><b>Drawn chart:</b> the class is removed from the element immediately, without another call of draw().</li>
+ *   <li><b>Any class:</b> the method also removes a class that other code added to the element directly, not through addClass().</li>
+ *   <li><b>Persistence:</b> a removed class that other code adds back is removed again the next time the chart redraws, until addClass() adds it.</li>
+ *   <li><b>No effect:</b> a name that is not on the element, an empty string, null or a value that is not a string changes nothing.</li>
+ * </ul>
+ * See {@link anychart.charts.OrgChart#addClass} for adding classes.
+ * See {@link anychart.charts.OrgChart#getDomElement} for the element itself.
+ * @example anychart.charts.OrgChart.removeClass
+ * @param {string} className Class name, or several names separated by spaces.
+ * @return {anychart.charts.OrgChart} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.OrgChart.prototype.removeClass;
 
 //----------------------------------------------------------------------------------------------------------------------
 //

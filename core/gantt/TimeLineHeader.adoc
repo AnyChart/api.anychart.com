@@ -1061,6 +1061,34 @@ anychart.core.gantt.TimeLineHeader.prototype.textOverflow;
  */
 anychart.core.gantt.TimeLineHeader.prototype.textOverflow;
 
+/**
+ * Getter for the label overflow mode of the level.
+ * @shortDescription Label overflow mode.
+ * @category Text Settings
+ * @example anychart.core.gantt.TimeLineHeader.LevelWrapper.labelOverflow_get
+ * @return {string} The label overflow mode, 'clip' or 'resolve'.
+ * @since 9.1.0
+ */
+anychart.core.gantt.TimeLineHeader.LevelWrapper.prototype.labelOverflow;
+
+/**
+ * Setter for the label overflow mode of the level.
+ * @detailed Sets what the level does with a label that does not fit its cell.
+ *  <ul>
+ *    <li><b>Default:</b> 'clip', the label is drawn unchanged and clipped by the cell.</li>
+ *    <li><b>'resolve':</b> with explicit formats(), the font of the shortest format is reduced to fit the cell, and the labels of the level are not drawn when it still does not fit.</li>
+ *    <li><b>Accepted values:</b> 'clip' and 'resolve', case-insensitive.</li>
+ *    <li><b>Invalid value:</b> any other value sets 'clip'.</li>
+ *    <li><b>null:</b> sets 'clip'.</li>
+ *    <li><b>Drawn chart:</b> a call after draw() takes effect.</li>
+ *  </ul>
+ * @example anychart.core.gantt.TimeLineHeader.LevelWrapper.labelOverflow_set
+ * @param {string=} opt_value ['clip'] Label overflow mode.
+ * @return {anychart.core.gantt.TimeLineHeader.LevelWrapper} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.core.gantt.TimeLineHeader.LevelWrapper.prototype.labelOverflow;
+
 //----------------------------------------------------------------------------------------------------------------------
 //
 //  anychart.core.gantt.TimeLineHeader.selectable;
@@ -2112,3 +2140,33 @@ anychart.core.gantt.TimeLineHeader.LevelWrapper.prototype.height;
  * @return {anychart.core.gantt.TimeLineHeader.LevelWrapper} Self instance for method chaining.
  */
 anychart.core.gantt.TimeLineHeader.LevelWrapper.prototype.height;
+
+/**
+ * Getter for the label formats of the level.
+ * @shortDescription Label formats.
+ * @category Content Text Settings
+ * @example anychart.core.gantt.TimeLineHeader.Level.formats_get
+ * @return {(Array.<(string|Function)>|string|Function|null)} The formats set for the level, or null when none are set.
+ * @since 9.0.0
+ */
+anychart.core.gantt.TimeLineHeader.Level.prototype.formats;
+
+/**
+ * Setter for the label formats of the level.
+ * @detailed
+ * <ul>
+ *   <li><b>Default:</b> null, the level uses the formats of its time unit.</li>
+ *   <li><b>Values:</b> a date-time pattern string, a function, or an array of them.</li>
+ *   <li><b>Order:</b> list the formats in order of preference; the first format of the list is used when it fits the cell.</li>
+ *   <li><b>Function:</b> it is called with an object containing tickValue, end and scale, plus unit and count for a cell label, as its argument and as this.</li>
+ *   <li><b>Function result:</b> the returned value is drawn as the label; a function that returns nothing results in an empty label.</li>
+ *   <li><b>Other types:</b> a value that is not a string, a function or an array of them is not supported and the call can throw an error.</li>
+ *   <li><b>null:</b> removes the formats set, the level reverts to the formats of its time unit.</li>
+ *   <li><b>Drawn chart:</b> a call after draw() redraws the labels of the level.</li>
+ * </ul>
+ * @example anychart.core.gantt.TimeLineHeader.Level.formats_set
+ * @param {(Array.<(string|Function)>|string|Function|null)=} opt_value [null] Formats to set.
+ * @return {anychart.core.gantt.TimeLineHeader.Level} Self instance for method chaining.
+ * @since 9.0.0
+ */
+anychart.core.gantt.TimeLineHeader.Level.prototype.formats;

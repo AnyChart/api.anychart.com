@@ -84,6 +84,51 @@ anychart.core.dependencyWheel.elements.Link.prototype.selected;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
+//  anychart.core.dependencyWheel.elements.Link.prototype.negative
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the settings of links with a negative weight.
+ * @shortDescription Negative link settings.
+ * @category Interactivity
+ * @example anychart.core.dependencyWheel.elements.Link.negative_get
+ * @return {anychart.core.StateSettings} Settings of the links with a negative weight.
+ * @since 9.1.0
+ */
+anychart.core.dependencyWheel.elements.Link.prototype.negative;
+
+/**
+ * Setter for the settings of links with a negative weight.
+ * @detailed
+ * <ul>
+ *   <li><b>Purpose:</b> sets fill, stroke and hatchFill of the links whose data row has a negative weight.</li>
+ *   <li><b>Default:</b> not set; the getter returns the settings object, and its fill(), stroke() and hatchFill() return undefined.</li>
+ *   <li><b>Accepted values:</b> an object with the fields <b>fill</b>, <b>stroke</b> and <b>hatchFill</b>; the same as calling the methods of the getter result.</li>
+ *   <li><b>Fill mode:</b> with negativeMode() 'fill', the link takes the fill and stroke set here instead of the ones of the normal state.</li>
+ *   <li><b>Default fill:</b> in fill mode, a link without a negative fill is drawn in a neutral color that contrasts with the chart background.</li>
+ *   <li><b>Default stroke:</b> in fill mode, a link without a negative stroke takes the stroke of the normal state.</li>
+ *   <li><b>Hatch mode:</b> with negativeMode() 'hatch', the link keeps its own color and the hatchFill is drawn over it.</li>
+ *   <li><b>Default hatch:</b> white diagonal lines.</li>
+ *   <li><b>null hatch:</b> hatchFill(null) removes the overlay.</li>
+ *   <li><b>Ignore mode:</b> with negativeMode() 'ignore' the links with a negative weight are not drawn, so these settings change nothing.</li>
+ *   <li><b>Unused settings:</b> fill and stroke have no effect in hatch mode, and hatchFill has no effect in fill mode.</li>
+ *   <li><b>Functions:</b> fill and stroke accept a function whose context has the fields <b>from</b>, <b>to</b> and <b>value</b> of the data row.</li>
+ *   <li><b>Invalid values:</b> a value that is not an object, such as a string or a number, is ignored without an error.</li>
+ *   <li><b>null:</b> is ignored without an error, and the settings are not changed.</li>
+ *   <li><b>Redraw:</b> takes effect on a chart that is already drawn.</li>
+ * </ul>
+ * See {@link anychart.charts.DependencyWheel#negativeMode} for the way the links with a negative weight are drawn.
+ * @example anychart.core.dependencyWheel.elements.Link.negative_set
+ * @example anychart.core.dependencyWheel.elements.Link.negative_set_hatch
+ * @param {!Object=} opt_settings [undefined] Settings of the links with a negative weight.
+ * @return {anychart.core.dependencyWheel.elements.Link} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.core.dependencyWheel.elements.Link.prototype.negative;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
 //  anychart.core.dependencyWheel.elements.Link.prototype.tooltip
 //
 //----------------------------------------------------------------------------------------------------------------------
@@ -133,11 +178,16 @@ anychart.core.dependencyWheel.elements.Link.prototype.fill;
  * @detailed
  * <ul>
  *   <li><b>Default:</b> a function that returns the link's source node color at 65% opacity.</li>
+ *   <li><b>Source node color:</b> the fill the source node is painted with, so node().fill() is applied.</li>
  *   <li><b>Accepted values:</b> the same values {@link anychart.graphics.vector.Fill} accepts (a color string, an array or object of gradient/pattern settings), or a function returning a fill.</li>
  *   <li><b>Color mode:</b> which node the source color is taken from, and whether it blends into the target node's color, is controlled by {@link anychart.charts.DependencyWheel#colorMode}; a custom fill function overrides that resolution entirely.</li>
+ *   <li><b>Fill function:</b> this.sourceColor in the function is that same source node color, with no opacity applied.</li>
  *   <li><b>Shortcut:</b> sets the fill of the normal state only; equivalent to {@link anychart.core.dependencyWheel.elements.Link#normal}().fill(value).</li>
+ *   <li><b>Other types:</b> a number is treated as null.</li>
+ *   <li><b>null:</b> no fill; the links show only their stroke, which is none by default.</li>
  *   <li><b>Redraw:</b> takes effect on a chart that is already drawn.</li>
  * </ul>
+ * See {@link anychart.charts.DependencyWheel#linkColorFromNode} for the source of the link color.
  * @example anychart.core.dependencyWheel.elements.Link.fill_set
  * @param {(anychart.graphics.vector.Fill|FillFunction)=} opt_fill [returns the source node color at 65% opacity] Fill to set.
  * @return {anychart.core.dependencyWheel.elements.Link} Self instance for method chaining.
@@ -200,10 +250,14 @@ anychart.core.dependencyWheel.elements.Link.prototype.labels;
  *   <li><b>Default:</b> disabled in the normal state (hovering a link enables its labels by default); formatted as {%value}.</li>
  *   <li><b>null/boolean</b> - disable or enable the labels.</li>
  *   <li><b>object</b> - sets labels settings; an object with no <b>enabled</b> key is treated as enabled.</li>
+ *   <li><b>Position:</b> the <b>position</b> setting of the labels takes 'start', 'middle' or 'end' and places the label near the source node, in the middle of the ribbon or near the target node.</li>
+ *   <li><b>Position default:</b> 'start'.</li>
+ *   <li><b>Row field:</b> the <b>labelPosition</b> field of a data row overrides the <b>position</b> setting for the label of that link.</li>
  *   <li><b>Shortcut:</b> sets the labels of the normal state only; equivalent to {@link anychart.core.dependencyWheel.elements.Link#normal}().labels(value).</li>
  *   <li><b>Redraw:</b> takes effect on a chart that is already drawn.</li>
  * </ul>
  * @example anychart.core.dependencyWheel.elements.Link.labels_set
+ * @example anychart.core.dependencyWheel.elements.Link.labels_set_position
  * @param {(Object|boolean|null)=} opt_settings [false] Labels settings to set.
  * @return {anychart.core.dependencyWheel.elements.Link} Self instance for method chaining.
  * @since 9.0.0
@@ -249,3 +303,43 @@ anychart.core.dependencyWheel.elements.Link.prototype.hatchFill;
  * @since 9.0.0
  */
 anychart.core.dependencyWheel.elements.Link.prototype.hatchFill;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.core.dependencyWheel.elements.Link.prototype.arrow
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the link arrowhead.
+ * @shortDescription Link arrowhead.
+ * @category Interactivity
+ * @example anychart.core.dependencyWheel.elements.Link.arrow_get
+ * @return {{enabled: boolean, size: (number|undefined)}} The arrowhead settings of the normal state.
+ * @since 9.1.0
+ */
+anychart.core.dependencyWheel.elements.Link.prototype.arrow;
+
+/**
+ * Setter for the link arrowhead.
+ * @detailed
+ * <ul>
+ *   <li><b>Purpose:</b> ends each ribbon at its target node with an arrowhead.</li>
+ *   <li><b>Default:</b> the getter returns <code>{enabled: false}</code> and the ribbons have no arrowhead.</li>
+ *   <li><b>Accepted values:</b> a boolean, or an object with <code>enabled</code> and <code>size</code>.</li>
+ *   <li><b>Object without enabled:</b> an object that has no <code>enabled</code> field enables the arrowhead.</li>
+ *   <li><b>Size:</b> the height of the arrowhead in pixels.</li>
+ *   <li><b>Invalid size:</b> a size that is not a positive number is dropped and the height is calculated from the ribbon.</li>
+ *   <li><b>Other values:</b> a truthy value such as a string enables the arrowhead, and a falsy value such as 0 disables it.</li>
+ *   <li><b>null:</b> disables the arrowhead.</li>
+ *   <li><b>Shortcut:</b> sets the arrowhead of the normal state only; equivalent to normal().arrow(value).</li>
+ *   <li><b>States:</b> hovered().arrow() and selected().arrow() accept the same values.</li>
+ *   <li><b>Redraw:</b> takes effect on a chart that is already drawn.</li>
+ * </ul>
+ * See {@link anychart.core.dependencyWheel.elements.Link#normal} for the states of the link.
+ * @example anychart.core.dependencyWheel.elements.Link.arrow_set
+ * @param {(boolean|{enabled: (boolean|undefined), size: (number|undefined)})=} opt_value [{enabled: false}] Arrowhead settings to set.
+ * @return {anychart.core.dependencyWheel.elements.Link} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.core.dependencyWheel.elements.Link.prototype.arrow;

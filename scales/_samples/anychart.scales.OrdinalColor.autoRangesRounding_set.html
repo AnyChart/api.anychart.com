@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="ac:name" content="anychart.scales.OrdinalColor.autoRangesRounding set"/>
+    <meta name="ac:short-desc" content=""/>
+    <meta name="ac:desc" content=""/>
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-base.min.js"></script>
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-heatmap.min.js"></script>
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-exports.min.js"></script>
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-ui.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="https://cdn.anychart.com/releases/{{branch-name}}/css/anychart-ui.min.css"/>
+    <style>
+        html, body, #container {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+</head>
+<body>
+<div id="container"></div>
+<script>
+    anychart.onDocumentReady(function () {
+        var data = [
+            {x: 'A', y: 'Mon', heat: 0.1},
+            {x: 'B', y: 'Mon', heat: 0.3},
+            {x: 'C', y: 'Mon', heat: 0.5},
+            {x: 'A', y: 'Tue', heat: 0.7},
+            {x: 'B', y: 'Tue', heat: 0.85},
+            {x: 'C', y: 'Tue', heat: 0.95}
+        ];
+
+        var chart = anychart.heatMap(data);
+        var colorScale = chart.colorScale();
+
+        // Keep the limits of the auto ranges fractional so that values below 1 have different colors.
+        colorScale.autoRangesRounding(false);
+
+        chart.title('autoRangesRounding: false');
+        chart.container('container');
+        chart.draw();
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="ac:name" content="anychart.charts.DependencyWheel.linkSortOrder set"/>
+    <meta name="ac:short-desc" content=""/>
+    <meta name="ac:desc" content=""/>
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-base.min.js"></script>
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-dependency-wheel.min.js"></script>
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-exports.min.js"></script>
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-ui.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="https://cdn.anychart.com/releases/{{branch-name}}/css/anychart-ui.min.css"/>
+    <style>
+        html, body, #container {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+</head>
+<body>
+<div id="container"></div>
+<script>
+    anychart.onDocumentReady(function () {
+        var chart = anychart.dependencyWheel([
+            {from: 'A', to: 'B', weight: 10},
+            {from: 'A', to: 'C', weight: 30},
+            {from: 'D', to: 'A', weight: 25},
+            {from: 'A', to: 'D', weight: 20},
+            {from: 'E', to: 'B', weight: 7},
+            {from: 'E', to: 'C', weight: 7}
+        ]);
+
+        // Order the ribbon ends inside each node by weight, from the largest to the smallest.
+        chart.linkSortOrder('desc');
+
+        chart.title('linkSortOrder: desc');
+        chart.container('container');
+        chart.draw();
+    });
+</script>
+</body>
+</html>
