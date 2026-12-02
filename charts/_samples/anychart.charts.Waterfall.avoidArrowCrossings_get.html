@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="ac:name" content="anychart.charts.Waterfall.avoidArrowCrossings get"/>
+    <meta name="ac:short-desc" content=""/>
+    <meta name="ac:desc" content=""/>
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-base.min.js"></script>
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-waterfall.min.js"></script>
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-exports.min.js"></script>
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-ui.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="https://cdn.anychart.com/releases/{{branch-name}}/css/anychart-ui.min.css"/>
+    <style>
+        html, body, #container {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+</head>
+<body>
+<div id="container"></div>
+<script>
+    anychart.onDocumentReady(function () {
+        var chart = anychart.waterfall([
+            ['A', -8],
+            ['B', 11],
+            ['C', 47],
+            ['D', 22],
+            ['E', 10],
+            ['F', 38]
+        ]);
+        chart.addArrow({from: 'A', to: 'F', connector: {stroke: '#d32f2f 3'}});
+        chart.addArrow({from: 'A', to: 'E', connector: {stroke: '#1565c0 3'}});
+        // Let the arrows leave the plot area so the layout does not depend on its height.
+        chart.arrowsInsidePlot(false);
+
+        // Read the option and show it in the title.
+        chart.title('avoidArrowCrossings: ' + chart.avoidArrowCrossings());
+        chart.container('container');
+        chart.draw();
+    });
+</script>
+</body>
+</html>

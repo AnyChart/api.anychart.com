@@ -292,6 +292,51 @@ anychart.charts.HeatMap.prototype.colorScale;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
+//  anychart.charts.HeatMap.prototype.colorRange
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the color range of the chart.
+ * @shortDescription Color range settings.
+ * @category Chart Controls
+ * @example anychart.charts.HeatMap.colorRange_get
+ * @return {!anychart.core.ui.ColorRange} Color range of the chart.
+ * @since 9.1.0
+ */
+anychart.charts.HeatMap.prototype.colorRange;
+
+/**
+ * Setter for the color range of the chart, a legend bar that shows the color scale of the chart.
+ * @shortDescription Sets the color range.
+ * @category Chart Controls
+ * @detailed
+ * <ul>
+ *   <li><b>Default:</b> the color range is disabled and nothing is drawn.</li>
+ *   <li><b>Object:</b> the settings of the color range, for example enabled, orientation, length, align, labels and ticks.</li>
+ *   <li><b>Object without enabled:</b> an object that has no enabled setting turns the color range on.</li>
+ *   <li><b>Boolean:</b> true enables the color range and false disables it.</li>
+ *   <li><b>Scale:</b> the range shows the scale set by colorScale(), ordinal or linear.</li>
+ *   <li><b>Orientation:</b> the default orientation is bottom.</li>
+ *   <li><b>Length:</b> the default length is 50%.</li>
+ *   <li><b>Layout:</b> an enabled color range takes its space from the data area.</li>
+ *   <li><b>Other values:</b> a string or a number is ignored and the chart is returned unchanged.</li>
+ *   <li><b>null:</b> the color range is disabled; the other settings of the range stay as they were.</li>
+ *   <li><b>Drawn chart:</b> a call on a chart that is already drawn changes the layout of the chart at once.</li>
+ *   <li><b>Disabling:</b> disabling the color range gives its space back to the data area.</li>
+ *   <li><b>Serialization:</b> a chart on which colorRange() is never called has no colorRange key in toJson(); once colorRange() is called, as a getter or a setter, toJson() writes it and fromJson() reads it back.</li>
+ * </ul>
+ * See {@link anychart.charts.HeatMap#colorRange} for reading the color range.
+ * See {@link anychart.charts.HeatMap#colorScale} for the scale the range shows.
+ * @example anychart.charts.HeatMap.colorRange_set
+ * @param {(Object|boolean|null)=} opt_value [false] Color range settings to set.
+ * @return {anychart.charts.HeatMap} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.HeatMap.prototype.colorRange;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
 //  anychart.charts.HeatMap.prototype.labelsDisplayMode
 //
 //----------------------------------------------------------------------------------------------------------------------
@@ -452,6 +497,7 @@ anychart.charts.HeatMap.prototype.stroke;
 
 /**
  * Setter for the stroke settings.
+ * The default stroke is drawn thinner than set on cells too small for it, and is not drawn on the smallest cells; a stroke set with this method is always drawn as set.
  * {docs:Graphics/Stroke_Settings}Learn more about stroke settings.{docs}
  * @example anychart.charts.HeatMap.stroke_set
  * @param {(anychart.graphics.vector.Stroke|anychart.graphics.vector.ColoredFill|string|null)=} opt_color ['1 #ffffff'] Stroke settings.
@@ -472,7 +518,6 @@ anychart.charts.HeatMap.prototype.stroke;
  * @since 7.8.0
  */
 anychart.charts.HeatMap.prototype.stroke;
-
 
 //----------------------------------------------------------------------------------------------------------------------
 //
