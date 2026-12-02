@@ -26,10 +26,14 @@ anychart.charts.DependencyWheel.prototype.data;
 
 /**
  * Setter for the chart data.<br/>
- * Data points use the <b>from</b>, <b>to</b>, and <b>weight</b> fields, all of which are required.
- * A row is silently skipped when <b>from</b> or <b>to</b> is empty, when <b>weight</b> is not a
- * positive number, or when <b>from</b> equals <b>to</b> (self-links are not drawn).
+ * Data points use the <b>from</b>, <b>to</b>, and <b>weight</b> fields. The optional <b>fromWeight</b> and
+ * <b>toWeight</b> fields set the size of the source and the target end of a row; an end without a numeric value takes
+ * the weight of the row, and a row without <b>weight</b> takes <b>fromWeight</b> as its weight.
+ * A row is silently skipped when <b>from</b> or <b>to</b> is empty, when its weight is zero or not a number,
+ * when its weight is negative (unless negativeMode() draws it), or when <b>from</b> equals <b>to</b>
+ * (unless selfLinks() is <b>true</b>).
  * @example anychart.charts.DependencyWheel.data_set_asArray
+ * @example anychart.charts.DependencyWheel.data_set_endWeights
  * @param {?(anychart.data.View|anychart.data.Set|Array)=} opt_data Data to set.
  * @return {anychart.charts.DependencyWheel} Self instance for method chaining.
  * @since 9.0.0
@@ -98,6 +102,52 @@ anychart.charts.DependencyWheel.prototype.link;
  * @since 9.0.0
  */
 anychart.charts.DependencyWheel.prototype.link;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.charts.DependencyWheel.prototype.nodes
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the node sizes.
+ * @shortDescription Node sizes.
+ * @category Specific settings
+ * @example anychart.charts.DependencyWheel.nodes_get
+ * @return {Object} The node sizes as an object of node id to {size: number}, an empty object when no size is set.
+ * @since 9.1.0
+ */
+anychart.charts.DependencyWheel.prototype.nodes;
+
+/**
+ * Setter for the node sizes: the size of the arc of a node, set directly instead of by the weights of its links.
+ * @shortDescription Node sizes.
+ * @detailed
+ * <ul>
+ *   <li><b>Default:</b> an empty object, so every node arc is as large as the sum of the weights of its links.</li>
+ *   <li><b>Form:</b> an object of node id to {size: number}, for example {A: {size: 20}}.</li>
+ *   <li><b>Size:</b> the size is in the units of the data weights, and a larger size gives a larger arc.</li>
+ *   <li><b>Larger than the links:</b> the end of the arc is left empty, the ribbons stay at the start of the arc.</li>
+ *   <li><b>Smaller than the links:</b> the ribbons are narrowed to fit the arc and do not leave it.</li>
+ *   <li><b>Nodes without an entry:</b> they are sized by the weights of their links.</li>
+ *   <li><b>Unknown id:</b> an id that the data does not mention is drawn as an arc without ribbons.</li>
+ *   <li><b>Invalid entries:</b> an entry whose size is not a finite number above 0 is ignored.</li>
+ *   <li><b>Numeric strings:</b> a size such as '12' is read as a number.</li>
+ *   <li><b>Other keys:</b> keys of an entry other than size are not kept.</li>
+ *   <li><b>Other types:</b> a number, a string, a boolean or an array is ignored and the sizes stay as they were.</li>
+ *   <li><b>null:</b> clears every size, as an empty object does.</li>
+ *   <li><b>Getter:</b> returns a copy, so changing the returned object does not change the chart.</li>
+ *   <li><b>Sorting:</b> sortOrder() ranks the nodes by the weights of their links, not by size.</li>
+ *   <li><b>Drawn chart:</b> a change redraws the chart and the arcs change.</li>
+ * </ul>
+ * See {@link anychart.charts.DependencyWheel#data} for the data rows and {@link anychart.charts.DependencyWheel#padAngle} for the gaps between the arcs.
+ * See {@link anychart.charts.DependencyWheel#minAngle} for the smallest size of a node arc.
+ * @example anychart.charts.DependencyWheel.nodes_set
+ * @param {?Object=} opt_sizes [{}] Node sizes to set: an object of node id to {size: number}.
+ * @return {anychart.charts.DependencyWheel} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.DependencyWheel.prototype.nodes;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
@@ -310,8 +360,10 @@ anychart.charts.DependencyWheel.prototype.dropOverlappedLabels;
 
 /**
  * Setter for the overlapped labels dropping.<br/>
- * If enabled, hides node labels that overlap the neighboring ones.
+ * If enabled, hides node labels that overlap the neighboring ones.<br/>
+ * If disabled, all node labels are drawn. With the 'radial' labels position, enabled dropping also hides the labels that do not fit into the chart.
  * @example anychart.charts.DependencyWheel.dropOverlappedLabels_set
+ * @example anychart.charts.DependencyWheel.dropOverlappedLabels_set_radial
  * @param {boolean=} opt_enabled [true] Enable or disable dropping of the overlapped labels.
  * @return {anychart.charts.DependencyWheel} Self instance for method chaining.
  * @since 9.0.0
@@ -390,6 +442,89 @@ anychart.charts.DependencyWheel.prototype.selfLinks;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
+//  anychart.charts.DependencyWheel.prototype.negativeMode
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the negative weights mode.
+ * @shortDescription Negative weights mode.
+ * @category Specific settings
+ * @example anychart.charts.DependencyWheel.negativeMode_get
+ * @return {string} The negative weights mode.
+ * @since 9.1.0
+ */
+anychart.charts.DependencyWheel.prototype.negativeMode;
+
+/**
+ * Setter for the negative weights mode: what a data row with a negative weight becomes.
+ * @shortDescription Negative weights mode.
+ * @detailed
+ * <ul>
+ *   <li><b>Default:</b> 'ignore', a row with a negative weight is not drawn.</li>
+ *   <li><b>ignore:</b> the number of dropped rows is reported once in a console warning for each data or mode change.</li>
+ *   <li><b>hatch and fill:</b> the row is drawn as a link of the width of its absolute weight.</li>
+ *   <li><b>hatch:</b> the link keeps the usual link color and has a hatch overlay.</li>
+ *   <li><b>fill:</b> the link is drawn in a separate negative fill.</li>
+ *   <li><b>Negative links:</b> link().negative() sets the fill, stroke and hatch fill of these links.</li>
+ *   <li><b>Case:</b> the value is not case-sensitive, so 'Hatch' reads back as 'hatch'.</li>
+ *   <li><b>Other values:</b> a string that is not one of the three modes, and a value of another type, read back as 'ignore'.</li>
+ *   <li><b>null:</b> reads back as 'ignore'.</li>
+ *   <li><b>Drawn chart:</b> a change redraws the chart and the rows appear or disappear.</li>
+ * </ul>
+ * See {@link anychart.charts.DependencyWheel#data} for the data rows.
+ * See {@link anychart.charts.DependencyWheel#link} for the settings of negative links.
+ * @example anychart.charts.DependencyWheel.negativeMode_set
+ * @param {string=} opt_mode ['ignore'] Negative weights mode to set: 'ignore', 'hatch' or 'fill'.
+ * @return {anychart.charts.DependencyWheel} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.DependencyWheel.prototype.negativeMode;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.charts.DependencyWheel.prototype.linkSortOrder
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the link sort order.
+ * @shortDescription Link sort order.
+ * @category Specific settings
+ * @example anychart.charts.DependencyWheel.linkSortOrder_get
+ * @return {(string|Function)} The link sort order.
+ * @since 9.1.0
+ */
+anychart.charts.DependencyWheel.prototype.linkSortOrder;
+
+/**
+ * Setter for the link sort order.<br/>
+ * The link sort order defines the order of the link ends along the arc of each node.
+ * @detailed
+ * <ul>
+ *   <li><b>Default:</b> 'data', so the ends of a node follow the order of the data rows.</li>
+ *   <li><b>'asc':</b> the ends of a node are ordered by weight, from smallest to largest.</li>
+ *   <li><b>'desc':</b> the ends of a node are ordered by weight, from largest to smallest.</li>
+ *   <li><b>Case:</b> the string values are not case sensitive.</li>
+ *   <li><b>Function:</b> a comparator called with two ends, like the callback of Array.sort.</li>
+ *   <li><b>Two ends:</b> the two ends of a link are ordered independently, each inside its own node.</li>
+ *   <li><b>Comparator fields:</b> each end has from, to, weight, value, fromWeight, toWeight, isNegative, dataIndex and isSource.</li>
+ *   <li><b>Weight:</b> the weight of an end equals the weight of its link.</li>
+ *   <li><b>Ties:</b> ends of equal weight, and a comparator answer of 0 or one that is not a number, keep the order of the data.</li>
+ *   <li><b>Invalid input:</b> a number, a boolean or another string is read as 'data'.</li>
+ *   <li><b>null:</b> reads as 'data'.</li>
+ *   <li><b>Drawn chart:</b> a change redraws the chart and the ends move.</li>
+ * </ul>
+ * See {@link anychart.charts.DependencyWheel#sortOrder} for the order of the nodes.
+ * @example anychart.charts.DependencyWheel.linkSortOrder_set
+ * @param {(string|Function)=} opt_order ['data'] Link sort order to set.
+ * @return {anychart.charts.DependencyWheel} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.DependencyWheel.prototype.linkSortOrder;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
 //  anychart.charts.DependencyWheel.prototype.colorMode
 //
 //----------------------------------------------------------------------------------------------------------------------
@@ -412,6 +547,16 @@ anychart.charts.DependencyWheel.prototype.colorMode;
  *   <li><b>'target'</b> - color the links with the color of the target node.</li>
  *   <li><b>'gradient'</b> - color the links with a gradient from the source node color to the target node color. Use {@link anychart.charts.DependencyWheel#reverseGradient} to flip the blend direction.</li>
  * </ul>
+ * <ul>
+ *   <li><b>Node color:</b> the color of a node is the fill the node is painted with, so a node painted with node().fill() gives its links that color.</li>
+ *   <li><b>Palette color:</b> with linkColorFromNode(false) the color of a node is its palette color, whatever the node is painted with.</li>
+ *   <li><b>Default:</b> 'source', the value the getter returns on a new chart.</li>
+ *   <li><b>Other values:</b> a string that is not one of the modes is stored as given and the links are colored as in 'source'.</li>
+ *   <li><b>Other types:</b> a value that is not a string is converted to a string, and the links are colored as in 'source'.</li>
+ *   <li><b>null:</b> the getter then returns the string 'null', and the links are colored as in 'source'.</li>
+ *   <li><b>Drawn chart:</b> a call after draw() redraws the chart with the new mode.</li>
+ * </ul>
+ * See {@link anychart.charts.DependencyWheel#linkColorFromNode} for the source of the node color.
  * @example anychart.charts.DependencyWheel.colorMode_set
  * @param {string=} opt_mode ['source'] Link color mode to set.
  * @return {anychart.charts.DependencyWheel} Self instance for method chaining.
@@ -444,6 +589,82 @@ anychart.charts.DependencyWheel.prototype.reverseGradient;
  * @since 9.0.0
  */
 anychart.charts.DependencyWheel.prototype.reverseGradient;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.charts.DependencyWheel.prototype.linkColorFromNode
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the link color source.
+ * @shortDescription Link color source.
+ * @category Coloring
+ * @example anychart.charts.DependencyWheel.linkColorFromNode_get
+ * @return {boolean} True if links take the colors their nodes are painted with, false if they take the palette colors.
+ * @since 9.1.0
+ */
+anychart.charts.DependencyWheel.prototype.linkColorFromNode;
+
+/**
+ * Setter for the link color source.<br/>
+ * Defines whether a link takes the color its node is painted with or the color the palette gives to that node.
+ * @detailed
+ * <ul>
+ *   <li><b>Default:</b> true, so a link takes the fill its node is painted with, and a chart with unpainted nodes draws the palette colors.</li>
+ *   <li><b>true:</b> a link takes the fill of its node in the state the node is drawn in, for example the one set with node().normal().fill().</li>
+ *   <li><b>false:</b> a link takes the palette color of its node, whatever fill the node is painted with.</li>
+ *   <li><b>Color mode:</b> the node is the source node, the target node, or both ends of a gradient, as colorMode() says.</li>
+ *   <li><b>Link fill function:</b> sourceColor in a link fill function follows the same setting.</li>
+ *   <li><b>Other values:</b> a value that is not a boolean is read as true or false by its truthiness.</li>
+ *   <li><b>null:</b> null is read as false.</li>
+ *   <li><b>Redraw:</b> takes effect on a chart that is already drawn.</li>
+ * </ul>
+ * See {@link anychart.charts.DependencyWheel#colorMode} for the end of a link that gives its color.
+ * @example anychart.charts.DependencyWheel.linkColorFromNode_set
+ * @param {boolean=} opt_enabled [true] Whether links take the colors of their nodes.
+ * @return {anychart.charts.DependencyWheel} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.DependencyWheel.prototype.linkColorFromNode;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.charts.DependencyWheel.prototype.boostEnabled
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the boost rendering state.
+ * @shortDescription Boost rendering state.
+ * @category Specific settings
+ * @example anychart.charts.DependencyWheel.boostEnabled_get
+ * @return {boolean} The current value.
+ * @since 9.1.0
+ */
+anychart.charts.DependencyWheel.prototype.boostEnabled;
+
+/**
+ * Setter for the boost rendering state.<br/>
+ * With boost on, the node arcs and the link ribbons are drawn on a canvas layer instead of as separate SVG shapes.
+ * @detailed
+ * <ul>
+ *   <li><b>Default:</b> false, so the nodes and links are drawn as SVG shapes.</li>
+ *   <li><b>true:</b> draws the nodes and links on a canvas layer placed over the chart.</li>
+ *   <li><b>Look:</b> the layout and colors are the same as in SVG.</li>
+ *   <li><b>Unchanged:</b> labels, title and other chart elements stay SVG.</li>
+ *   <li><b>Other values:</b> any other value is read as a boolean, so a non-empty string gives true and 0 gives false.</li>
+ *   <li><b>null:</b> read as false, so the chart is drawn as SVG.</li>
+ *   <li><b>Export:</b> the canvas layer is included in the image that toSvg() returns.</li>
+ *   <li><b>Redraw:</b> takes effect on a chart that is already drawn, in both directions.</li>
+ * </ul>
+ * See {@link anychart.charts.Cartesian#boostEnabled} for boost on cartesian charts.
+ * @example anychart.charts.DependencyWheel.boostEnabled_set
+ * @param {boolean=} opt_value [false] Value to set.
+ * @return {anychart.charts.DependencyWheel} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.DependencyWheel.prototype.boostEnabled;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
@@ -2196,8 +2417,23 @@ anychart.charts.DependencyWheel.prototype.fullScreen;
 anychart.charts.DependencyWheel.prototype.fullScreen;
 
 /**
- * @inheritDoc
- * @ignoreDoc
+ * Returns the selected links of the chart as points.
+ * @shortDescription Selected points.
+ * @detailed
+ * <ul>
+ *   <li><b>Points:</b> a point is a link, one per data row.</li>
+ *   <li><b>Selected link:</b> on a drawn chart, a link is returned when it is selected itself or when either of its end nodes is selected.</li>
+ *   <li><b>Drawn chart:</b> before the first draw the array is empty; nodes selected by id before draw() are returned through their links once the chart is drawn.</li>
+ *   <li><b>Nodes:</b> a node is not a point, so a selected node appears only through the links that end in it.</li>
+ *   <li><b>Index:</b> the index of a point is the index of its data row, not the argument of select().</li>
+ *   <li><b>Empty result:</b> when nothing is selected the array is empty.</li>
+ *   <li><b>Copy:</b> every call returns a separate array, so changing it does not change the selection.</li>
+ *   <li><b>Data:</b> calling data() clears the selection.</li>
+ * </ul>
+ * See {@link anychart.charts.DependencyWheel#select} and {@link anychart.charts.DependencyWheel#unselect} for changing the selection.
+ * @category Interactivity
+ * @example anychart.charts.DependencyWheel.getSelectedPoints
+ * @return {Array.<anychart.core.Point>} An array of the selected points.
  */
 anychart.charts.DependencyWheel.prototype.getSelectedPoints;
 

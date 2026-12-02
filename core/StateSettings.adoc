@@ -2219,6 +2219,83 @@ anychart.core.StateSettings.prototype.connector;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
+//  anychart.core.StateSettings.prototype.connectorStartMarker
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the org chart connector start marker of this state.
+ * @shortDescription Connector start marker settings of the state.
+ * @category Specific settings
+ * @example anychart.core.StateSettings.connectorStartMarker_get
+ * @return {(Object|Function|null|undefined)} The start marker settings of this state.
+ * @since 9.1.0
+ */
+anychart.core.StateSettings.prototype.connectorStartMarker;
+
+/**
+ * Setter for the org chart connector start marker of this state.
+ * @detailed
+ * <ul>
+ *   <li><b>Scope:</b> available on hovered() and selected() of an org chart and of its levels; the marker is the one at the parent end of the connector leading into the hovered or selected node.</li>
+ *   <li><b>Default:</b> undefined, no state settings are set and the markers keep the normal-state look.</li>
+ *   <li><b>Object:</b> fields enabled, type, size, fill, stroke and orientation, as in connectorStartMarker() of the chart; only the fields set here override the normal state, the others stay as they are.</li>
+ *   <li><b>Enabling:</b> an object with enabled: true shows the marker in this state even when the normal state draws none.</li>
+ *   <li><b>Function:</b> a function returning such an object is accepted and read back as the same function.</li>
+ *   <li><b>Replacing:</b> a new object replaces the previous one as a whole, fields set earlier are dropped.</li>
+ *   <li><b>Invalid values:</b> a string, a number or a boolean is stored as null, the getter reads null, and the state keeps the normal-state marker.</li>
+ *   <li><b>null:</b> clears the setting of this state, the getter reads null.</li>
+ *   <li><b>Redraw:</b> a change made after draw() applies to the drawn chart at once.</li>
+ * </ul>
+ * See {@link anychart.charts.OrgChart#connectorStartMarker} for the marker of the normal state.
+ * @example anychart.core.StateSettings.connectorStartMarker_set
+ * @param {(Object|Function|null)=} opt_settings [undefined] Marker settings, or a function returning them, to set.
+ * @return {anychart.core.StateSettings} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.core.StateSettings.prototype.connectorStartMarker;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.core.StateSettings.prototype.connectorMiddleMarker
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the middle marker settings of a connector in this state.
+ * @shortDescription Connector middle marker settings.
+ * @category States
+ * @example anychart.core.StateSettings.connectorMiddleMarker_get
+ * @return {Object|Function|null|undefined} Middle marker settings.
+ * @since 9.1.0
+ */
+anychart.core.StateSettings.prototype.connectorMiddleMarker;
+
+/**
+ * Setter for the middle marker settings of a connector in this state.
+ * @detailed
+ * <ul>
+ *   <li><b>Scope:</b> the hovered() and selected() settings of an org chart and of its levels.</li>
+ *   <li><b>State:</b> the marker of a connector takes the state of the card the connector leads to.</li>
+ *   <li><b>Default:</b> the getter returns undefined, and the marker is drawn as connectorMiddleMarker() of the chart says.</li>
+ *   <li><b>Object:</b> the fields enabled, type, size, fill, stroke and orientation are accepted, as in connectorMiddleMarker() of the chart.</li>
+ *   <li><b>Inheritance:</b> a field that is not set in this state is taken from the normal state, so setting fill alone keeps the type and the size.</li>
+ *   <li><b>Enabling:</b> a state with enabled: true draws the marker while the normal state has it disabled.</li>
+ *   <li><b>Function:</b> a function is kept as it is and is called for each connector; it returns the settings object.</li>
+ *   <li><b>Invalid values:</b> a number, a string or a boolean is replaced with null.</li>
+ *   <li><b>null:</b> the settings of this state are cleared and the getter returns null.</li>
+ *   <li><b>Redraw:</b> a change made after draw() applies to the drawn chart at once.</li>
+ * </ul>
+ * See {@link anychart.charts.OrgChart#connectorMiddleMarker} for the settings of the normal state.
+ * @example anychart.core.StateSettings.connectorMiddleMarker_set
+ * @param {(Object|Function|null)=} opt_settings Middle marker settings.
+ * @return {anychart.core.StateSettings} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.core.StateSettings.prototype.connectorMiddleMarker;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
 //  anychart.core.StateSettings.prototype.fontDecoration
 //
 //----------------------------------------------------------------------------------------------------------------------
@@ -3253,3 +3330,42 @@ anychart.core.StateSettings.prototype.lowLabels;
  * @since 9.0.0
  */
 anychart.core.StateSettings.prototype.lowLabels;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.core.StateSettings.prototype.connectorEndMarker
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the end marker of the connectors of an org chart in this state.
+ * @shortDescription Connector end marker settings.
+ * @category Point Elements
+ * @example anychart.core.StateSettings.connectorEndMarker_get
+ * @return {(Object|Function|undefined|null)} Marker settings as they were set.
+ * @since 9.1.0
+ */
+anychart.core.StateSettings.prototype.connectorEndMarker;
+
+/**
+ * Setter for the end marker of the connectors of an org chart in this state.
+ * @detailed
+ * <ul>
+ *   <li><b>Scope:</b> available on hovered() and selected() of an org chart and of its levels.</li>
+ *   <li><b>Which card:</b> the end marker of a connector follows the state of the card that connector leads to.</li>
+ *   <li><b>Default:</b> the getter returns undefined; the state draws the end marker of the normal state.</li>
+ *   <li><b>Object:</b> the fields enabled, type, size, fill, stroke and orientation of the object replace the same fields of the marker of the normal state while the card is in this state.</li>
+ *   <li><b>Fields left out:</b> a field not set in the object is taken from the marker of the normal state, so {fill: 'red'} recolors the marker and keeps its type and size.</li>
+ *   <li><b>Function:</b> a function that returns such an object is accepted and kept as it is.</li>
+ *   <li><b>Switching on:</b> an object with enabled: true shows the marker in this state even if the normal state draws none.</li>
+ *   <li><b>Invalid values:</b> a string, a number or a boolean clears the setting, and the getter returns null.</li>
+ *   <li><b>null:</b> clears the setting, and the getter returns null.</li>
+ *   <li><b>Redraw:</b> a call on a drawn chart takes effect at once; cards that enter the state later show the new marker too.</li>
+ * </ul>
+ * See {@link anychart.charts.OrgChart#connectorEndMarker} for the marker of the normal state.
+ * @example anychart.core.StateSettings.connectorEndMarker_set
+ * @param {(Object|Function|null)=} opt_settings Marker settings.
+ * @return {anychart.core.StateSettings} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.core.StateSettings.prototype.connectorEndMarker;

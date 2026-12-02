@@ -342,7 +342,9 @@ anychart.charts.OrgChart.prototype.normal;
  * Getter for hovered state settings.
  * @shortDescription Hovered state settings.
  * @category Interactivity
- * @detailed Besides fill, stroke and labels, this state also accepts its own cornerRadius().
+ * @detailed Besides fill, stroke and labels, this state also accepts its own cornerRadius(), connectorStartMarker(),
+ * connectorMiddleMarker() and connectorEndMarker(). A connector marker set here is drawn on the connector that leads
+ * into the hovered node; the marker fields the state leaves unset are taken from the normal marker.
  * See {@link anychart.charts.OrgChart#cornerRadius} for the chart-wide shortcut.
  * @example anychart.charts.OrgChart.hovered_get
  * @return {anychart.core.StateSettings} Hovered state settings.
@@ -353,6 +355,7 @@ anychart.charts.OrgChart.prototype.hovered;
 /**
  * Setter for hovered state settings.
  * @example anychart.charts.OrgChart.hovered_set
+ * @example anychart.charts.OrgChart.hovered_set_connectorEndMarker
  * @param {!Object=} opt_settings State settings to set.
  * @return {anychart.charts.OrgChart} Self instance for method chaining.
  * @since 9.0.0
@@ -369,7 +372,7 @@ anychart.charts.OrgChart.prototype.hovered;
  * Getter for selected state settings.
  * @shortDescription Selected state settings.
  * @category Interactivity
- * @detailed Besides fill, stroke and labels, this state also accepts its own cornerRadius().
+ * @detailed Besides fill, stroke and labels, this state also accepts its own cornerRadius(), connectorStartMarker(), connectorMiddleMarker() and connectorEndMarker().
  * See {@link anychart.charts.OrgChart#cornerRadius} for the chart-wide shortcut.
  * @example anychart.charts.OrgChart.selected_get
  * @return {anychart.core.StateSettings} Selected state settings.
@@ -379,7 +382,18 @@ anychart.charts.OrgChart.prototype.selected;
 
 /**
  * Setter for selected state settings.
+ * @detailed <ul>
+ *   <li><b>Default:</b> the getter returns the selected state settings object; connectorStartMarker(), connectorMiddleMarker() and connectorEndMarker() of it read undefined until set.</li>
+ *   <li><b>Connector markers:</b> a marker set on this state is drawn on the connector that leads into a selected node, in the same object form as connectorEndMarker().</li>
+ *   <li><b>Cascade:</b> for a selected node, the fields set here override the same fields of connectorEndMarker() and the other marker settings; other fields are inherited.</li>
+ *   <li><b>Hovered state:</b> hovered() accepts the same connector marker keys.</li>
+ *   <li><b>Invalid values:</b> a string or a number set as a connector marker reads back as null.</li>
+ *   <li><b>Null:</b> null set as a connector marker reads back as null.</li>
+ *   <li><b>Redraw:</b> takes effect on a chart that is already drawn.</li>
+ * </ul>
+ * See {@link anychart.charts.OrgChart#connectorEndMarker} for the marker settings.
  * @example anychart.charts.OrgChart.selected_set
+ * @example anychart.charts.OrgChart.selected_set_connectorEndMarker
  * @param {!Object=} opt_settings State settings to set.
  * @return {anychart.charts.OrgChart} Self instance for method chaining.
  * @since 9.0.0
@@ -1121,7 +1135,7 @@ anychart.charts.OrgChart.prototype.nameMaxLines;
  * Getter for the card slot bindings per node type.
  * @shortDescription Node type bindings.
  * @category Specific settings
- * @detailed Binds each value of the data field 'type' to the card slots it fills (image, title, subtitle, details, badge, counter), plus the fill/stroke/cornerRadius/labels/connectorStroke/titleFontColor/normal/hovered/selected style keys that form the node-type tier of the style cascade.
+ * @detailed Binds each value of the data field 'type' to the card slots it fills (image, title, subtitle, details, badge, counter), plus the fill/stroke/cornerRadius/labels/connectorStroke/connectorStartMarker/connectorMiddleMarker/connectorEndMarker/titleFontColor/normal/hovered/selected style keys that form the node-type tier of the style cascade.
  * See {@link anychart.charts.OrgChart#fill} for the full priority order.
  * <ul>
  *   <li><b>Default:</b> {} (empty) - the built-in 'person', 'department' and 'agent' bindings already apply without appearing here; the getter returns only the bindings your own calls added or overrode.</li>
@@ -1138,7 +1152,11 @@ anychart.charts.OrgChart.prototype.nodeTypes;
  * Setter for the card slot bindings per node type.
  * @detailed <ul>
  *   <li><b>Value:</b> an object keyed by type name ('person', 'department', 'agent', or a custom name matched against a data item's own 'type' field). Each type's config gives, per slot, a data field name, a function, a settings object ({field, format, defaultValue, enabled, hideIfEmpty, label, maxLines, fontSize, fontColor, fontWeight, fontFamily, fontStyle, background}), or null to hide the slot; 'details' also accepts an array of those; 'order' lists the text slots top to bottom.</li>
+ *   <li><b>Default:</b> {} (empty) - the getter returns an empty object on a chart without a call.</li>
+ *   <li><b>Connector markers:</b> connectorStartMarker, connectorMiddleMarker and connectorEndMarker in a type's config are drawn on each connector that leads to a node of that type.</li>
+ *   <li><b>Marker merge:</b> a type's marker settings are merged field by field with the same keys set elsewhere.</li>
  *   <li><b>Merge:</b> a type's config replaces that type's own previous config and is merged slot by slot over the built-in bindings of 'person', 'department' and 'agent' - it does not need to repeat every slot.</li>
+ *   <li><b>Redraw:</b> a call on a drawn chart takes effect and redraws the chart.</li>
  *   <li><b>Removing a type:</b> {type: null} removes that type's own bindings (a built-in type falls back to its built-in slots; a custom type falls back to the default title/subtitle binding).</li>
  *   <li><b>Clearing everything:</b> nodeTypes(null) removes every type's own bindings.</li>
  *   <li><b>Invalid values:</b> a value that is not a plain object (a string, an array, a function) is ignored and the bindings stay as they were; false, 0 or an empty string for one type removes that type the same way as null.</li>
@@ -1146,6 +1164,7 @@ anychart.charts.OrgChart.prototype.nodeTypes;
  * @listing See listing
  * chart.nodeTypes({person: {badge: null}});
  * @example anychart.charts.OrgChart.nodeTypes_set
+ * @example anychart.charts.OrgChart.nodeTypes_set_markers
  * @param {Object=} opt_value Node type bindings, or null to clear them.
  * @return {anychart.charts.OrgChart} Self instance for method chaining.
  * @since 9.0.0
@@ -1301,15 +1320,55 @@ anychart.charts.OrgChart.prototype.shape;
  *   <li><b>'circle'</b> - a circle as wide as the smaller side of the card box, centered in it.</li>
  *   <li><b>States:</b> hovered and selected cards keep this shape unless hovered() or selected() sets a shape of its own.</li>
  *   <li><b>Cascade:</b> this chart-wide value is the lowest-priority tier. A data row's own shape beats {@link anychart.charts.OrgChart#level}, which beats {@link anychart.charts.OrgChart#nodeTypes}, which beats this setter.</li>
- *   <li><b>Invalid values:</b> any other value is stored as a string and read back as given ('ELLIPSE', '5'), and the card is drawn as 'rectangle'. <code>null</code> clears the value and the cards are drawn as 'rectangle'.</li>
+ *   <li><b>Case:</b> shape names are matched without regard to case, so 'ELLIPSE' draws an ellipse, and the getter reads the value back as given.</li>
+ *   <li><b>Invalid values:</b> any other value is stored as a string and read back as given ('5'), and the card is drawn as 'rectangle'. <code>null</code> clears the value and the cards are drawn as 'rectangle'.</li>
  *   <li><b>Redraw:</b> takes effect on a chart that is already drawn.</li>
  * </ul>
  * @example anychart.charts.OrgChart.shape_set
+ * @example anychart.charts.OrgChart.shape_set_case
  * @param {string=} opt_shape [undefined] Card shape to set: 'rectangle', 'ellipse' or 'circle'.
  * @return {anychart.charts.OrgChart} Self instance for method chaining.
  * @since 9.0.0
  */
 anychart.charts.OrgChart.prototype.shape;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.charts.OrgChart.prototype.boostEnabled
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the boost rendering state.
+ * @shortDescription Boost rendering state.
+ * @category Specific settings
+ * @example anychart.charts.OrgChart.boostEnabled_get
+ * @return {boolean} The boost rendering state.
+ * @since 9.1.0
+ */
+anychart.charts.OrgChart.prototype.boostEnabled;
+
+/**
+ * Setter for the boost rendering state.<br/>
+ * Draws the card bodies and the connectors on a canvas layer instead of one SVG shape each.
+ * @detailed
+ * <ul>
+ *   <li><b>Default:</b> false, so every card body and every connector is an SVG shape.</li>
+ *   <li><b>true:</b> the card bodies and the connectors are drawn on one canvas layer; the card text stays SVG above it.</li>
+ *   <li><b>Export:</b> toSvg() and the SVG export contain the cards and the connectors as vector paths in both modes.</li>
+ *   <li><b>Zoom and collapse:</b> the canvas layer stays in use after zoomIn() and after collapse().</li>
+ *   <li><b>Value types:</b> 0, NaN, an empty string and null read back as false; any other value, a string such as 'false' included, reads back as true.</li>
+ *   <li><b>null:</b> reads back as false and puts the chart back to SVG shapes.</li>
+ *   <li><b>Undefined:</b> a call with undefined leaves the state as it is.</li>
+ *   <li><b>Redraw:</b> takes effect on a chart that is already drawn; false removes the canvas layer and draws the SVG shapes again.</li>
+ *   <li><b>Serialization:</b> the option is written to JSON only when it is set.</li>
+ * </ul>
+ * @example anychart.charts.OrgChart.boostEnabled_set
+ * @param {boolean=} opt_enabled [false] Whether to draw the card bodies and the connectors on a canvas layer.
+ * @return {anychart.charts.OrgChart} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.OrgChart.prototype.boostEnabled;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
