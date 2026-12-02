@@ -25,13 +25,20 @@
     anychart.onDocumentReady(function () {
         var chart = anychart.arcDiagram([
             {from: 'A', to: 'B', weight: 5},
-            {from: 'A', to: 'C', weight: 3},
-            {from: 'B', to: 'D', weight: 4},
-            {from: 'C', to: 'D', weight: 2}
+            {from: 'B', to: 'C', weight: 3},
+            {from: 'C', to: 'D', weight: 4},
+            {from: 'D', to: 'E', weight: 2},
+            {from: 'E', to: 'F', weight: 3},
+            {from: 'F', to: 'G', weight: 4},
+            {from: 'G', to: 'H', weight: 5},
+            {from: 'A', to: 'H', weight: 2}
         ]);
 
-        // Spread the nodes far apart, well beyond the 30px default gap.
-        chart.nodeSpacing(150);
+        // Give every node a width of 10 pixels and squeeze the row into 10% of the node line, so every gap is exactly 50 pixels.
+        chart.node().normal().width(10);
+        chart.nodesSpan('10%');
+        chart.nodeSpacing(50);
+        chart.title('Node spacing: 50px');
 
         chart.container('container');
         chart.draw();
