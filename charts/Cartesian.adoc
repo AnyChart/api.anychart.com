@@ -3938,8 +3938,8 @@ anychart.charts.Cartesian.prototype.boostSeriesThreshold;
  *   <li><b>Rule off:</b> boostThreshold(0) or boostEnabled(false) on the chart switch the rule off.</li>
  *   <li><b>Series boostEnabled(true):</b> a series with boostEnabled(true) is boosted whatever the count.</li>
  *   <li><b>Rounding:</b> a fractional value is rounded to a whole number.</li>
- *   <li><b>Numeric string:</b> a numeric string such as "3" is read as the number.</li>
- *   <li><b>Invalid values:</b> a negative number, a boolean, an object or a string that is not a number make the getter return NaN and switch the rule off.</li>
+ *   <li><b>Numeric string:</b> a string that starts with a number, such as "3" or "2px", is read as that number.</li>
+ *   <li><b>Invalid values:</b> a number that rounds below zero, a boolean, an object that is not an array or a string that does not start with a number make the getter return NaN and switch the rule off.</li>
  *   <li><b>null:</b> the getter returns NaN and the rule is off.</li>
  *   <li><b>Drawn chart:</b> a call on a drawn chart redraws the chart, and it is drawn as the new value says.</li>
  *   <li><b>JSON:</b> the value is saved by toJson() and read back by fromJson().</li>
@@ -4090,10 +4090,10 @@ anychart.charts.Cartesian.prototype.progressiveThreshold;
  * <ul>
  *   <li><b>Default:</b> undefined, progressive drawing is off and draw() draws every series before it returns.</li>
  *   <li><b>Number:</b> a series with more points than the value, drawn without thinning or boost, is drawn in portions; a series with that many points or fewer is not split into portions.</li>
- *   <li><b>Thinning and boost:</b> a series thinned by maxPointsRendered() is drawn at once, and a series drawn on a canvas by boostEnabled() is drawn in one piece, not in portions.</li>
+ *   <li><b>Thinning:</b> a series thinned by maxPointsRendered() is drawn at once.</li>
  *   <li><b>Zero:</b> every series is drawn in portions, whatever its size.</li>
- *   <li><b>Fraction or numeric string:</b> a fraction is rounded to a whole number, and a string such as '300' is read as that number.</li>
- *   <li><b>Invalid value:</b> a negative number, NaN, a boolean, an object that is not an array, or a string that is not a number turns the option off, and the getter returns NaN.</li>
+ *   <li><b>Fraction or numeric string:</b> a fraction is rounded to a whole number, and a string that starts with a number, such as '300' or '300px', is read as that number.</li>
+ *   <li><b>Invalid value:</b> a number that rounds below zero, NaN, a boolean, an object that is not an array, or a string that does not start with a number turns the option off, and the getter returns NaN.</li>
  *   <li><b>Infinity:</b> every series is drawn at once, and the getter returns Infinity.</li>
  *   <li><b>Null:</b> turns the option off, and the getter returns NaN.</li>
  *   <li><b>Undefined:</b> undefined passed to the setter changes nothing.</li>

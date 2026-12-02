@@ -2871,6 +2871,51 @@ anychart.charts.Radar.prototype.boostThreshold;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
+//  anychart.charts.Radar.prototype.boostSeriesThreshold
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the boost series count threshold.
+ * @shortDescription Boost series count threshold.
+ * @category Specific settings
+ * @example anychart.charts.Radar.boostSeriesThreshold_get
+ * @return {number} The current value.
+ * @since 9.1.0
+ */
+anychart.charts.Radar.prototype.boostSeriesThreshold;
+
+/**
+ * Setter for the number of series from which the chart draws all of them on the boost layer.
+ * @detailed
+ * <ul>
+ *   <li><b>Default:</b> 0, which switches the rule off.</li>
+ *   <li><b>Rule:</b> when the number of series that can be boosted reaches the value, the counted series are drawn on the boost layer, however few points they have.</li>
+ *   <li><b>Series options:</b> boostEnabled() and boostThreshold() set on a series win over the rule for that series.</li>
+ *   <li><b>Counted series:</b> enabled series that can be boosted are counted.</li>
+ *   <li><b>Series boostEnabled(false):</b> such a series is counted and stays SVG.</li>
+ *   <li><b>Disabled series:</b> a disabled series is not counted.</li>
+ *   <li><b>Area series:</b> area series are not counted unless they have boostEnabled(true).</li>
+ *   <li><b>Rule off:</b> boostThreshold(0) or boostEnabled(false) on the chart switch the rule off.</li>
+ *   <li><b>Series boostEnabled(true):</b> a series with boostEnabled(true) is boosted whatever the count.</li>
+ *   <li><b>Rounding:</b> a fractional value is rounded to a whole number.</li>
+ *   <li><b>Numeric string:</b> a string that starts with a number, such as "3" or "2px", is read as that number.</li>
+ *   <li><b>Invalid values:</b> a number that rounds below zero, a boolean, an object that is not an array or a string that does not start with a number make the getter return NaN and switch the rule off.</li>
+ *   <li><b>null:</b> the getter returns NaN and the rule is off.</li>
+ *   <li><b>Drawn chart:</b> a call on a drawn chart redraws the chart, and it is drawn as the new value says.</li>
+ *   <li><b>JSON:</b> the value is saved by toJson() and read back by fromJson().</li>
+ * </ul>
+ * See {@link anychart.charts.Radar#boostEnabled} for switching boost on or off.
+ * See {@link anychart.charts.Radar#boostThreshold} for the point count threshold.
+ * @example anychart.charts.Radar.boostSeriesThreshold_set
+ * @param {(number|string)=} opt_value [0] Value to set.
+ * @return {anychart.charts.Radar} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.Radar.prototype.boostSeriesThreshold;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
 //  anychart.charts.Radar.prototype.maxPointsRendered
 //
 //----------------------------------------------------------------------------------------------------------------------
@@ -2893,6 +2938,92 @@ anychart.charts.Radar.prototype.maxPointsRendered;
  * @since 9.0.0
  */
 anychart.charts.Radar.prototype.maxPointsRendered;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.charts.Radar.prototype.progressiveThreshold
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the point count above which a series is drawn in portions.
+ * @shortDescription Point count for progressive drawing.
+ * @category Specific settings
+ * @example anychart.charts.Radar.progressiveThreshold_get
+ * @return {number|undefined} The current value.
+ * @since 9.1.0
+ */
+anychart.charts.Radar.prototype.progressiveThreshold;
+
+/**
+ * Setter for the point count above which a series is drawn in portions, one animation frame after another, instead of in one long task.
+ * @detailed
+ * <ul>
+ *   <li><b>Default:</b> undefined, progressive drawing is off and draw() draws every series before it returns.</li>
+ *   <li><b>Number:</b> a series with more points than the value, drawn without thinning, is drawn in portions; a series with that many points or fewer is not split into portions.</li>
+ *   <li><b>Series types:</b> the marker, line and area series of the chart are drawn in portions the same way.</li>
+ *   <li><b>Thinning:</b> a series thinned by maxPointsRendered() is drawn at once.</li>
+ *   <li><b>Zero:</b> every series is drawn in portions, whatever its size.</li>
+ *   <li><b>Fraction or numeric string:</b> a fraction is rounded to a whole number, and a string that starts with a number, such as '300' or '300px', is read as that number.</li>
+ *   <li><b>Invalid value:</b> a number that rounds below zero, NaN, a boolean, an object that is not an array, or a string that does not start with a number turns the option off, and the getter returns NaN.</li>
+ *   <li><b>Infinity:</b> every series is drawn at once.</li>
+ *   <li><b>Null:</b> turns the option off, and the getter returns NaN.</li>
+ *   <li><b>Undefined:</b> undefined passed to the setter changes nothing.</li>
+ *   <li><b>Event:</b> the chartDraw event is dispatched once, after the last portion of all series.</li>
+ *   <li><b>Export:</b> toSvg() draws the remaining portions inside the call, so the result holds every point.</li>
+ *   <li><b>Drawn chart:</b> a changed value applies to the next draw of the points, and the points already drawn stay as they are.</li>
+ * </ul>
+ * See {@link anychart.charts.Radar#boostEnabled} for drawing a series on a canvas.
+ * See {@link anychart.charts.Radar#maxPointsRendered} for thinning out the points of a series.
+ * @example anychart.charts.Radar.progressiveThreshold_set
+ * @param {number=} opt_value [undefined] Point count above which a series is drawn in portions.
+ * @return {anychart.charts.Radar} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.Radar.prototype.progressiveThreshold;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.charts.Radar.prototype.percentStackExcludesUnstackable
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the setting that keeps series that cannot be stacked out of a percent stack.
+ * @shortDescription Getter for the percent stack setting.
+ * @category Specific settings
+ * @example anychart.charts.Radar.percentStackExcludesUnstackable_get
+ * @return {boolean|undefined} Current setting.
+ * @since 9.1.0
+ */
+anychart.charts.Radar.prototype.percentStackExcludesUnstackable;
+
+/**
+ * Setter for the setting that keeps series that cannot be stacked out of a percent stack.
+ * @shortDescription Keeps series that cannot be stacked out of a percent stack.
+ * @category Specific settings
+ * @detailed
+ * <ul>
+ *   <li><b>Purpose:</b> when true, with the percent stack mode of the Y scale, a line or marker series is drawn by its own values and does not take part in the percentages.</li>
+ *   <li><b>Default:</b> undefined, which works as false.</li>
+ *   <li><b>True:</b> such a series does not enter the stack sums, so the stacked areas fill 100 percent.</li>
+ *   <li><b>True, scale:</b> the Y scale stays 0..100 whatever values such a series has.</li>
+ *   <li><b>True, statistics:</b> the yPercentOfCategory statistic of a stacked point is its share of the stacked series only.</li>
+ *   <li><b>False:</b> such a series is added to the percent sums, so the stacked areas fill only their share of 100 percent.</li>
+ *   <li><b>Other stack modes:</b> the setting has no effect when the Y scale is not in the percent stack mode.</li>
+ *   <li><b>Stackable series only:</b> the setting has no effect when all series of the chart can be stacked.</li>
+ *   <li><b>Invalid value:</b> a value that is not a boolean is converted to one, so 0 gives false, and 1 and any non-empty string, including 'false', give true.</li>
+ *   <li><b>Null:</b> null gives false.</li>
+ *   <li><b>Drawn chart:</b> a call after draw() changes the chart at once, without another call of draw().</li>
+ *   <li><b>JSON:</b> a value that was set is written by toJson() and restored by fromJson().</li>
+ * </ul>
+ * See {@link anychart.charts.Radar#yScale} for the Y scale and its stack mode.
+ * @example anychart.charts.Radar.percentStackExcludesUnstackable_set
+ * @param {boolean=} opt_value [undefined] Value to set.
+ * @return {anychart.charts.Radar} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.Radar.prototype.percentStackExcludesUnstackable;
 
 //----------------------------------------------------------------------------------------------------------------------
 //

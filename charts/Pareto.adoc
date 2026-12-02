@@ -2935,6 +2935,51 @@ anychart.charts.Pareto.prototype.boostThreshold;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
+//  anychart.charts.Pareto.prototype.boostSeriesThreshold
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the boost series count threshold.
+ * @shortDescription Boost series count threshold.
+ * @category Specific settings
+ * @example anychart.charts.Pareto.boostSeriesThreshold_get
+ * @return {number} The current value.
+ * @since 9.1.0
+ */
+anychart.charts.Pareto.prototype.boostSeriesThreshold;
+
+/**
+ * Setter for the number of series from which the chart draws all of them on the boost layer.
+ * @detailed
+ * <ul>
+ *   <li><b>Default:</b> 0, which switches the rule off.</li>
+ *   <li><b>Pareto series:</b> the chart draws a column series and a line series, so with these two the values 1 and 2 switch the rule on.</li>
+ *   <li><b>Rule:</b> when the number of enabled series reaches the value, the counted series are drawn on the boost layer, however few points they have.</li>
+ *   <li><b>Series options:</b> boostEnabled() set on a series wins over the rule for that series.</li>
+ *   <li><b>Series boostEnabled(false):</b> such a series is counted and stays SVG.</li>
+ *   <li><b>Disabled series:</b> a disabled series is not counted.</li>
+ *   <li><b>Rule off:</b> boostThreshold(0) or boostEnabled(false) on the chart switch the rule off.</li>
+ *   <li><b>Series boostEnabled(true):</b> a series with boostEnabled(true) is boosted whatever the count.</li>
+ *   <li><b>Labels:</b> the boost layer draws no data labels.</li>
+ *   <li><b>Rounding:</b> a fractional value is rounded to a whole number.</li>
+ *   <li><b>Numeric string:</b> a string that starts with a number, such as "3" or "2px", is read as that number.</li>
+ *   <li><b>Invalid values:</b> a number that rounds below zero, a boolean or a string that does not start with a number make the getter return NaN and switch the rule off.</li>
+ *   <li><b>null:</b> the getter returns NaN and the rule is off.</li>
+ *   <li><b>Drawn chart:</b> a call on a drawn chart redraws the chart, and it is drawn as the new value says.</li>
+ *   <li><b>JSON:</b> the value is saved by toJson().</li>
+ * </ul>
+ * See {@link anychart.charts.Pareto#boostEnabled} for switching boost on or off.
+ * See {@link anychart.charts.Pareto#boostThreshold} for the point count threshold.
+ * @example anychart.charts.Pareto.boostSeriesThreshold_set
+ * @param {(number|string)=} opt_value [0] Value to set.
+ * @return {anychart.charts.Pareto} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.Pareto.prototype.boostSeriesThreshold;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
 //  anychart.charts.Pareto.prototype.maxPointsRendered
 //
 //----------------------------------------------------------------------------------------------------------------------
@@ -2957,6 +3002,50 @@ anychart.charts.Pareto.prototype.maxPointsRendered;
  * @since 9.0.0
  */
 anychart.charts.Pareto.prototype.maxPointsRendered;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.charts.Pareto.prototype.progressiveThreshold
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the point count above which a series is drawn in portions.
+ * @shortDescription Point count for progressive drawing.
+ * @category Specific settings
+ * @example anychart.charts.Pareto.progressiveThreshold_get
+ * @return {number|undefined} The current value.
+ * @since 9.1.0
+ */
+anychart.charts.Pareto.prototype.progressiveThreshold;
+
+/**
+ * Setter for the point count above which a series is drawn in portions, one animation frame after another, instead of in one long task.
+ * @detailed
+ * <ul>
+ *   <li><b>Default:</b> undefined, progressive drawing is off and draw() draws every series before it returns.</li>
+ *   <li><b>Series:</b> the chart has two series, the columns and the cumulative line, and each is drawn in portions when it has more points than the value.</li>
+ *   <li><b>Number:</b> a series with more points than the value, drawn without thinning or boost, is drawn in portions; a series with that many points or fewer is drawn at once.</li>
+ *   <li><b>Thinning:</b> a series thinned by maxPointsRendered() is drawn at once.</li>
+ *   <li><b>Boost:</b> a series drawn on a canvas by boostEnabled() is drawn in one piece, not in portions.</li>
+ *   <li><b>Zero:</b> every series is drawn in portions, whatever its size.</li>
+ *   <li><b>Fraction or numeric string:</b> a fraction is rounded to a whole number, and a string that starts with a number, such as '300' or '300px', is read as that number.</li>
+ *   <li><b>Invalid value:</b> a number that rounds below zero, NaN, a boolean, an object that is not an array, or a string that does not start with a number turns the option off, and the getter returns NaN.</li>
+ *   <li><b>Infinity:</b> the getter returns Infinity.</li>
+ *   <li><b>Null:</b> turns the option off, and the getter returns NaN.</li>
+ *   <li><b>Undefined:</b> undefined passed to the setter changes nothing.</li>
+ *   <li><b>Event:</b> the chartDraw event is dispatched once, after the last portion of all series.</li>
+ *   <li><b>Export:</b> toSvg() draws the remaining portions inside the call, so the result holds every point.</li>
+ *   <li><b>Drawn chart:</b> a changed value applies to the next draw of the points, and the points already drawn stay as they are.</li>
+ * </ul>
+ * See {@link anychart.charts.Pareto#maxPointsRendered} for thinning out the points of a series.
+ * See {@link anychart.charts.Pareto#boostEnabled} for drawing a series on a canvas.
+ * @example anychart.charts.Pareto.progressiveThreshold_set
+ * @param {number=} opt_value [undefined] Point count above which a series is drawn in portions.
+ * @return {anychart.charts.Pareto} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.Pareto.prototype.progressiveThreshold;
 
 //----------------------------------------------------------------------------------------------------------------------
 //

@@ -171,6 +171,53 @@ anychart.charts.Stock.prototype.boostEnabled;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
+//  anychart.charts.Stock.prototype.boostSeriesThreshold
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the boost series count threshold.
+ * @shortDescription Boost series count threshold.
+ * @category Specific settings
+ * @example anychart.charts.Stock.boostSeriesThreshold_get
+ * @return {number} The current value.
+ * @since 9.1.0
+ */
+anychart.charts.Stock.prototype.boostSeriesThreshold;
+
+/**
+ * Setter for the number of series of a plot from which the plot draws all of them on the boost layer.
+ * @detailed
+ * <ul>
+ *   <li><b>Default:</b> 0, which switches the rule off.</li>
+ *   <li><b>Rule:</b> when the number of series of a plot that can be boosted reaches the value, those series are drawn on the boost layer, however few points they have.</li>
+ *   <li><b>Per plot:</b> the series of each plot are counted separately, the series of other plots are not added.</li>
+ *   <li><b>Plot value:</b> a value set on a plot with plot.boostSeriesThreshold() wins over the chart value for that plot, and 0 on the plot switches the rule off for it.</li>
+ *   <li><b>Series options:</b> boostEnabled() set on a series wins over the rule for that series.</li>
+ *   <li><b>Series boostEnabled(false):</b> such a series is counted and stays SVG.</li>
+ *   <li><b>Counted series:</b> enabled line, spline, step line, column and marker series are counted; area, OHLC and candlestick series are not.</li>
+ *   <li><b>Disabled series:</b> a disabled series is not counted.</li>
+ *   <li><b>Scroller:</b> the series of the scroller are not counted and stay SVG.</li>
+ *   <li><b>Rule off:</b> boostThreshold(0) or boostEnabled(false) on the chart, and boostThreshold(0) or boostEnabled(false) on a plot, switch the rule off for the chart or for that plot.</li>
+ *   <li><b>Rounding:</b> a fractional value is rounded to a whole number.</li>
+ *   <li><b>Numeric string:</b> a string that starts with a number, such as "3" or "2px", is read as that number.</li>
+ *   <li><b>Invalid values:</b> a number that rounds below zero, a boolean, an object that is not an array or a string that does not start with a number make the getter return NaN and switch the rule off.</li>
+ *   <li><b>null:</b> the getter returns NaN and the rule is off.</li>
+ *   <li><b>Drawn chart:</b> a call on a drawn chart redraws the chart, and it is drawn as the new value says.</li>
+ *   <li><b>JSON:</b> the value is saved by toJson().</li>
+ * </ul>
+ * See {@link anychart.charts.Stock#boostEnabled} for switching boost on or off.
+ * See {@link anychart.charts.Stock#boostThreshold} for the point count threshold.
+ * See {@link anychart.charts.Stock#plot} for the plots.
+ * @example anychart.charts.Stock.boostSeriesThreshold_set
+ * @param {(number|string)=} opt_value [0] Value to set.
+ * @return {anychart.charts.Stock} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.Stock.prototype.boostSeriesThreshold;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
 //  anychart.charts.Stock.prototype.scroller
 //
 //----------------------------------------------------------------------------------------------------------------------

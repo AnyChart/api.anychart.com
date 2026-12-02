@@ -3183,6 +3183,51 @@ anychart.charts.Scatter.prototype.boostThreshold;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
+//  anychart.charts.Scatter.prototype.boostSeriesThreshold
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the boost series count threshold.
+ * @shortDescription Boost series count threshold.
+ * @category Specific settings
+ * @example anychart.charts.Scatter.boostSeriesThreshold_get
+ * @return {number} The current value.
+ * @since 9.1.0
+ */
+anychart.charts.Scatter.prototype.boostSeriesThreshold;
+
+/**
+ * Setter for the number of series from which the chart draws all of them on the boost layer.
+ * @detailed
+ * <ul>
+ *   <li><b>Default:</b> 0, which switches the rule off.</li>
+ *   <li><b>Rule:</b> when the number of series that can be boosted reaches the value, the counted series are drawn on the boost layer, however few points they have.</li>
+ *   <li><b>Series options:</b> boostEnabled() and boostThreshold() set on a series win over the rule for that series.</li>
+ *   <li><b>Counted series:</b> enabled series that can be boosted are counted.</li>
+ *   <li><b>Series boostEnabled(false):</b> such a series is counted and stays SVG.</li>
+ *   <li><b>Disabled series:</b> a disabled series is not counted.</li>
+ *   <li><b>Rule off:</b> boostThreshold(0) or boostEnabled(false) on the chart switch the rule off.</li>
+ *   <li><b>Series boostEnabled(true):</b> a series with boostEnabled(true) is boosted whatever the count.</li>
+ *   <li><b>Rounding:</b> a fractional value is rounded to a whole number.</li>
+ *   <li><b>Numeric string:</b> a string that starts with a number, such as "3" or "2px", is read as that number.</li>
+ *   <li><b>Invalid values:</b> a number that rounds below zero, a boolean, an object that is not an array or a string that does not start with a number make the getter return NaN and switch the rule off.</li>
+ *   <li><b>null:</b> the getter returns NaN and the rule is off.</li>
+ *   <li><b>Drawn chart:</b> a call on a drawn chart redraws the chart, and it is drawn as the new value says.</li>
+ *   <li><b>Series types:</b> marker, line and bubble series are boosted by the rule.</li>
+ *   <li><b>JSON:</b> the value is written by toJson().</li>
+ * </ul>
+ * See {@link anychart.charts.Scatter#boostEnabled} for switching boost on or off.
+ * See {@link anychart.charts.Scatter#boostThreshold} for the point count threshold.
+ * @example anychart.charts.Scatter.boostSeriesThreshold_set
+ * @param {(number|string)=} opt_value [0] Value to set.
+ * @return {anychart.charts.Scatter} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.Scatter.prototype.boostSeriesThreshold;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
 //  anychart.charts.Scatter.prototype.maxPointsRendered
 //
 //----------------------------------------------------------------------------------------------------------------------
@@ -3205,6 +3250,94 @@ anychart.charts.Scatter.prototype.maxPointsRendered;
  * @since 9.0.0
  */
 anychart.charts.Scatter.prototype.maxPointsRendered;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.charts.Scatter.prototype.progressiveThreshold
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the point count above which a series is drawn in portions.
+ * @shortDescription Point count for progressive drawing.
+ * @category Specific settings
+ * @example anychart.charts.Scatter.progressiveThreshold_get
+ * @return {number|undefined} The current value.
+ * @since 9.1.0
+ */
+anychart.charts.Scatter.prototype.progressiveThreshold;
+
+/**
+ * Setter for the point count above which a series is drawn in portions, one animation frame after another, instead of in one long task.
+ * @detailed
+ * <ul>
+ *   <li><b>Default:</b> undefined, progressive drawing is off and draw() draws every series before it returns.</li>
+ *   <li><b>Number:</b> a series with more points than the value, drawn without thinning or boost, is drawn in portions; a series with that many points or fewer is drawn at once.</li>
+ *   <li><b>Series types:</b> marker, line and bubble series with more points than the value are all drawn after draw() returns.</li>
+ *   <li><b>Thinning:</b> a series thinned by maxPointsRendered(), as a large series is by default, is drawn at once; maxPointsRendered(0) turns thinning off.</li>
+ *   <li><b>Boost:</b> a series drawn on a canvas by boostEnabled() is drawn in one piece, not in portions.</li>
+ *   <li><b>Zero:</b> every series is drawn in portions, whatever its size.</li>
+ *   <li><b>Fraction:</b> a fraction is rounded to a whole number.</li>
+ *   <li><b>Numeric string:</b> a string that starts with a number, such as '300' or '300px', is read as that number.</li>
+ *   <li><b>Invalid value:</b> a number that rounds below zero, NaN, a boolean, an object that is not an array, or a string that does not start with a number turns the option off, and the getter returns NaN.</li>
+ *   <li><b>Null:</b> turns the option off, and the getter returns NaN.</li>
+ *   <li><b>Undefined:</b> undefined passed to the setter changes nothing.</li>
+ *   <li><b>Event:</b> the chartDraw event is dispatched once, after the last portion of all series.</li>
+ *   <li><b>Export:</b> toSvg() draws the remaining portions inside the call, so the result holds every point.</li>
+ *   <li><b>Drawn chart:</b> a value set after draw() is stored and the points already drawn stay as they are.</li>
+ * </ul>
+ * See {@link anychart.charts.Scatter#boostEnabled} for drawing a series on a canvas.
+ * See {@link anychart.charts.Scatter#maxPointsRendered} for thinning out the points of a series.
+ * @example anychart.charts.Scatter.progressiveThreshold_set
+ * @param {number=} opt_value [undefined] Point count above which a series is drawn in portions.
+ * @return {anychart.charts.Scatter} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.Scatter.prototype.progressiveThreshold;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.charts.Scatter.prototype.dateTimeGrouping
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the time grouping of the chart series.
+ * @shortDescription Time grouping.
+ * @category Specific settings
+ * @example anychart.charts.Scatter.dateTimeGrouping_get
+ * @return {boolean|string|Function|undefined} The current value, undefined when it is not set.
+ * @since 9.1.0
+ */
+anychart.charts.Scatter.prototype.dateTimeGrouping;
+
+/**
+ * Setter for the time grouping of the chart series: a line or marker series on a date-time x scale is drawn with one point per time interval instead of its rows.
+ * @detailed
+ * <ul>
+ *   <li><b>Default:</b> undefined, the grouping is off; the getter returns undefined until a value is set.</li>
+ *   <li><b>true or 'auto':</b> the points of an interval are replaced by one point whose value is the average of theirs.</li>
+ *   <li><b>Names:</b> 'average', 'sum', 'first', 'last', 'min' and 'max' pick how the values of an interval are combined; names are not case sensitive.</li>
+ *   <li><b>Function:</b> function(rows, context) is called once for every interval and returns the row that replaces its points; context holds xField, yNames, series, start, end and interval.</li>
+ *   <li><b>false:</b> the grouping is off and the series is drawn as it is without the setting.</li>
+ *   <li><b>null:</b> the same as false.</li>
+ *   <li><b>Invalid values:</b> a string that is not a name, an empty string, a number or an object are taken as true.</li>
+ *   <li><b>Interval:</b> the length of the interval follows the plot width and the visible range of the x scale.</li>
+ *   <li><b>Few points:</b> a series with no more points than the plot can show is drawn unchanged.</li>
+ *   <li><b>Scale:</b> a series on a linear x scale, which is the default of this chart, is drawn unchanged; set xScale('date-time') to group.</li>
+ *   <li><b>Series:</b> line and marker series are grouped; bubble series are drawn unchanged.</li>
+ *   <li><b>Series value:</b> a value set on a series wins over the value of the chart; a series that has no value of its own returns undefined.</li>
+ *   <li><b>Drawn chart:</b> a value set after draw() is applied at the next redraw that recalculates the series (new data, a scale or size change); draw() alone does not apply it.</li>
+ *   <li><b>JSON:</b> toJson() saves a boolean and a name.</li>
+ * </ul>
+ * See {@link anychart.charts.Scatter#xScale} for setting the date-time scale.
+ * See {@link anychart.charts.Scatter#maxPointsRendered} for limiting the number of drawn points.
+ * @example anychart.charts.Scatter.dateTimeGrouping_set
+ * @param {(boolean|string|Function|null)=} opt_value [undefined] Value to set.
+ * @return {anychart.charts.Scatter} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.Scatter.prototype.dateTimeGrouping;
 
 //----------------------------------------------------------------------------------------------------------------------
 //

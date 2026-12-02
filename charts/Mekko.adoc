@@ -2873,6 +2873,46 @@ anychart.charts.Mekko.prototype.maxPointsRendered;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
+//  anychart.charts.Mekko.prototype.progressiveThreshold
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the point count above which a series is drawn in portions.
+ * @shortDescription Point count for progressive drawing.
+ * @category Specific settings
+ * @example anychart.charts.Mekko.progressiveThreshold_get
+ * @return {number|undefined} The current value.
+ * @since 9.1.0
+ */
+anychart.charts.Mekko.prototype.progressiveThreshold;
+
+/**
+ * Setter for the point count above which a series is drawn in portions, one animation frame after another, instead of in one long task.
+ * @detailed
+ * <ul>
+ *   <li><b>Default:</b> undefined, progressive drawing is off and draw() draws every series before it returns.</li>
+ *   <li><b>Number:</b> a series with more points than the value, drawn without thinning or boost, is drawn in portions; a series with that many points or fewer is not split into portions.</li>
+ *   <li><b>Thinning:</b> a series thinned by maxPointsRendered() is drawn at once.</li>
+ *   <li><b>Export:</b> toSvg() called while portions are still being drawn returns the whole chart and completes the drawing.</li>
+ *   <li><b>Zero:</b> every series is drawn in portions, whatever its size.</li>
+ *   <li><b>Fraction or numeric string:</b> a fraction is rounded to a whole number, and a string that starts with a number, such as '300' or '300px', is read as that number.</li>
+ *   <li><b>Invalid value:</b> a number that rounds below zero, NaN, a boolean, an object that is not an array, or a string that does not start with a number turns the option off, and the getter returns NaN.</li>
+ *   <li><b>Infinity:</b> every series is drawn at once, and the getter returns Infinity.</li>
+ *   <li><b>Null:</b> turns the option off, and the getter returns NaN.</li>
+ *   <li><b>Undefined:</b> undefined passed to the setter changes nothing.</li>
+ *   <li><b>Event:</b> the chartDraw event is dispatched once, after the last portion of all series.</li>
+ *   <li><b>Drawn chart:</b> a changed value applies to the next draw of the points, and the points already drawn stay as they are.</li>
+ * </ul>
+ * @example anychart.charts.Mekko.progressiveThreshold_set
+ * @param {number=} opt_value [undefined] Point count above which a series is drawn in portions.
+ * @return {anychart.charts.Mekko} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.Mekko.prototype.progressiveThreshold;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
 //  anychart.charts.Mekko.prototype.decimationAlgorithm
 //
 //----------------------------------------------------------------------------------------------------------------------
