@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="ac:name" content="anychart.core.dataSheet.Clipboard.sanitizePaste set"/>
+    <meta name="ac:short-desc" content=""/>
+    <meta name="ac:desc" content=""/>
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-core.min.js"></script>
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-data-sheet.min.js"></script>
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-exports.min.js"></script>
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-ui.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="https://cdn.anychart.com/releases/{{branch-name}}/css/data-sheet.css"/>
+    <link rel="stylesheet" type="text/css" href="https://cdn.anychart.com/releases/{{branch-name}}/css/anychart-ui.min.css"/>
+    <style>
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        #title {
+            font: 13px/1.4 Verdana, Helvetica, Arial, sans-serif;
+            color: #212121;
+            padding: 10px 12px 8px;
+            box-sizing: border-box;
+        }
+        #container {
+            width: 100%;
+            height: calc(100% - 40px);
+        }
+    </style>
+</head>
+<body>
+<div id="title"></div>
+<div id="container"></div>
+<script>
+    anychart.onDocumentReady(function () {
+        var data = [
+            {name: 'Row 1', note: 'text'},
+            {name: 'Row 2', note: 'text'}
+        ];
+
+        var grid = anychart.dataSheet(data);
+        grid.container('container');
+        grid.draw();
+
+        grid.column(0).editable(true);
+        grid.column(1).editable(true);
+
+        // Pasted text that starts with = + - or @ gets a single quote in front of it.
+        grid.clipboard().sanitizePaste(true);
+
+        document.getElementById('title').innerHTML = '<button id=\'go\'>Click to copy four formula-like values and paste them into the grid</button>';
+        document.getElementById('go').onclick = function () {
+            navigator.clipboard.writeText('=1+1\t@SUM(A1)\n-cmd\t+x').then(function () {
+                grid.focusCell(0, 0);
+                grid.clipboard().paste();
+            });
+        };
+    });
+</script>
+</body>
+</html>
