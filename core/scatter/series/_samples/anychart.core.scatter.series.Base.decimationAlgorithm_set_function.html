@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="ac:name" content="anychart.core.scatter.series.Base.decimationAlgorithm set function"/>
+    <meta name="ac:short-desc" content=""/>
+    <meta name="ac:desc" content=""/>
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-base.min.js"></script>
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-exports.min.js"></script>
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-ui.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="https://cdn.anychart.com/releases/{{branch-name}}/css/anychart-ui.min.css"/>
+    <style>
+        html, body, #container {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+</head>
+<body>
+<div id="container"></div>
+<script>
+    anychart.onDocumentReady(function () {
+        var data = [];
+        for (var i = 0; i < 5000; i++) {
+            data.push({x: i, value: Math.sin(i / 500) * 50 + (i % 7) * 2});
+        }
+        var chart = anychart.scatter();
+        var series = chart.marker(data);
+        series.boostEnabled(false);
+
+        // Keep every 25th row when the series has more rows than maxPointsRendered().
+        series.maxPointsRendered(1000);
+        series.decimationAlgorithm(function (rows, maxPoints, context) {
+            return rows.filter(function (row, index) {
+                return index % 25 === 0;
+            });
+        });
+
+        chart.title('Every 25th point is drawn');
+        chart.container('container');
+        chart.draw();
+    });
+</script>
+</body>
+</html>

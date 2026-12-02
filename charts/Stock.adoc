@@ -89,6 +89,88 @@ anychart.charts.Stock.prototype.plotsManualBounds;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
+//  anychart.charts.Stock.prototype.boostThreshold
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the point count above which a series of the chart is drawn on the boost layer.
+ * @shortDescription Boost threshold of the chart.
+ * @category Specific settings
+ * @example anychart.charts.Stock.boostThreshold_get
+ * @return {number} The threshold.
+ * @since 9.1.0
+ */
+anychart.charts.Stock.prototype.boostThreshold;
+
+/**
+ * Setter for the point count above which a series of the chart is drawn on the boost layer.
+ * @detailed
+ * <ul>
+ *   <li><b>Default:</b> 5000.</li>
+ *   <li><b>Count rule:</b> a series is boosted by point count only after a boost option is set by the user.</li>
+ *   <li><b>Rule:</b> a series with more points shown in the selected range (grouped points when grouping is on) than the threshold is boosted; a series with exactly that many is not.</li>
+ *   <li><b>Zero:</b> 0 never boosts a series by point count.</li>
+ *   <li><b>Fractions:</b> a fractional number is rounded to the nearest whole number.</li>
+ *   <li><b>Strings:</b> a numeric string is read as a number.</li>
+ *   <li><b>Invalid values:</b> a value of another type that is not a number, or a negative number, is read back as NaN and works as a threshold of 5000.</li>
+ *   <li><b>Null:</b> null is read back as NaN and works as a threshold of 5000; unlike the unset default, it boosts by point count.</li>
+ *   <li><b>boostEnabled():</b> a value set with boostEnabled() overrides the threshold.</li>
+ *   <li><b>Plot:</b> boostThreshold() of a plot overrides the value of the chart for the series of that plot.</li>
+ *   <li><b>Series:</b> boostThreshold() of a series overrides the value of the chart and the plot.</li>
+ *   <li><b>Redraw:</b> takes effect on a chart that is already drawn, without another call of draw().</li>
+ * </ul>
+ * See {@link anychart.charts.Stock#boostEnabled} for forcing boost on or off.
+ * See {@link anychart.core.stock.Plot#boostThreshold} for the setting of one plot.
+ * @example anychart.charts.Stock.boostThreshold_set
+ * @param {number=} opt_value [5000] Threshold to set.
+ * @return {anychart.charts.Stock} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.Stock.prototype.boostThreshold;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.charts.Stock.prototype.boostEnabled
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Getter for the boost rendering state of the chart.
+ * @shortDescription Boost rendering state.
+ * @category Specific settings
+ * @example anychart.charts.Stock.boostEnabled_get
+ * @return {boolean|null} The current value.
+ * @since 9.1.0
+ */
+anychart.charts.Stock.prototype.boostEnabled;
+
+/**
+ * Setter for the boost rendering state of the chart.
+ * @shortDescription Boost rendering state.
+ * @category Specific settings
+ * @detailed
+ * <ul>
+ *   <li><b>Default:</b> null.</li>
+ *   <li><b>true:</b> the series of the chart are drawn on a boost canvas layer instead of SVG, whatever the number of points, unless a plot or a series sets its own value.</li>
+ *   <li><b>false:</b> the series of the chart are not drawn on the boost layer, whatever boostThreshold() is, unless a plot or a series sets its own value.</li>
+ *   <li><b>null:</b> the chart forces nothing; a boostThreshold() or boostSeriesThreshold() set on the chart switches boost on when its condition is met.</li>
+ *   <li><b>Other values:</b> a value of another type than boolean or null is read as a boolean: 0, NaN and an empty string give false, other values give true.</li>
+ *   <li><b>Series types:</b> every series type of a stock plot is drawn on the boost layer.</li>
+ *   <li><b>Priority:</b> boostEnabled() of a series wins over the one of its plot, and that one wins over the one of the chart.</li>
+ *   <li><b>Look:</b> the boosted series is the same picture as the SVG one, drawn on a canvas.</li>
+ *   <li><b>Drawn chart:</b> a call on a drawn chart changes how the series are drawn, with a redraw of the chart.</li>
+ * </ul>
+ * See {@link anychart.charts.Stock#boostThreshold} for the number of points that switches boost on.
+ * @example anychart.charts.Stock.boostEnabled_set
+ * @param {(boolean|null)=} opt_value [null] Value to set.
+ * @return {anychart.charts.Stock} Self instance for method chaining.
+ * @since 9.1.0
+ */
+anychart.charts.Stock.prototype.boostEnabled;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
 //  anychart.charts.Stock.prototype.scroller
 //
 //----------------------------------------------------------------------------------------------------------------------

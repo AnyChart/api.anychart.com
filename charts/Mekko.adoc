@@ -23,19 +23,30 @@ anychart.charts.Mekko;
 
 /**
  * Getter for points padding.
- * @shortDescription Settings for the space between space.
+ * @shortDescription Settings for the space between points.
  * @category Specific Series Settings
  * @listing See listing
  * var pointsPadding = chart.pointsPadding();
- * @return {number} Points padding
+ * @return {(number|string)} Points padding
  * @since 7.14.0
  */
 anychart.charts.Mekko.prototype.pointsPadding;
 
 /**
  * Setter for points padding.
+ * @detailed
+ * <ul>
+ *   <li><b>Effect:</b> a value smaller than half a point's width shrinks each point by up to the value on each of its sides, leaving a gap between neighbouring points.</li>
+ *   <li><b>Orientation:</b> points shrink the same way when the chart is vertical or the y scale is inverted.</li>
+ *   <li><b>Default:</b> 0, the getter returns 0 on a fresh chart.</li>
+ *   <li><b>Number:</b> a pixel value; a negative number acts as its absolute value.</li>
+ *   <li><b>Percent string:</b> a value such as '10%' is a share of the point's size across the category axis; a numeric string such as '10' acts as the number.</li>
+ *   <li><b>Other values:</b> a string that is not a number leaves the points without padding, and the getter returns it as set.</li>
+ *   <li><b>null:</b> leaves the points without padding, and the getter returns null.</li>
+ *   <li><b>Redraw:</b> a call on a drawn chart redraws the points with the new padding.</li>
+ * </ul>
  * @example anychart.charts.Mekko.pointsPadding
- * @param {number=} opt_padding [0] Value to set.
+ * @param {(number|string)=} opt_padding [0] Value to set.
  * @return {anychart.charts.Mekko} Self instance for method chaining.
  * @since 7.14.0
  */
@@ -2871,7 +2882,7 @@ anychart.charts.Mekko.prototype.maxPointsRendered;
  * @shortDescription Decimation algorithm.
  * @category Specific settings
  * @example anychart.charts.Mekko.decimationAlgorithm_get
- * @return {anychart.enums.DecimationAlgorithm|string} The current value.
+ * @return {anychart.enums.DecimationAlgorithm|string|function} The current value.
  * @since 9.0.0
  */
 anychart.charts.Mekko.prototype.decimationAlgorithm;
@@ -2882,10 +2893,26 @@ anychart.charts.Mekko.prototype.decimationAlgorithm;
  *   <li><b>'auto'</b> - picks <b>'min-max'</b> for discrete series, the ones that draw a separate mark per point, and <b>'lttb'</b> for continuous ones (line, area).</li>
  *   <li><b>'lttb'</b> - Largest-Triangle-Three-Buckets; keeps the visual shape of the curve.</li>
  *   <li><b>'min-max'</b> - keeps the extremes of every bucket, so peaks and troughs survive.</li>
+ *   <li><b>'m4'</b> - keeps the first, last, lowest and highest point of every bucket.</li>
+ *   <li><b>'minmax-lttb'</b> - pre-selects the extremes of the buckets, then thins the selection out with <b>'lttb'</b>.</li>
+ *   <li><b>function(rows, maxPoints, context)</b> - your own thinning; it receives the rows of the series, the limit set by maxPointsRendered() and a context object, and returns the rows to draw.</li>
+ * </ul>
+ * <ul>
+ *   <li><b>Default:</b> the getter returns undefined on a chart where nothing is set.</li>
+ *   <li><b>Unset:</b> the series are thinned out as with 'auto'.</li>
+ *   <li><b>Stacking:</b> a stacked series is drawn in full; the algorithm applies only when yScale().stackMode() is "none".</li>
+ *   <li><b>Names:</b> a name is read in any letter case and the getter returns it in lower case.</li>
+ *   <li><b>Function:</b> it is called with the rows of a series that has more rows than maxPointsRendered(), and returns the rows to draw.</li>
+ *   <li><b>Function getter:</b> the getter returns the function itself.</li>
+ *   <li><b>Invalid value:</b> a value that is neither a known name nor a function is replaced with 'auto' and a warning is logged.</li>
+ *   <li><b>null:</b> the value is replaced with 'auto' and a warning is logged.</li>
+ *   <li><b>Redraw:</b> a call on a chart that is already drawn changes the value the getter returns, and the drawn points stay as they are.</li>
+ *   <li><b>JSON:</b> toJson() writes a name, and skips a function with a warning.</li>
  * </ul>
  * Learn more about permitted values at {@link anychart.enums.DecimationAlgorithm}
  * @example anychart.charts.Mekko.decimationAlgorithm_set
- * @param {(anychart.enums.DecimationAlgorithm|string)=} opt_value ['auto'] Value to set.
+ * @example anychart.charts.Mekko.decimationAlgorithm_set_function
+ * @param {(anychart.enums.DecimationAlgorithm|string|function(!Array.<{data: Object, meta: Object}>, number, Object): !Array.<{data: Object, meta: Object}>)=} opt_value [undefined] Value to set.
  * @return {anychart.charts.Mekko} Self instance for method chaining.
  * @since 9.0.0
  */
