@@ -125,7 +125,7 @@ anychart.core.VisualBase.prototype.print;
  *   <li><b>Redraw:</b> the method returns the same element after the chart is redrawn, so attributes and styles set on it remain.</li>
  *   <li><b>Disabled:</b> after enabled(false) on a drawn element the method returns the same element, which is no longer in the page.</li>
  *   <li><b>Disposed:</b> after the chart is disposed the method returns null.</li>
- *   <li><b>Not every element:</b> some elements, for example an axis, return null even when drawn.</li>
+ *   <li><b>Axis and grid:</b> for an axis or a grid the method returns the SVG path of its lines.</li>
  *   <li><b>Read-only:</b> an argument passed to this method is ignored.</li>
  * </ul>
  * See {@link anychart.core.VisualBase#enabled} for turning an element on and off.
@@ -151,9 +151,8 @@ anychart.core.VisualBase.prototype.getDomElement;
  *   <li><b>Before the first draw:</b> a class added and then removed before draw() is not on the element when it is rendered.</li>
  *   <li><b>Drawn chart:</b> the class is removed from the element immediately, without another call of draw().</li>
  *   <li><b>Any class:</b> the method also removes a class that other code added to the element directly, not through addClass().</li>
- *   <li><b>Persistence:</b> a removed class that other code adds back is removed again the next time the element redraws, until addClass() adds it.</li>
  *   <li><b>No effect:</b> a name that is not on the element, an empty string, null or a value that is not a string changes nothing.</li>
- *   <li><b>No DOM element:</b> an element for which getDomElement() returns null, such as a disabled title or an axis, has no class to remove.</li>
+ *   <li><b>No DOM element:</b> an element for which getDomElement() returns null, such as a disabled title, has no class to remove.</li>
  * </ul>
  * See {@link anychart.core.VisualBase#addClass} for adding classes.
  * See {@link anychart.core.VisualBase#getDomElement} for the element itself.
@@ -228,7 +227,7 @@ anychart.core.VisualBase.prototype.parentBounds;
  * @category Interactivity
  * @detailed
  * <ul>
- *   <li><b>Element:</b> the classes go to the root SVG group of the element, the one getDomElement() returns.</li>
+ *   <li><b>Element:</b> the classes go to the element that getDomElement() returns.</li>
  *   <li><b>Default:</b> the element has no class attribute until this method is called.</li>
  *   <li><b>Several classes:</b> a string with names separated by spaces adds each name.</li>
  *   <li><b>Duplicates:</b> a name that is already on the element is not added twice.</li>
@@ -238,7 +237,6 @@ anychart.core.VisualBase.prototype.parentBounds;
  *   <li><b>Disabled element:</b> classes added to a disabled element are written when it is enabled and drawn.</li>
  *   <li><b>Invalid input:</b> an empty string, null, a number, an array or an object is ignored and the element is returned unchanged.</li>
  *   <li><b>Styles:</b> the element takes the CSS rules the page defines for the class, for example opacity or filter.</li>
- *   <li><b>No element:</b> an element that has no DOM element of its own, such as an axis, keeps no class.</li>
  * </ul>
  * See {@link anychart.core.VisualBase#removeClass} for removing a class.
  * See {@link anychart.core.VisualBase#getDomElement} for the element that has the classes.
