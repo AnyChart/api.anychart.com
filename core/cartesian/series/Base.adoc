@@ -821,7 +821,7 @@ anychart.core.cartesian.series.Base.prototype.xMode;
 anychart.core.cartesian.series.Base.prototype.boostEnabled;
 
 /**
- * Setter for the boost rendering state.<br/><b>null</b> (default) enables boost automatically, but only when the series has more points than {@link anychart.core.cartesian.series.Base#boostThreshold} <b>and</b> it is the only enabled series on the plot. <b>true</b> bypasses both of those checks, but not the exclusions in the note below. <b>false</b> never boosts.<br/><b>Note</b>: Boost is not applied to some stacked series, for example stacked 3D, stick and lollipop series, regardless of this option. Such a series is never drawn on a boost canvas and is drawn in SVG; setting this to <b>true</b> on one of them only prints a console warning naming the series type. Many series types, among them area, range, OHLC, box, stick, jump line, lollipop and 3D series, are never boosted automatically; they boost only when this is set to <b>true</b>. Boost draws on a Canvas layer; the WebGL renderer is an optional module loaded with anychart.loadModule('boost-webgl') and falls back to Canvas when it is not present.
+ * Setter for the boost rendering state.<br/><b>null</b> (default) enables boost automatically, but only when the series has more points than {@link anychart.core.cartesian.series.Base#boostThreshold} <b>and</b> it is the only enabled series on the plot. <b>true</b> bypasses both of those checks, but not the exclusions in the note below. <b>false</b> never boosts.<br/><b>Note</b>: Stick, lollipop and 3D series are not boosted when they are stacked: they are drawn in SVG, and <b>true</b> on such a series prints a console warning. Area, range, OHLC, box, stick, jump line, lollipop and 3D series are boosted only when this is set to <b>true</b>. Boost draws on a Canvas layer; the WebGL renderer is an optional module loaded with anychart.loadModule('boost-webgl') and falls back to Canvas when it is not present.
  * {docs:Common_Settings/Performance_Boost}Learn more about boost and decimation.{docs}
  * @example anychart.core.cartesian.series.Base.boostEnabled_set
  * @param {(boolean|null)=} opt_value [null] Value to set.
@@ -867,6 +867,29 @@ anychart.core.cartesian.series.Base.prototype.boostThreshold;
  * @since 9.0.0
  */
 anychart.core.cartesian.series.Base.prototype.boostThreshold;
+
+//----------------------------------------------------------------------------------------------------------------------
+//
+//  anychart.core.cartesian.series.Base.prototype.boostAppendData
+//
+//----------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Appends new data rows to the series.
+ * @shortDescription Appends data rows to the series.
+ * @category Data
+ * @detailed
+ * <ul>
+ *   <li><b>Data:</b> on a series whose data is an array or a data set, the rows are added to the end of the data.</li>
+ *   <li><b>Redraw:</b> each call that adds rows redraws the chart, so pass several rows in one call.</li>
+ *   <li><b>autoRedraw(false):</b> the appended rows do not show until the next chart.draw().</li>
+ *   <li><b>Empty array:</b> changes nothing and does not redraw the chart.</li>
+ * </ul>
+ * @example anychart.core.cartesian.series.Base.boostAppendData
+ * @param {!Array} newRows Array of data rows in the same format as the series data (e.g. [x, y] pairs for line, [x, y, size] for bubble).
+ * @since 9.0.0
+ */
+anychart.core.cartesian.series.Base.prototype.boostAppendData;
 
 //----------------------------------------------------------------------------------------------------------------------
 //
