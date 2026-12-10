@@ -332,7 +332,7 @@ anychart.charts.Sankey.prototype.boostEnabled;
  *   <li><b>WebGL:</b> with the boost-webgl module loaded by anychart.loadModule('boost-webgl'), the layer is drawn with WebGL.</li>
  *   <li><b>Unchanged:</b> the nodes and flows keep the shapes and solid colors they have without boost.</li>
  *   <li><b>Hatch fill:</b> a hatch fill of nodes, flows and dropoffs is not drawn.</li>
- *   <li><b>Labels:</b> labels remain SVG and lie under the canvas layer, so a label that overlaps a node or a flow is covered by it.</li>
+ *   <li><b>Labels:</b> labels remain SVG and are drawn over the canvas layer.</li>
  *   <li><b>Export:</b> toSvg() includes the canvas layer as an image.</li>
  *   <li><b>false and null:</b> both draw SVG; null is returned by the getter as false.</li>
  *   <li><b>Invalid values:</b> a value of another type is converted to a boolean, so 1 and 'yes' are converted to true and 0 is converted to false.</li>
@@ -1294,7 +1294,6 @@ anychart.charts.Sankey.prototype.removeAllListeners;
  *   <li><b>Before the first draw:</b> a class added and then removed before draw() is not on the element when the chart is rendered.</li>
  *   <li><b>Drawn chart:</b> the class is removed from the element immediately, without another call of draw().</li>
  *   <li><b>Any class:</b> the method also removes a class that other code added to the element directly, not through addClass().</li>
- *   <li><b>Persistence:</b> a removed class that other code adds back is removed again the next time the chart redraws, until addClass() adds it.</li>
  *   <li><b>No effect:</b> a name that is not on the element, an empty string, null or a value that is not a string changes nothing.</li>
  * </ul>
  * See {@link anychart.charts.Sankey#addClass} for adding classes.

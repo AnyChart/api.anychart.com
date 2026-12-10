@@ -738,7 +738,7 @@ anychart.charts.Cartesian3d.prototype.yAxesPlane;
  *   <li><b>Accepted values:</b> 'near' and 'far', in any letter case.</li>
  *   <li><b>Other values:</b> any other string or a value of another type sets 'near'.</li>
  *   <li><b>null:</b> sets 'near'.</li>
- *   <li><b>Drawn chart:</b> a call after draw() does not move the axis labels correctly; set the value before draw().</li>
+ *   <li><b>Drawn chart:</b> a call after draw() redraws the chart with the new value.</li>
  *   <li><b>JSON:</b> toJson() contains yAxesPlane only when the value is 'far', and fromJson() restores it.</li>
  * </ul>
  * See {@link anychart.charts.Cartesian3d#zAngle} for the angle of the shift.
@@ -2555,7 +2555,6 @@ anychart.charts.Cartesian3d.prototype.removeAllListeners;
  *   <li><b>Before the first draw:</b> a class added and then removed before draw() is not on the element when the chart is rendered.</li>
  *   <li><b>Drawn chart:</b> the class is removed from the element immediately, without another call of draw().</li>
  *   <li><b>Any class:</b> the method also removes a class that other code added to the element directly, not through addClass().</li>
- *   <li><b>Persistence:</b> a removed class that other code adds back is removed again the next time the chart redraws, until addClass() adds it.</li>
  *   <li><b>No effect:</b> a name that is not on the element, an empty string, null or a value that is not a string changes nothing.</li>
  * </ul>
  * See {@link anychart.charts.Cartesian3d#addClass} for adding classes.
@@ -3647,7 +3646,7 @@ anychart.charts.Cartesian3d.prototype.dateTimeGrouping;
  *   <li><b>Scale:</b> a series on an ordinal or linear x scale is drawn unchanged.</li>
  *   <li><b>Series types:</b> column, bar, area and line series of the chart are grouped.</li>
  *   <li><b>Series:</b> a value set on a series overrides the value of the chart; a series that has no value of its own returns undefined.</li>
- *   <li><b>Drawn chart:</b> the value set after draw() is applied at the next redraw that recalculates the series (zoom, new data, a size change); draw() alone does not apply it.</li>
+ *   <li><b>Drawn chart:</b> a call after draw() redraws the chart with the new value.</li>
  *   <li><b>JSON:</b> toJson() saves a boolean and a name; a function is skipped with a warning.</li>
  * </ul>
  * See {@link anychart.charts.Cartesian3d#decimationAlgorithm} for thinning out series that are not grouped.
