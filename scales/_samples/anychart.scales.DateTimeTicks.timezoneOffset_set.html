@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="ac:name" content="anychart.scales.DateTimeTicks.timezoneOffset set"/>
+    <meta name="ac:short-desc" content=""/>
+    <meta name="ac:desc" content=""/>
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-base.min.js"></script>
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-exports.min.js"></script>
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-ui.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="https://cdn.anychart.com/releases/{{branch-name}}/css/anychart-ui.min.css"/>
+    <style>
+        html, body, #container {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+</head>
+<body>
+<div id="container"></div>
+<script>
+    anychart.onDocumentReady(function () {
+        var HOUR = 36e5, DAY = 864e5, START = Date.UTC(2024, 0, 1, 22, 0);
+        anychart.format.outputTimezone(-120);
+
+        var data = [];
+        for (var t = START; t <= START + 3 * DAY; t += 3 * HOUR) {
+            data.push([t, 10 + Math.sin(t / HOUR / 4) * 4]);
+        }
+        var chart = anychart.line(data);
+
+        var scale = anychart.scales.dateTime();
+        scale.minimum(START).maximum(START + 3 * DAY);
+        chart.xScale(scale);
+
+        var ticks = scale.ticks();
+        ticks.interval('hour', 12);
+
+        // Sets the ticks to local time with the offset of UTC+2.
+        ticks.timezoneOffset(-120);
+
+        chart.xAxis().labels().format(function () {
+            return anychart.format.dateTime(this.tickValue, 'HH:mm');
+        });
+        chart.xGrid(true);
+        chart.title('Set timezoneOffset');
+        chart.container('container');
+        chart.draw();
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="ac:name" content="anychart.core.gantt.TimeLineHeader.Level.formats set"/>
+    <meta name="ac:short-desc" content=""/>
+    <meta name="ac:desc" content=""/>
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-base.min.js"></script>
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-gantt.min.js"></script>
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-exports.min.js"></script>
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-ui.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="https://cdn.anychart.com/releases/{{branch-name}}/css/anychart-ui.min.css"/>
+    <style>
+        html, body, #container {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+</head>
+<body>
+<div id="container"></div>
+<script>
+    anychart.onDocumentReady(function () {
+        var data = getData();
+
+        var chart = anychart.ganttProject();
+        chart.data(data, 'as-table');
+        chart.splitterPosition(223);
+
+        var level = chart.getTimeline().header().level(0);
+
+        // Set a callback and a pattern as the label formats of the day level.
+        level.formats([
+            function () {
+                return 'Day ' + anychart.format.dateTime(this.tickValue, 'dd');
+            },
+            'dd'
+        ]);
+
+        chart.title('Day labels from a callback');
+        chart.container('container');
+        chart.draw();
+    });
+
+    function getData() {
+        return [
+            {id: 1, name: 'Strategic Plan', actualStart: '2000-02-24T08:00', actualEnd: '2000-03-12T09:00'},
+            {id: 2, name: 'Self-Assessment', parent: 1, actualStart: '2000-02-24T08:00', actualEnd: '2000-03-02T08:00'},
+            {id: 3, name: 'Define the Opportunity', parent: 1, actualStart: '2000-03-02T08:00', actualEnd: '2000-03-12T08:00'}
+        ];
+    }
+</script>
+</body>
+</html>

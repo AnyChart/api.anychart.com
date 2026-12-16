@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="ac:name" content="anychart.charts.ArcDiagram.boostEnabled set"/>
+    <meta name="ac:short-desc" content=""/>
+    <meta name="ac:desc" content=""/>
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-base.min.js"></script>
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-arc.min.js"></script>
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-exports.min.js"></script>
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-ui.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="https://cdn.anychart.com/releases/{{branch-name}}/css/anychart-ui.min.css"/>
+    <style>
+        html, body, #container {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+</head>
+<body>
+<div id="container"></div>
+<script>
+    anychart.onDocumentReady(function () {
+        var data = [];
+        for (var i = 0; i < 1500; i++) {
+            data.push({from: 'N' + (i % 40), to: 'N' + ((i * 7 + 3) % 40), weight: 1 + i % 5});
+        }
+
+        var chart = anychart.arcDiagram(data);
+        chart.maxLinksRendered(0);
+
+        // Draw the links on a canvas layer instead of one SVG path per link.
+        chart.boostEnabled(true);
+        chart.title('1500 links, boost enabled: ' + String(chart.boostEnabled()));
+
+        chart.container('container');
+        chart.draw();
+    });
+</script>
+</body>
+</html>

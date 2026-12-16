@@ -88,13 +88,23 @@ anychart.core.surface.markers.Controller.prototype.data;
 
 /**
  * Setter for the data.
- * @param {(anychart.data.Set|Array.<Array.<number>>|string)=} opt_data Data to set
+ * @detailed
+ * <ul>
+ *   <li><b>Default:</b> undefined, the getter returns undefined until data is set.</li>
+ *   <li><b>Rows:</b> a row is an array [x, y, z] or an object {x, y, z}; both forms can be mixed in one array.</li>
+ *   <li><b>Per-point settings:</b> an object row can contain size, fill, stroke and type, which are used for its marker instead of the markers() settings.</li>
+ *   <li><b>Other sources:</b> an anychart.data.Set, an anychart.data.View or a CSV string is accepted, the CSV parser settings go to the second parameter.</li>
+ *   <li><b>Invalid input:</b> a number, a boolean, a plain object, a function or null results in an empty data set and no markers; no error is thrown.</li>
+ *   <li><b>Redraw:</b> a call on a drawn chart redraws the markers.</li>
+ * </ul>
+ * @param {(anychart.data.Set|anychart.data.View|Array.<(Array.<number>|Object)>|string)=} opt_data Data to set
  * {(anychart.enums.TextParsingMode|string|anychart.data.TextParsingSettings)=} opt_csvSettings If CSV string is passed
  * by first param, you can pass CSV parser settings here as a hash map.
  * @return {anychart.core.surface.markers.Controller} Self instance for method chaining.
  *
  *
  * @example anychart.core.surface.markers.Controller.data
+ * @example anychart.core.surface.markers.Controller.data_set_objects
  * @since 8.10.0
  */
 anychart.core.surface.markers.Controller.prototype.data;

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="ac:name" content="anychart.core.cartesian.series.Column.zeroPointsVisible set"/>
+    <meta name="ac:short-desc" content=""/>
+    <meta name="ac:desc" content=""/>
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-base.min.js"></script>
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-exports.min.js"></script>
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-ui.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="https://cdn.anychart.com/releases/{{branch-name}}/css/anychart-ui.min.css"/>
+    <style>
+        html, body, #container {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+</head>
+<body>
+<div id="container"></div>
+<script>
+    anychart.onDocumentReady(function () {
+        var chart = anychart.column();
+
+        var data = [
+            {x: 'January', value: 4},
+            {x: 'February', value: 0},
+            {x: 'March', value: 7},
+            {x: 'April', value: 0},
+            {x: 'May', value: 5}
+        ];
+
+        var shown = chart.column(data);
+        shown.name('Zero points drawn');
+        shown.stroke('#d32f2f', 3);
+        shown.labels(true);
+
+        var hidden = chart.column(data);
+        hidden.name('Zero points hidden');
+        hidden.stroke('#d32f2f', 3);
+        hidden.labels(true);
+
+        // Do not draw the points whose value is 0 in the second series.
+        hidden.zeroPointsVisible(false);
+
+        chart.title('Hide zero points');
+        chart.container('container');
+        chart.draw();
+    });
+</script>
+</body>
+</html>
